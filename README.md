@@ -1,237 +1,66 @@
 <div align="center">
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://statly-pi.vercel.app/signup">
-    <img src="./public/checklist-icon.svg" alt="Statly Logo" width="120" height="120">
-  </a>
+  <img src="./public/checklist-icon.svg" alt="Statly logo" width="96" height="96">
 
   <h1>Statly</h1>
 
-Transform your TickTick productivity data into meaningful insights
+  <p>A full-stack web app that works alongside TickTick, turning your entire focus and task history into searchable records, detailed stats, medals and daily goal rings.</p>
 
-[Live Demo](https://statly-pi.vercel.app/demo) | [Features](#features) | [Tech Stack](#tech-stack)
+  <p>
+    <a href="https://statly-pi.vercel.app/demo"><strong>Live demo</strong></a> (guest mode, no TickTick account needed)
+    ·
+    <a href="https://www.carlosdmartinez.com/projects/statly">Case study</a>
+    ·
+    <a href="https://github.com/curlos/statly-backend">Backend repo</a>
+  </p>
 </div>
 
----
+<br>
 
-## About Statly
+## Screenshots
 
-**Statly** is a comprehensive productivity analytics platform that transforms your TickTick focus time data into actionable insights. By syncing your TickTick account, you can visualize your productivity patterns, track task completion, set challenges, and earn achievements—all through an intuitive, beautifully designed interface.
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/screenshots/stats.webp" alt="Stats: focus totals, a breakdown by project and trend curves"><br><sub>Stats: focus totals, a breakdown by project and trend curves</sub></td>
+    <td width="50%" valign="top"><img src="docs/screenshots/goal-rings.webp" alt="Daily focus goal rings with streak counts"><br><sub>Daily focus goal rings with streak counts</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/screenshots/focus-records.webp" alt="Focus records: a timeline of focus sessions with notes and completed tasks"><br><sub>Focus records: a timeline of focus sessions with notes and completed tasks</sub></td>
+    <td width="50%" valign="top"><img src="docs/screenshots/medals.webp" alt="Medals for focus milestones, with how many times each was earned"><br><sub>Medals for focus milestones, with how many times each was earned</sub></td>
+  </tr>
+</table>
 
-Whether you're looking to understand where your time goes, identify your most productive periods, or gamify your productivity journey, Statly provides multiple unique perspectives on your data. From detailed focus records to visual analytics dashboards, Statly helps you make data-driven decisions about how you work.
+## Demo
 
-Built for productivity enthusiasts who want more than just task tracking, Statly turns raw productivity data into a personalized dashboard that motivates and informs your daily work habits.
+https://github.com/user-attachments/assets/9c4ab12a-a1d0-4d59-9250-0621b4e99982
 
----
+## What it does
 
-## How It Works
+- **Your whole history, searchable:** every focus session and completed task as cards with pagination, a search bar and filters for project, task, date and AI-tagged emotion.
+- **Medals and challenges:** achievements for your work. Medals count how many times you've hit a milestone (a 6-hour day, a 30-hour week), and challenges track lifetime totals.
+- **Deeper stats:** time adds up through nested tasks, so every parent task shows the total for itself and everything under it. Pomodoro and stopwatch sessions count together, and you can pick any date range and rank your best days, weeks and months.
+- **Goal rings:** daily focus goals that fill like Apple Watch rings, each with its own projects, streaks, rest days and per-day goals.
 
-1. **Connect Your TickTick Account** - Securely sync your TickTick data with Statly
-2. **Automatic Data Sync** - Your focus records, tasks, and projects are automatically imported
-3. **Explore Multiple Views** - View your productivity data through 6 unique perspectives
-4. **Track & Improve** - Set goals, complete challenges, and earn achievements as you build better habits
+## Why I built it
 
----
+I've planned and tracked my work in TickTick for years, and I still use it every day. I wanted to go further with that history: search any session in seconds, see the total time spent on a task and all its subtasks, and get the same motivation I get from the stats and achievements in video games. So I built Statly as a companion to TickTick. I use it daily on my own history of 12,000+ focus sessions and 30,000+ tasks, and every page loads in under a second. Anyone can sign up and connect a TickTick account, or try guest mode with demo data.
 
-## Features
+## Technical challenges
 
-Statly offers six powerful ways to view and analyze your productivity data:
+**Every page loads in under a second.** All records lived in one JSON document per type, and the tasks one had reached 8.7 MB, over half of MongoDB's 16 MB limit and growing daily. Giving each record its own indexed document, with filtering and totals done in the database, took the slowest page from 13 seconds to under 1 second.
 
-### Stats Page (Analytics Dashboard)
-Beautiful, interactive visualizations that reveal your productivity trends over time. The Stats page features three distinct views:
+**A day with different hours in production.** The same day showed 9h05m on my laptop and 7h17m in production, because the server runs in UTC and my laptop in Eastern time. Every day boundary is now computed in the user's time zone, and sessions that cross midnight are split between the two days.
 
-**Overview View**
-- Total tasks, completed tasks, and projects count
-- Active days tracking
-- Today's action report
-- High-level productivity metrics
+**Each account's data stays separate.** While testing multiple accounts, a second account's import silently took over the first account's records, because records were matched by TickTick ID alone. Records are now unique per user, and any find or update query without a user ID throws an error.
 
-**Task View**
-- Task completion statistics and trends
-- Completed tasks curve over time
-- Task-specific analytics
+## How it's built
 
-**Focus View**
-- Focus session details and breakdowns
-- Daily focus hour goals tracking
-- Focus duration curves and trends
-- Focus records timeline
-- Most focused time analysis
-- Year-at-a-glance calendar heatmap grids
+- **Frontend (this repo):** React, TypeScript, Redux Toolkit, Tailwind CSS, ApexCharts, Recharts
+- **Backend ([statly-backend](https://github.com/curlos/statly-backend)):** Node.js, Express, MongoDB Atlas
+- **Emotion service ([emotion-analyzer](https://huggingface.co/spaces/curlos/emotion-analyzer)):** Python, FastAPI, Hugging Face
+- **Testing:** Jest (130+ tests in this repo), 80+ backend tests against a real MongoDB, and VoiceOver checks on desktop and mobile
 
-Powered by ApexCharts and Recharts for smooth, responsive data visualization.
-
-<img width="2560" height="1600" alt="statly-pi vercel app_stats_focus(Nest Hub Max) (1)" src="https://github.com/user-attachments/assets/16d13693-33f1-4223-8787-bfcb751f1ebc" />
-
----
-
-### Focus Time Goal Page
-Track your daily focus time goals with an Apple Watch-inspired rings interface. Create up to 3 customizable rings, each tracking progress toward a specific focus time target. Monitor your progress in real-time and build consistent productivity habits through visual feedback and streak tracking.
-
-**Ring System**
-- **Visual Progress Rings**: Circular progress indicators showing today's focus time vs your goal
-- **Multiple Rings**: Create up to 3 rings simultaneously (Apple Watch-style concentric circles)
-- **Project Filtering**: Attach specific projects to each ring (e.g., a 30-minute "Exercise" ring that only counts time from your Exercise project)
-- **Customizable Goals**: Set different time targets for each ring
-
-**Streak Tracking**
-- Reaching your daily goal increments your streak by 1
-- Track current streak and longest streak
-- View detailed streak history in the progress modal
-- Calendar view showing goal achievement over time
-
-**Historical Analytics**
-- View focus time statistics across different intervals (Week, Month, Year, All, Custom)
-- Calendar heatmap showing daily goal completion
-- Detailed modal with streak history and performance data
-
-Stay accountable with clear, visual progress tracking that motivates consistent productivity.
-
-<img width="2560" height="1600" alt="Image" src="https://github.com/user-attachments/assets/f7ec31a9-f247-4f4f-b8d1-51849b7c79c9" />
-
----
-
-### Focus Records Page
-View all your focus sessions in one comprehensive timeline. Filter and sort by date, duration, project, and more to understand exactly how you're spending your time. Each record shows detailed information including:
-- Session duration and timestamps
-- Associated tasks and projects
-- Tasks completed during the record's session
-- Focus notes
-
-Perfect for analyzing your work patterns and identifying peak productivity hours.
-
-<img width="2560" height="1600" alt="Image" src="https://github.com/user-attachments/assets/d60cc742-fc08-412a-a6e3-b5828bd57438" />
-
----
-
-### Completed Tasks Page
-View all tasks you've completed, organized by day. See your daily accomplishments in either a nested hierarchy or flat breadcrumb view. Features include:
-- Daily grouping of completed tasks (e.g., "Tasks completed on January 3, 2026")
-- **Nested view**: Indented parent-child task relationships
-- **Breadcrumb view**: Flat view with ancestor task paths
-- Search by task name or content
-- Sort by newest, oldest, most completed tasks, or least completed tasks
-- Filter by date range and projects
-
-Perfect for reviewing your task completion history and understanding your daily productivity patterns.
-
-<img width="2560" height="1600" alt="Image" src="https://github.com/user-attachments/assets/4b7b2aea-537d-407f-addf-a4d395117db6" />
-
----
-
-### Medals Page
-Automatically earn medals for reaching productivity milestones based on your TickTick data. Medals are organized by type and time interval to track your achievements across different scales:
-
-**Medal Types**
-- **Focus Medals**: Earned for hitting focus hour milestones (e.g., "Focus 10h in a day")
-- **Task Medals**: Earned for completing task count goals (e.g., "Complete 50 Tasks in a day")
-
-**Time Intervals**
-- **Daily**: Track day-to-day accomplishments
-- **Weekly**: Monitor weekly productivity goals
-- **Monthly**: Celebrate monthly achievements
-- **Yearly**: Long-term productivity milestones
-
-Features include:
-- Automatic medal unlocking based on your productivity data
-- Medal gallery showing earned and locked achievements
-- Progress tracking toward unearned medals
-- Customizable medal images (default or custom uploads)
-- Filter medals by type and interval
-
-Build a visual collection of your productivity journey and celebrate each milestone you achieve.
-
-<img width="2560" height="1600" alt="Image" src="https://github.com/user-attachments/assets/3fde0efe-5a8b-425a-89fb-6c96b22c19b3" />
-
----
-
-### Challenges Page
-Work toward lifetime productivity milestones with predefined challenges that track your cumulative achievements. Unlike medals which reset by time interval, challenges are one-time accomplishments based on your total productivity across all time.
-
-**Challenge Types**
-- **Focus Challenges**: Cumulative focus hour milestones (e.g., "Focus 100 Hours", "Focus 1,000 Hours", up to "Focus 20,000 Hours")
-- **Task Challenges**: Total task completion goals (e.g., "Complete 100 Tasks", "Complete 1,000 Tasks", up to "Complete 50,000 Tasks")
-
-Features include:
-- View all available challenges organized by type (Focus/Tasks)
-- Track progress toward uncompleted challenges
-- See completion dates for achieved challenges
-- Filter challenges by type
-- Visual gallery of completed and locked challenges
-
-These lifetime achievements provide long-term goals to work toward throughout your productivity journey.
-
-
-<img width="2560" height="1600" alt="Image" src="https://github.com/user-attachments/assets/21febaed-0813-4a21-a8e3-f78ab2245722" />
-
----
-
-### Customization
-Personalize your Statly experience with:
-- Custom themes and color schemes
-- Uploadable custom images
-- Font family preferences
-
-Make Statly truly yours with extensive customization options.
-
----
-
-
-## Tech Stack
-
-Statly is built with modern web technologies for a fast, responsive, and reliable experience:
-
-**Frontend**
-- **React 18** with **TypeScript** - Type-safe, component-based UI
-- **Vite** - Lightning-fast build tool and dev server
-- **Redux Toolkit** - Predictable state management
-- **Tailwind CSS** - Utility-first styling
-- **Vike** - Modern SSR framework for React
-
-**Data Visualization**
-- **ApexCharts** - Interactive charts and graphs
-- **Recharts** - Composable charting library
-- **React Calendar Heatmap** - Activity visualization
-
-**Backend**
-- **Node.js** + **Express** - RESTful API server
-- **MongoDB** with **Mongoose** - Flexible document database
-- **JWT** - Secure authentication
-
-**Deployment**
-- **Vercel** - Serverless deployment with automatic scaling
-
----
-
-## TickTick Integration
-
-### Connecting Your Account
-Statly securely connects to your TickTick account to import focus time data and task information. The integration is read-only and respects your privacy.
-
-### Data Synced
-- **Focus Records** - All focus sessions with duration and timestamps
-- **Tasks** - Completed and active tasks with metadata
-- **Projects** - Project hierarchies and organization
-
-### Data Backup & Export
-Export and backup all your Statly data at any time:
-- Download complete backups of your focus records, tasks, and projects
-- Export data in standard formats for portability
-- Maintain control over your productivity data
-- Create regular backups for peace of mind
-
-### Privacy & Security
-- Your TickTick credentials are never stored
-- All data transmission is encrypted (HTTPS)
-- You can disconnect your account at any time
-- Data is stored securely in MongoDB Atlas
-- JWT-based authentication protects your account
-
----
+The React app calls an Express API, which reads and writes MongoDB, syncs from TickTick and sends notes in batches to the Python emotion service. The app and API are hosted on Vercel.
 
 ## Credits
 
-Icon made by [Freepik](https://www.flaticon.com/authors/freepik) from [Flaticon](https://www.flaticon.com/free-icon/timer_2921136)
-
----
-
-Built with dedication to productivity and data visualization.
+Icon by [Freepik](https://www.flaticon.com/authors/freepik) from [Flaticon](https://www.flaticon.com/free-icon/timer_2921136).
