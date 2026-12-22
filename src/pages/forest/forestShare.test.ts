@@ -1,4 +1,4 @@
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it } from 'vitest';
 import { getBars, getRangeLabel, getSlices } from './forestShare';
 
 const row = (date: Date, seconds: number) => ({ startTime: date.toISOString(), seconds });

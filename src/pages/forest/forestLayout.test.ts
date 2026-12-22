@@ -1,4 +1,4 @@
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it } from 'vitest';
 import {
 	GRID_FILL_RATIO,
 	LAND_PADDING_CELLS,

@@ -1,4 +1,4 @@
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it } from 'vitest';
 import { buildDateRangeParams, getDateRangeKey, parseDateRangeParams } from './forestDates';
 
 const today = new Date(2026, 10, 1, 9, 30);

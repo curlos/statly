@@ -1,9 +1,9 @@
-import { describe, expect, it, jest } from '@jest/globals';
+import { describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import FocusRecordMenuItems from './FocusRecordMenuItems';
 
 // The icon pulls in the app's font loading, which these tests have no use for
-jest.mock('./Icon', () => ({ __esModule: true, default: () => null }));
+vi.mock('./Icon', () => ({ __esModule: true, default: () => null }));
 
 const noop = () => undefined;
 

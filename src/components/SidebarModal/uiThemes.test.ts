@@ -1,4 +1,4 @@
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it } from 'vitest';
 import { existsSync } from 'fs';
 import path from 'path';
 import { GAME_THEME_COLORS, LIGHT_GAME_THEMES, UI_THEME_GROUPS } from './uiThemes';

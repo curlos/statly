@@ -1,4 +1,4 @@
-import { beforeAll, beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { applySettingsPatch } from './settingsPatch';
 import {
 	GUEST_RINGS_HEADER,
@@ -34,17 +34,6 @@ describe('isGuestToken', () => {
 });
 
 describe('guest settings', () => {
-	const store: Record<string, string> = {};
-
-	beforeAll(() => {
-		(globalThis as unknown as { localStorage: unknown }).localStorage = {
-			getItem: (key: string) => store[key] ?? null,
-			setItem: (key: string, value: string) => {
-				store[key] = value;
-			},
-		};
-	});
-
 	it('replays changes in order on top of the real settings', () => {
 		saveGuestSettingsPatch({ theme: { color: 'blue-500' } });
 		saveGuestSettingsPatch({ 'pages.forest.landStyle': 'desert' });
@@ -67,37 +56,32 @@ describe('guest settings', () => {
 
 describe('getGuestRingsHeaderValue', () => {
 	const key = 'guestSettingsPatches';
-	const store: Record<string, string> = {};
-
-	beforeAll(() => {
-		(globalThis as unknown as { localStorage: unknown }).localStorage = {
-			getItem: (k: string) => store[k] ?? null,
-			setItem: (k: string, v: string) => {
-				store[k] = v;
-			},
-		};
-	});
-
 	it('sends nothing until a guest has changed a ring', () => {
-		store[key] = JSON.stringify([{ theme: { color: 'blue-500' } }, { 'pages.forest.landStyle': 'desert' }]);
+		localStorage.setItem(
+			key,
+			JSON.stringify([{ theme: { color: 'blue-500' } }, { 'pages.forest.landStyle': 'desert' }])
+		);
 		expect(getGuestRingsHeaderValue()).toBeUndefined();
 	});
 
 	it('sends the rings from the latest change to the pages', () => {
 		const first = [{ id: 'ring-1', goalSeconds: 3600 }];
 		const second = [{ id: 'ring-1', goalSeconds: 7200 }];
-		store[key] = JSON.stringify([
-			{ pages: { focusHoursGoal: { rings: first } } },
-			{ theme: { color: 'blue-500' } },
-			{ pages: { focusHoursGoal: { rings: second } } },
-		]);
+		localStorage.setItem(
+			key,
+			JSON.stringify([
+				{ pages: { focusHoursGoal: { rings: first } } },
+				{ theme: { color: 'blue-500' } },
+				{ pages: { focusHoursGoal: { rings: second } } },
+			])
+		);
 		expect(JSON.parse(decodeURIComponent(getGuestRingsHeaderValue() as string))).toEqual(second);
 	});
 
 	it('sends nothing when the rings are too big for a header', () => {
 		const rings = Array.from({ length: 40 }, (_, i) => ({ id: `ring-${i}`, name: 'x'.repeat(300) }));
-		store[key] = JSON.stringify([{ pages: { focusHoursGoal: { rings } } }]);
-		const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+		localStorage.setItem(key, JSON.stringify([{ pages: { focusHoursGoal: { rings } } }]));
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 		expect(getGuestRingsHeaderValue()).toBeUndefined();
 		expect(warn).toHaveBeenCalled();
 		warn.mockRestore();
@@ -141,20 +125,10 @@ describe('getGuestRequestAction', () => {
 
 describe('withGuestRingsHeader', () => {
 	const key = 'guestSettingsPatches';
-	const store: Record<string, string> = {};
 	const rings = [{ id: 'ring-1', goalSeconds: 14400 }];
 
-	beforeAll(() => {
-		(globalThis as unknown as { localStorage: unknown }).localStorage = {
-			getItem: (k: string) => store[k] ?? null,
-			setItem: (k: string, v: string) => {
-				store[k] = v;
-			},
-		};
-	});
-
 	beforeEach(() => {
-		store[key] = JSON.stringify([{ pages: { focusHoursGoal: { rings } } }]);
+		localStorage.setItem(key, JSON.stringify([{ pages: { focusHoursGoal: { rings } } }]));
 	});
 
 	it('adds the guests rings to the streaks requests', () => {
@@ -185,7 +159,7 @@ describe('withGuestRingsHeader', () => {
 	});
 
 	it('leaves the streaks requests alone until a ring has been changed', () => {
-		store[key] = JSON.stringify([{ theme: { color: 'blue-500' } }]);
+		localStorage.setItem(key, JSON.stringify([{ theme: { color: 'blue-500' } }]));
 		expect(withGuestRingsHeader('/streaks/today')).toBe('/streaks/today');
 	});
 });
@@ -305,21 +279,10 @@ describe('addGuestSettingsPatch', () => {
 
 describe('stored guest settings that are damaged', () => {
 	const key = 'guestSettingsPatches';
-	const store: Record<string, string> = {};
-
-	beforeAll(() => {
-		(globalThis as unknown as { localStorage: unknown }).localStorage = {
-			getItem: (k: string) => store[k] ?? null,
-			setItem: (k: string, v: string) => {
-				store[k] = v;
-			},
-		};
-	});
-
 	it.each([['null'], ['{"theme":{"color":"red-500"}}'], ['"text"'], ['42'], ['not json at all']])(
 		'still loads settings when the storage has %s',
 		(stored) => {
-			store[key] = stored;
+			localStorage.setItem(key, stored);
 			const settings: Record<string, unknown> = { theme: { color: 'red-500' } };
 
 			expect(() => applyGuestSettingsPatches(settings)).not.toThrow();
@@ -331,30 +294,26 @@ describe('stored guest settings that are damaged', () => {
 	it.each([['null'], ['{"theme":{"color":"red-500"}}'], ['not json at all']])(
 		'still saves changes when the storage has %s',
 		(stored) => {
-			store[key] = stored;
+			localStorage.setItem(key, stored);
 
 			saveGuestSettingsPatch({ theme: { color: 'blue-500' } });
 
-			expect(JSON.parse(store[key])).toEqual([{ theme: { color: 'blue-500' } }]);
+			expect(JSON.parse(localStorage.getItem(key) as string)).toEqual([{ theme: { color: 'blue-500' } }]);
 		}
 	);
 
 	it('keeps the good changes and leaves out the ones that are not changes', () => {
-		store[key] = JSON.stringify([
-			{ theme: { color: 'blue-500' } },
-			null,
-			'text',
-			7,
-			['list'],
-			{ autoSyncEnabled: true },
-		]);
+		localStorage.setItem(
+			key,
+			JSON.stringify([{ theme: { color: 'blue-500' } }, null, 'text', 7, ['list'], { autoSyncEnabled: true }])
+		);
 		const settings: Record<string, unknown> = { theme: { color: 'red-500' }, autoSyncEnabled: false };
 
 		applyGuestSettingsPatches(settings);
 		saveGuestSettingsPatch({ 'pages.forest.landStyle': 'desert' });
 
 		expect(settings).toEqual({ theme: { color: 'blue-500' }, autoSyncEnabled: true });
-		expect(JSON.parse(store[key])).toEqual([
+		expect(JSON.parse(localStorage.getItem(key) as string)).toEqual([
 			{ theme: { color: 'blue-500' } },
 			{ autoSyncEnabled: true },
 			{ 'pages.forest.landStyle': 'desert' },

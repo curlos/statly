@@ -7,7 +7,7 @@ An analytics app for your completed tasks and focus sessions. React, Vite, Vike 
 - `src/services/resources/`: the API calls (RTK Query)
 - `src/themes/`: the UI themes; read `src/themes/README.md` before changing or adding one
 
-Commands: `npm run dev` (port 5173), `npm run check` (Prettier, ESLint, types), `npm test` (Jest; one file: `npx jest <path>`), `npm run build`.
+Commands: `npm run dev` (port 5173), `npm run check` (Prettier, ESLint, types), `npm test` (Vitest; one file: `npx vitest run <path>`), `npm run e2e` (Playwright browser tests; needs `statly-backend` next to this folder), `npm run build`.
 
 ## Branches
 - `main` is the live site: every push to it goes online. Never commit, merge or push to it.

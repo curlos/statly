@@ -64,3 +64,8 @@ src/assets/fonts/*
 !src/assets/fonts/ NinDev-RaceFontMoveR/
 
 public/cloudinary
+
+# Test output
+coverage
+test-results
+playwright-report

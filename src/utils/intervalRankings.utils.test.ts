@@ -1,4 +1,4 @@
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it } from 'vitest';
 import { formatRankingDate, getRankingDateRange } from './intervalRankings.utils';
 
 // Local y/m/d of a date, so the checks don't depend on the machine's timezone
