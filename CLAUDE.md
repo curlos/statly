@@ -1,7 +1,25 @@
-1. First think through the problem, read the codebase for relevant files.
-2. The plan should have a list of todo items that you can check off as you complete them.
-3. Before you begin working, check in with me and I will verify the plan.
-4. Then, begin working on the todo items, marking them as complete as you go.
-5. Please every step of the way just give me a high level explanation of what changes you made
-6. Make every task and code change you do as simple as possible. We want to avoid making any massive or complex changes. Every change should impact as little code as possible. Everything is about simplicity.
-7. Finally, give me a summary of the changes you made and any other relevant information.
+# Statly (frontend)
+
+An analytics app for your completed tasks and focus sessions. React, Vite, Vike (server-side rendering), TypeScript, Redux Toolkit with RTK Query, and Tailwind. The API is in the `statly-backend` repo.
+
+- `src/pages/`: one folder per page
+- `src/components/`, `src/hooks/`, `src/utils/`, `src/contexts/`: shared code
+- `src/services/resources/`: the API calls (RTK Query)
+- `src/themes/`: the UI themes; read `src/themes/README.md` before changing or adding one
+
+Commands: `npm run dev` (port 5173), `npm run check` (Prettier, ESLint, types), `npm test` (Jest; one file: `npx jest <path>`), `npm run build`.
+
+## Branches
+- `main` is the live site: every push to it goes online. Never commit, merge or push to it.
+- `develop` is the next version of Statly. Work is done on a branch started from `develop` and merged back into it.
+
+## How to work here
+1. Read the relevant files first, then show a short plan with a todo list. Wait for approval before changing code.
+2. Keep every change as small and simple as possible, and reuse the patterns and utilities that already exist.
+3. Give each function, route or larger block a one-line comment that says what it does. No long explanations.
+4. New behavior gets tests, next to the existing ones, including error and edge cases.
+5. While working, run only the tests for what changed. Before a commit, run `npm run check`, `npm test` and `npm run build`.
+6. Never use the live database for development or tests: use a local MongoDB.
+7. Never commit keys, tokens, `.env` files or anyone's personal data.
+8. Only add fonts, icons and images that are free to use on a website, and note where they came from.
+9. At the end, summarize what changed, what was tested and what wasn't.
