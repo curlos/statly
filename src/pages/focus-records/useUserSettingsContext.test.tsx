@@ -95,6 +95,15 @@ describe('settings', () => {
 		await waitFor(() => expect(result.current.focusRecordsPageSettings.showFocusNotes).toBe(false));
 	});
 
+	it('keeps saved settings of the removed Forest page when another page changes', async () => {
+		const forest = { landStyle: 'desert', hemisphere: 'southern', projectTrees: { a: 'maple_tree' } };
+		const saved = serveSettings({ pages: { ...makeUserSettings().pages, forest } });
+		const { result } = await openSettings();
+		await act(() => result.current.handleUpdateUserSettingForPage('focusRecords', 'showFocusNotes', false));
+
+		expect(saved.pages).toMatchObject({ forest, focusRecords: { showFocusNotes: false } });
+	});
+
 	it('keeps an earlier change to another page', async () => {
 		const saved = serveSettings();
 		const { result } = await openSettings();

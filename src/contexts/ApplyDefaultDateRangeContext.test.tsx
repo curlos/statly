@@ -52,7 +52,7 @@ describe('the default date range', () => {
 		}
 	);
 
-	it.each(['/', '/forest', '/demo'])('is not added on %s', async (path) => {
+	it.each(['/', '/demo'])('is not added on %s', async (path) => {
 		const { settingsLoaded } = renderAt(path);
 		await settingsLoaded();
 		expect(getTestUrl()).toBe(path);
