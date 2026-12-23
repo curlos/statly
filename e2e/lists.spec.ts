@@ -23,6 +23,8 @@ test.describe('focus records', () => {
 
 	test('searching the notes finds only the matching record', async ({ page, filledAccount, openAs }) => {
 		await openAs(filledAccount, '/focus-records');
+		// The filter button is off while the records load
+		await expect(page.getByRole('heading', { name: 'Focus Records (488) - 604h43m' })).toBeVisible();
 		await page.getByRole('button', { name: 'Open filter and sort panel' }).click();
 
 		await page.getByRole('searchbox', { name: 'Search' }).fill('river trail');
@@ -64,6 +66,7 @@ test.describe('completed tasks', () => {
 
 	test('filtering by a project shows only its tasks', async ({ page, filledAccount, openAs }) => {
 		await openAs(filledAccount, '/completed-tasks');
+		await expect(page.getByRole('heading', { name: 'Completed Tasks (212)' })).toBeVisible();
 		await page.getByRole('button', { name: 'Open filter and sort panel' }).click();
 
 		await page.getByRole('checkbox', { name: 'Books' }).click();
