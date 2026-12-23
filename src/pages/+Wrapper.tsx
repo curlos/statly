@@ -39,6 +39,11 @@ import GuestTooltip from '../components/GuestTooltip';
 import CopicFilterDefs from '../components/CopicFilterDefs';
 import DkFilterDefs from '../components/DkFilterDefs';
 import { useEffect } from 'react';
+import { ErrorBoundary } from '@sentry/react';
+import ErrorPage from '../components/ErrorPage';
+import { startErrorReporting } from '../utils/errorReporting';
+
+startErrorReporting();
 
 const globalClasses = 'text-white select-none';
 
@@ -48,11 +53,13 @@ interface WrapperProps {
 
 export const Wrapper: React.FC<WrapperProps> = ({ children }) => {
 	return (
-		<Provider store={store}>
-			<FontLoadingProvider>
-				<ProviderList>{children}</ProviderList>
-			</FontLoadingProvider>
-		</Provider>
+		<ErrorBoundary fallback={<ErrorPage />}>
+			<Provider store={store}>
+				<FontLoadingProvider>
+					<ProviderList>{children}</ProviderList>
+				</FontLoadingProvider>
+			</Provider>
+		</ErrorBoundary>
 	);
 };
 

@@ -1,0 +1,91 @@
+name: Checks
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push stops the checks of the older one
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prettier --check "src/**/*.{ts,tsx}"
+      - run: npm run lint
+      - run: npm run build
+
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  # Browser tests. They start the backend from ../statly-backend, so both are checked out next to each other.
+  e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: statly
+      # The backend's branch with the same name, or develop if it has none
+      - name: Pick the backend branch
+        id: backend
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          if git ls-remote --exit-code --heads https://github.com/curlos/statly-backend "refs/heads/$BRANCH" > /dev/null; then
+            echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          else
+            echo "branch=develop" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v7
+        with:
+          repository: curlos/statly-backend
+          ref: ${{ steps.backend.outputs.branch }}
+          path: statly-backend
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            statly/package-lock.json
+            statly-backend/package-lock.json
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-${{ runner.os }}-${{ hashFiles('statly-backend/src/test-utils/mongoServer.ts') }}
+      - run: npm ci
+        working-directory: statly-backend
+      - run: npm ci
+        working-directory: statly
+      - run: npx playwright install --with-deps chromium
+        working-directory: statly
+      - run: npm run e2e
+        working-directory: statly
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: browser-test-report
+          path: statly/playwright-report
+          retention-days: 7

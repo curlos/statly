@@ -54,6 +54,7 @@
     "@headlessui/react": "^1.7.18",
     "@mdi/js": "^7.4.47",
     "@reduxjs/toolkit": "^2.2.1",
+    "@sentry/react": "^11.29.0",
     "@vercel/node": "^3.2.24",
     "@vite-plugin-vercel/vike": "^9.0.2",
     "apexcharts": "^5.11.0",
