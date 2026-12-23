@@ -102,26 +102,19 @@ html[data-ui-theme]:not([data-ui-theme='default']) .medal-count-x {
 }
 
 /* While any modal or sidebar is open (they're all <dialog open>), lock the page's own scrolling; the modal
-   can still scroll inside itself. Most pages scroll the document; the Stats page scrolls its own full-height
-   container. scrollbar-gutter keeps the scrollbar's space so the page doesn't shift sideways. */
+   can still scroll inside itself. scrollbar-gutter keeps the scrollbar's space so the page doesn't shift sideways. */
 html:has(dialog[open]) {
   overflow: hidden;
   scrollbar-gutter: stable;
 }
 
-html:has(dialog[open]) body,
-html:has(dialog[open]) .h-\[100dvh\].overflow-scroll {
+html:has(dialog[open]) body {
   overflow: hidden;
-}
-
-html:has(dialog[open]) .h-\[100dvh\].overflow-scroll {
-  scrollbar-gutter: stable;
 }
 
 /* The reserved (now empty) scrollbar strip would otherwise be painted as a light track that stands out
    (white in light themes): keep it transparent so the page background shows through */
-html:has(dialog[open]),
-html:has(dialog[open]) .h-\[100dvh\].overflow-scroll {
+html:has(dialog[open]) {
   scrollbar-color: transparent transparent;
 }
 

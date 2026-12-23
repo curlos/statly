@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 
-function useMaxHeight(headerHeight: number, baseHeight = '100dvh') {
+// The window's height minus the header (and the demo banner, if it's showing), as a CSS value
+function useMaxHeight(headerHeight: number, baseHeight = '100dvh - var(--demo-banner-height, 0px)') {
 	const [maxHeight, setMaxHeight] = useState(`calc(${baseHeight} - ${headerHeight}px)`);
 
 	useEffect(() => {

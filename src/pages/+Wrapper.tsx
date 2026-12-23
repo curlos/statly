@@ -29,10 +29,10 @@ import { usePageContext } from 'vike-react/usePageContext';
 import { selectUserToken, selectIsGuest, loginUserSuccess } from '../slices/userSlice';
 import { navigate } from 'vike/client/router';
 import { useAutoSync } from '../hooks/useAutoSync';
-import { handleLogout } from '../utils/logout.utils';
 import { FontLoadingProvider } from '../contexts/useFontLoadingContext';
 import { useGetLoggedInUserQuery } from '../services/resources/usersApi';
 import Toast from '../components/Toast';
+import DemoBanner from '../components/DemoBanner';
 import GuestTooltip from '../components/GuestTooltip';
 import NeonCaveFilterDefs from '../components/NeonCaveFilterDefs';
 import { useEffect } from 'react';
@@ -125,7 +125,6 @@ const LoggedInBase: React.FC<LoggedInBaseProps> = ({ children }) => {
 	const { selectedFontFamilyKey, uiTheme } = themeContext;
 
 	const isGuest = useSelector(selectIsGuest);
-	const dispatch = useDispatch();
 
 	useAutoSync();
 
@@ -136,18 +135,7 @@ const LoggedInBase: React.FC<LoggedInBaseProps> = ({ children }) => {
 
 	return (
 		<div className={globalClasses} style={globalStyle}>
-			{isGuest && (
-				<div role="status" className="bg-color-gray-300 text-center text-[14px] py-1 px-4">
-					You're in demo mode. Changes to settings only affect your browser.{' '}
-					<button
-						type="button"
-						className="underline font-semibold"
-						onClick={() => handleLogout(dispatch, '/signup')}
-					>
-						Sign up to connect your own TickTick
-					</button>
-				</div>
-			)}
+			{isGuest && <DemoBanner />}
 
 			{children}
 
