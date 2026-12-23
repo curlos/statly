@@ -65,18 +65,17 @@ export const useFocusRecordCardColors = ({
 		if (customDisplay.useBackgroundColor) {
 			return customDisplay.backgroundColor;
 		}
-		// Game UI theme cards are panels instead of theme-colored fills: cream/white for the light
-		// looks (Persona 4, Mario Wonder, Pokémon), dark for the rest (Ink & Marker keeps the theme-colored fill, textured like Copic marker)
-		if (uiTheme === 'p4') {
+		// UI theme cards are panels instead of theme-colored fills: cream/white for the light themes, dark for the rest
+		if (uiTheme === 'sunshine') {
 			return '#fff7c2';
 		}
-		if (uiTheme === 'mario-wonder') {
+		if (uiTheme === 'checkerboard') {
 			return '#fff8e6';
 		}
-		if (uiTheme === 'pokemon-rse' || uiTheme === 'pokemon-plat') {
+		if (uiTheme === 'pixel-lavender' || uiTheme === 'pixel-blue') {
 			return '#ffffff';
 		}
-		if (uiTheme !== 'default' && uiTheme !== 'ink-marker') {
+		if (uiTheme !== 'default') {
 			return '#1d1c18';
 		}
 		return lowerOpacity ? getHalfOpacityFillColor(chosenColorObj.hexColor, colorMode) : chosenColorObj.hexColor;

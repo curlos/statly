@@ -407,7 +407,7 @@ const TimelineChart: React.FC<TimelineChartProps> = ({ selectedDates, statsData 
 			)}
 			{tooltipPos && tooltipContent && (
 				<div
-					// Marks this floating tooltip so a themed panel with its own stacking layer (e.g. BF1's
+					// Marks this floating tooltip so a themed panel with its own stacking layer (e.g. Smoke's
 					// frosted glass) lifts itself above its neighbors instead of hiding the tooltip under them.
 					className="ui-theme-floating-tooltip"
 					style={{

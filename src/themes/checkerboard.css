@@ -1,0 +1,564 @@
+/* =========================================================================
+   CHECKERBOARD UI THEME
+   Everything here only applies when <html data-ui-theme="checkerboard"> (a light theme; see LIGHT_THEMES in
+   uiThemes.ts).
+   An olive-gray checkerboard backdrop with dark bars, cream cards with a thick near-black outline and a
+   hard shadow, white pill value boxes, and the selection: a yellow pill/card with a little red pointer
+   at its corner. Titles are bold italic white with a dark outline.
+   Font: Fredoka, a rounded heavy sans.
+   ========================================================================= */
+
+html[data-ui-theme='checkerboard'] {
+	--checkerboard-yellow: #f8d445;
+	--checkerboard-yellow-soft: #fff1b8;
+	--checkerboard-ink: #1a1a1a;
+	--checkerboard-cream: #fff8e6;
+	--checkerboard-olive: #4b5140;
+	--checkerboard-red: #e8322a;
+
+	/* Re-skin the whole site (beats the .light-mode values) */
+	--color-primary-text: var(--checkerboard-ink);
+	--color-gray: #5f6652;
+	--color-gray-25: #26261c;
+	--color-gray-50: #45453a;
+	--color-gray-100: #666653;
+	--color-gray-150: #cfc8ab;
+	--color-gray-200: #f1e9cc;
+	--color-gray-300: #ffffff;
+	--color-gray-600: var(--checkerboard-cream);
+	--color-gray-650: #fbf1d6;
+	--color-gray-700: #5f6652;
+
+	color-scheme: light;
+	accent-color: var(--checkerboard-yellow);
+	font-family: 'Fredoka', sans-serif;
+	font-weight: 500;
+	scrollbar-color: var(--checkerboard-ink) transparent;
+}
+
+/* ---------- Page: olive checkerboard (the sticky header is a dark top bar) ---------- */
+[data-ui-theme='checkerboard'] body {
+	background: repeating-conic-gradient(#626955 0 25%, #596049 0 50%) 0 0 / 56px 56px;
+	background-attachment: fixed;
+	overflow-x: clip;
+}
+
+[data-ui-theme='checkerboard'] .min-h-screen.bg-color-gray-700,
+[data-ui-theme='checkerboard'] .flex-1.bg-color-gray-700,
+[data-ui-theme='checkerboard'] .flex.justify-center.bg-color-gray-700 {
+	background-color: transparent;
+}
+
+/* Sticky page header: a dark top bar, white text */
+[data-ui-theme='checkerboard'] .sticky.bg-color-gray-700 {
+	background-color: rgba(28, 30, 22, 0.92);
+	color: #ffffff;
+}
+
+/* ---------- Typography ---------- */
+/* Page titles: bold italic white with a thick dark outline, like "Settings" */
+[data-ui-theme='checkerboard'] h1,
+[data-ui-theme='checkerboard'] h1.font-bold {
+	font-family: 'Fredoka', sans-serif;
+	font-weight: 700 !important;
+	font-style: italic;
+	color: #ffffff !important;
+	-webkit-text-stroke: 5px var(--checkerboard-ink);
+	paint-order: stroke fill;
+	text-shadow: 2px 3px 0 var(--checkerboard-ink);
+}
+
+[data-ui-theme='checkerboard'] h2,
+[data-ui-theme='checkerboard'] h3 {
+	font-weight: 600 !important;
+	color: var(--checkerboard-ink);
+}
+
+/* ---------- Shape: rounded ---------- */
+[data-ui-theme='checkerboard'] .rounded,
+[data-ui-theme='checkerboard'] .rounded-md {
+	border-radius: 10px;
+}
+
+[data-ui-theme='checkerboard'] .rounded-lg,
+[data-ui-theme='checkerboard'] .rounded-xl,
+[data-ui-theme='checkerboard'] .rounded-2xl,
+[data-ui-theme='checkerboard'] .rounded-3xl {
+	border-radius: 14px;
+}
+
+/* ---------- Cream cards: thick dark outline and a hard shadow ---------- */
+[data-ui-theme='checkerboard'] .ui-theme-card,
+[data-ui-theme='checkerboard'] .bg-color-gray-600.rounded-lg.p-3,
+[data-ui-theme='checkerboard'] .ui-theme-plate,
+[data-ui-theme='checkerboard'] .ui-theme-tile,
+[data-ui-theme='checkerboard'] dialog:not(.ui-theme-sidebar) > div:first-child:not(.ui-theme-bare) {
+	position: relative;
+	background: var(--checkerboard-cream) !important;
+	color: var(--checkerboard-ink);
+	border: 3px solid var(--checkerboard-ink) !important;
+	border-radius: 14px;
+	box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+	transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+/* Hover / selected: the yellow card */
+[data-ui-theme='checkerboard'] .ui-theme-card:hover,
+[data-ui-theme='checkerboard'] .ui-theme-tile:hover {
+	background: var(--checkerboard-yellow-soft) !important;
+}
+
+[data-ui-theme='checkerboard'] .ui-theme-tile[aria-checked='true'] {
+	background: var(--checkerboard-yellow) !important;
+}
+
+/* Loading skeleton bars */
+[data-ui-theme='checkerboard'] .ui-theme-card .animate-pulse {
+	background: rgba(75, 81, 64, 0.16) !important;
+}
+
+/* Stats panels: compact padding; the heading sits in a dark olive strip like a card header */
+[data-ui-theme='checkerboard'] .bg-color-gray-600.rounded-lg.p-3 {
+	padding: 10px;
+}
+
+[data-ui-theme='checkerboard'] .bg-color-gray-600.rounded-lg.p-3 h2:not(button h2) {
+	margin: -10px -10px 8px;
+	padding: 5px 12px;
+	border-radius: 10px 10px 0 0;
+	background: var(--checkerboard-olive);
+	color: #ffffff;
+}
+
+/* Stats date pickers & summary strip: slim, one line */
+[data-ui-theme='checkerboard'] .ui-theme-plate.py-2 {
+	padding: 2px 8px;
+	gap: 6px;
+	white-space: nowrap;
+}
+
+[data-ui-theme='checkerboard'] .ui-theme-plate.p-4 {
+	padding: 10px 12px;
+}
+
+/* The chosen Medal / Challenge panel scrolls: no sideways scrolling */
+[data-ui-theme='checkerboard'] .ui-theme-plate.overflow-auto {
+	overflow-x: hidden;
+}
+
+/* Chosen medal / challenge title bar: the dark olive header strip */
+[data-ui-theme='checkerboard'] .ui-theme-plate .sticky.bg-color-gray-200 {
+	background: var(--checkerboard-olive);
+	color: #ffffff;
+}
+
+/* ---------- Medal & Challenge tiles ---------- */
+/* Clip the tile's contents to its rounded corners, so the square name bar (and its accent stripe) and
+   the challenge image don't poke out past the thick outline */
+[data-ui-theme='checkerboard'] .ui-theme-tile {
+	overflow: hidden;
+	/* The outline is drawn on top of the contents (below) instead of as a border: a real border leaves a
+	   thin sliver of the tile's background showing along the rounded corners, next to the clipped contents */
+	border-width: 0 !important;
+}
+
+[data-ui-theme='checkerboard'] .ui-theme-tile::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: inherit;
+	box-shadow: inset 0 0 0 3px var(--checkerboard-ink);
+	pointer-events: none;
+}
+
+[data-ui-theme='checkerboard'] .ui-theme-tile .bg-color-gray-150,
+[data-ui-theme='checkerboard'] .ui-theme-tile > .bg-color-gray-200 {
+	background: var(--checkerboard-olive);
+	border-left-color: var(--checkerboard-yellow) !important;
+	color: #ffffff;
+}
+
+[data-ui-theme='checkerboard'] .ui-theme-tile[aria-checked='true'] .bg-color-gray-150,
+[data-ui-theme='checkerboard'] .ui-theme-tile > .bg-\[var\(--theme-color\)\] {
+	background: var(--checkerboard-ink);
+	color: var(--checkerboard-yellow) !important;
+}
+
+/* ---------- Modals ---------- */
+[data-ui-theme='checkerboard'] dialog > .ui-theme-bare,
+[data-ui-theme='checkerboard'] dialog > .ui-theme-bare.bg-color-gray-600.rounded-xl.shadow-lg {
+	background: transparent !important;
+	padding: 0 !important;
+	box-shadow: none !important;
+	border: 0 !important;
+}
+
+[data-ui-theme='checkerboard'] dialog:not(.ui-theme-sidebar) > div:first-child:not(.ui-theme-bare) {
+	box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Sidebars: a tall cream card ---------- */
+[data-ui-theme='checkerboard'] .ui-theme-sidebar {
+	background: var(--checkerboard-cream) !important;
+	color: var(--checkerboard-ink);
+	border-left: 4px solid var(--checkerboard-ink) !important;
+	box-shadow: -8px 0 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Boxes and buttons inside sidebars and modals (cookie status, instructions, streak boxes, inputs, small
+   buttons) use the same cream as the sidebar/modal itself and would vanish: white fill with a thin dark
+   outline, like the other panels (sidebars are dialogs too) */
+[data-ui-theme='checkerboard'] dialog .bg-color-gray-600 {
+	background-color: #ffffff;
+	box-shadow: 0 0 0 2px var(--checkerboard-ink);
+}
+
+/* ...radio circles get a thinner ring: the full outline made them look heavy and run into each other,
+   but pale ones (e.g. gray-50) still need a dark edge to show up on cream */
+[data-ui-theme='checkerboard'] dialog label > .bg-color-gray-600.rounded-full {
+	box-shadow: 0 0 0 1.5px var(--checkerboard-ink);
+}
+
+/* The selected dot too, so pale colors (e.g. gray-50) still show as selected inside the white circle */
+[data-ui-theme='checkerboard'] dialog label > .bg-color-gray-600.rounded-full > .rounded-full {
+	box-shadow: 0 0 0 1.5px var(--checkerboard-ink);
+}
+
+/* A little breathing room between radio options (e.g. the theme color list) */
+[data-ui-theme='checkerboard'] label:has(> input[type='radio']) {
+	padding-block: 3px;
+}
+
+/* Icon buttons drawn as white circles (e.g. the Export & Backup icons): same thin dark outline, so they
+   don't fade into the cream (the gray-600 ones already get it from the rule above) */
+[data-ui-theme='checkerboard'] dialog .material-symbols-rounded.bg-color-gray-300 {
+	box-shadow: 0 0 0 2px var(--checkerboard-ink);
+}
+
+/* Borders drawn in the panel color (e.g. the "Delete All ..." rows) match the cream modal and vanish: dark instead.
+   (Only inside modals/sidebars: elsewhere, like the Year Grids squares, the cream border is meant to be a gap.) */
+[data-ui-theme='checkerboard'] dialog .border-color-gray-600 {
+	border-color: var(--checkerboard-ink);
+}
+
+/* Toggle switches (e.g. "Select All"): the white track and knob vanish on cream, so outline them */
+[data-ui-theme='checkerboard'] label > span.w-11.h-6.rounded-full {
+	box-shadow: 0 0 0 2px var(--checkerboard-ink);
+}
+
+[data-ui-theme='checkerboard'] label > span.w-11.h-6.rounded-full > span {
+	border-color: var(--checkerboard-ink);
+}
+
+/* Boxes in the page-background color inside modals (e.g. the "Records 1 to 50" rows while analyzing
+   emotions) would show the olive page color: white with the thin dark outline instead. (Sidebars already
+   make these transparent.) */
+[data-ui-theme='checkerboard'] dialog:not(.ui-theme-sidebar) .bg-color-gray-700 {
+	background-color: #ffffff;
+	/* inset, so the outline isn't clipped when the boxes sit in a scrolling list (like these rows) */
+	box-shadow: inset 0 0 0 2px var(--checkerboard-ink);
+}
+
+/* Status-colored titles in those boxes (yellow "in progress", red, green...): dark outline so any status
+   color reads on white, like the ring values */
+[data-ui-theme='checkerboard'] dialog:not(.ui-theme-sidebar) .bg-color-gray-700 h3[style*='color'] {
+	-webkit-text-stroke: 3px var(--checkerboard-ink);
+	paint-order: stroke fill;
+}
+
+/* Input wrappers (e.g. the Filter sidebar's Search field, the Profile form fields): white with the
+   same thin dark outline as the other boxes, and the yellow focus ring the other inputs use */
+[data-ui-theme='checkerboard'] dialog div:is(.bg-color-gray-300, .bg-color-gray-700):has(> input) {
+	/* gray-700 wrappers (form fields like Name / Email) would otherwise show the olive page color */
+	background-color: #ffffff !important;
+	border-color: transparent;
+	box-shadow: 0 0 0 2px var(--checkerboard-ink);
+}
+
+[data-ui-theme='checkerboard'] dialog div:is(.bg-color-gray-300, .bg-color-gray-700):has(> input):focus-within {
+	box-shadow: 0 0 0 2px var(--checkerboard-ink), 0 0 0 5px var(--checkerboard-yellow);
+}
+
+[data-ui-theme='checkerboard'] .ui-theme-sidebar nav a {
+	font-weight: 600;
+	border: 3px solid transparent;
+	border-radius: 999px;
+	padding-left: 12px;
+}
+
+[data-ui-theme='checkerboard'] .ui-theme-sidebar nav a:hover {
+	background: var(--checkerboard-yellow-soft);
+	border-color: var(--checkerboard-ink);
+}
+
+/* Current page: the yellow pill with the red pointer */
+[data-ui-theme='checkerboard'] .ui-theme-sidebar nav a[aria-current='page'] {
+	position: relative;
+	background: var(--checkerboard-yellow) !important;
+	border-color: var(--checkerboard-ink);
+	color: var(--checkerboard-ink) !important;
+}
+
+/* ---------- Popups (tooltips, menus, dropdowns, toasts) ---------- */
+[data-ui-theme='checkerboard'] .ui-theme-tooltip,
+[data-ui-theme='checkerboard'] .bg-color-gray-600.border-color-gray-150.shadow-xl,
+[data-ui-theme='checkerboard'] .bg-color-gray-600.rounded-xl.shadow-lg,
+[data-ui-theme='checkerboard'] .absolute.top-full.z-50.bg-color-gray-600,
+[data-ui-theme='checkerboard'] .react-tooltip {
+	background: #ffffff !important;
+	border: 3px solid var(--checkerboard-ink) !important;
+	box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35) !important;
+	color: var(--checkerboard-ink) !important;
+	border-radius: 14px !important;
+}
+
+/* Hovered menu row: the yellow pill */
+[data-ui-theme='checkerboard'] .absolute.top-full.z-50 .hover\:bg-color-gray-200:hover,
+[data-ui-theme='checkerboard'] .bg-color-gray-600.border-color-gray-150.shadow-xl .hover\:bg-color-gray-200:hover {
+	background-color: var(--checkerboard-yellow);
+	border-radius: 999px;
+	color: var(--checkerboard-ink) !important;
+}
+
+/* ---------- Buttons ---------- */
+/* Selected / theme-colored: the yellow pill with a thick outline */
+[data-ui-theme='checkerboard'] :is(button, a).bg-\[var\(--theme-color\)\]:not(.ui-theme-card) {
+	position: relative;
+	background: var(--checkerboard-yellow) !important;
+	border: 3px solid var(--checkerboard-ink) !important;
+	border-radius: 999px;
+	color: var(--checkerboard-ink) !important;
+	font-weight: 600;
+}
+
+[data-ui-theme='checkerboard'] :is(button, a).bg-\[var\(--theme-color\)\]:not(.ui-theme-card) * {
+	color: var(--checkerboard-ink) !important;
+}
+
+/* The red pointer badge at the selected item's corner (buttons, tabs, sidebar current page) */
+[data-ui-theme='checkerboard'] :is(button, a).bg-\[var\(--theme-color\)\]:not(.ui-theme-card)::after,
+[data-ui-theme='checkerboard'] [role='tablist'] [role='tab'][aria-selected='true']::after,
+[data-ui-theme='checkerboard'] .ui-theme-sidebar nav a[aria-current='page']::after {
+	content: '';
+	position: absolute;
+	right: -9px;
+	bottom: -11px;
+	width: 20px;
+	height: 20px;
+	background: url('../assets/themes/checkerboard/pointer-badge.svg') center / contain no-repeat;
+	pointer-events: none;
+	z-index: 1;
+}
+
+/* Unselected: the white pill with a thick outline (like "OK") */
+[data-ui-theme='checkerboard'] :is(button, a).bg-color-gray-300 {
+	background: #ffffff !important;
+	border: 3px solid var(--checkerboard-ink);
+	border-radius: 999px;
+	color: var(--checkerboard-ink) !important;
+}
+
+/* Tabs: white pills; the active one is the yellow pill */
+[data-ui-theme='checkerboard'] nav[aria-label='Stats sections'] > *,
+[data-ui-theme='checkerboard'] [role='tablist'] [role='tab'] {
+	position: relative;
+	background: #ffffff !important;
+	border: 3px solid var(--checkerboard-ink) !important;
+	border-radius: 999px !important;
+	color: var(--checkerboard-ink) !important;
+}
+
+[data-ui-theme='checkerboard'] nav[aria-label='Stats sections'] > .bg-\[var\(--theme-color\)\],
+[data-ui-theme='checkerboard'] [role='tablist'] [role='tab'][aria-selected='true'] {
+	background: var(--checkerboard-yellow) !important;
+}
+
+/* ---------- Hover feedback on anything selectable: pale yellow ---------- */
+[data-ui-theme='checkerboard'] :is(a, button, [role='button'], [role='tab'], [role='radio'], [role='menuitem'], .cursor-pointer):is(.bg-color-gray-150, .bg-color-gray-200, .bg-color-gray-300, .bg-color-gray-600, .bg-color-gray-650, .bg-color-gray-700):not(.ui-theme-tile, [aria-selected='true']):hover {
+	background-color: var(--checkerboard-yellow-soft) !important;
+	color: var(--checkerboard-ink) !important;
+}
+
+[data-ui-theme='checkerboard'] [role='tablist'] [role='tab']:not([aria-selected='true']):hover,
+[data-ui-theme='checkerboard'] nav[aria-label='Stats sections'] > *:not(.bg-\[var\(--theme-color\)\]):hover {
+	background: var(--checkerboard-yellow-soft) !important;
+}
+
+[data-ui-theme='checkerboard'] :is(a, button).bg-\[var\(--theme-color\)\]:not(.ui-theme-card):hover {
+	background: #ffdf5c !important;
+}
+
+/* ---------- Inputs: white pills ---------- */
+[data-ui-theme='checkerboard'] input:not([type='checkbox']):not([type='radio']):not([type='range']):not(.bg-transparent),
+[data-ui-theme='checkerboard'] textarea:not(.bg-transparent),
+[data-ui-theme='checkerboard'] select {
+	background-color: #ffffff;
+	border: 3px solid var(--checkerboard-ink);
+	border-radius: 12px;
+	color: var(--checkerboard-ink);
+}
+
+[data-ui-theme='checkerboard'] input:not(.bg-transparent):focus,
+[data-ui-theme='checkerboard'] textarea:not(.bg-transparent):focus,
+[data-ui-theme='checkerboard'] select:focus {
+	outline: none;
+	box-shadow: 0 0 0 3px var(--checkerboard-yellow);
+}
+
+/* ---------- Dividers ---------- */
+[data-ui-theme='checkerboard'] hr {
+	border: 0;
+	border-top: 2px solid rgba(26, 26, 26, 0.25);
+}
+
+/* ---------- Scrollbar ---------- */
+[data-ui-theme='checkerboard'] ::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+[data-ui-theme='checkerboard'] ::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+[data-ui-theme='checkerboard'] ::-webkit-scrollbar-thumb {
+	background: var(--checkerboard-ink);
+	border-radius: 4px;
+}
+
+[data-ui-theme='checkerboard'] ::selection {
+	background: var(--checkerboard-yellow);
+	color: var(--checkerboard-ink);
+}
+
+/* ---------- Mouse cursor: a red pointer; a white glove on hover ---------- */
+[data-ui-theme='checkerboard'],
+[data-ui-theme='checkerboard'] body {
+	cursor: url('../assets/themes/cursors/checkerboard.svg') 3 2, auto;
+}
+
+[data-ui-theme='checkerboard'] a,
+[data-ui-theme='checkerboard'] button,
+[data-ui-theme='checkerboard'] [role='button'],
+[data-ui-theme='checkerboard'] [role='tab'],
+[data-ui-theme='checkerboard'] [role='menuitem'],
+[data-ui-theme='checkerboard'] [role='radio'],
+[data-ui-theme='checkerboard'] label,
+[data-ui-theme='checkerboard'] select,
+[data-ui-theme='checkerboard'] .cursor-pointer {
+	cursor: url('../assets/themes/cursors/checkerboard-pointer.svg') 12 2, pointer;
+}
+
+/* Yellow accent text/icons would vanish on cream and yellow: use a readable dark gold */
+[data-ui-theme='checkerboard'] .text-\[var\(--theme-color\)\] {
+	color: #9a6a00 !important;
+}
+
+/* ...but on black (chart tooltips, the Year Grids day tooltip) the bright yellow reads best */
+[data-ui-theme='checkerboard'] :is(.bg-black.text-\[var\(--theme-color\)\], .bg-black .text-\[var\(--theme-color\)\]) {
+	color: var(--checkerboard-yellow) !important;
+}
+
+/* The site logo sits on the olive page, where the dark gold fades: use the bright yellow with a dark
+   outline-like shadow, like the white-and-black titles next to it */
+[data-ui-theme='checkerboard'] svg[aria-label='Statly'] {
+	color: var(--checkerboard-yellow) !important;
+	filter: drop-shadow(2px 2px 0 var(--checkerboard-ink));
+}
+
+/* A white eye fades on the bright yellow, so it is dark */
+[data-ui-theme='checkerboard'] svg[aria-label='Statly'] circle {
+	fill: var(--checkerboard-ink);
+}
+
+/* ---------- Readability on the olive page (text/icons outside the cream cards) ---------- */
+/* Page top-bar icons (filter, page settings, main menu): white with a dark outline, like the titles */
+[data-ui-theme='checkerboard'] :is(button[aria-label='Open filter sidebar'], button[aria-label='Open page settings'], button[aria-label='Open main menu']) .material-symbols-rounded {
+	color: #ffffff !important;
+	filter: drop-shadow(1.5px 0 0 var(--checkerboard-ink)) drop-shadow(-1.5px 0 0 var(--checkerboard-ink)) drop-shadow(0 1.5px 0 var(--checkerboard-ink)) drop-shadow(0 -1.5px 0 var(--checkerboard-ink));
+}
+
+/* "Filter" / "Filter & Sort" buttons (Medals, Challenges, Focus Records): a white outlined pill */
+[data-ui-theme='checkerboard'] button.rounded-3xl.border.bg-transparent {
+	background: #ffffff !important;
+	border: 3px solid var(--checkerboard-ink) !important;
+	color: var(--checkerboard-ink) !important;
+}
+
+/* Pagination (page numbers, arrows, "..."): dark text would sit right on the olive page, so give the other
+   pages a white outlined pill (the current page is already the yellow pill) */
+[data-ui-theme='checkerboard'] nav[aria-label='Pagination'] button:not(.bg-\[var\(--theme-color\)\]) {
+	background: #ffffff !important;
+	border: 2px solid var(--checkerboard-ink) !important;
+	border-radius: 999px;
+	color: var(--checkerboard-ink) !important;
+}
+
+/* Timeline icons next to Focus Records / Completed Tasks cards: bright yellow, like the timeline line
+   they sit on (the default dark gold faded into the olive page) */
+[data-ui-theme='checkerboard'] .bg-primary-10.rounded-full .material-symbols-rounded {
+	color: var(--theme-color) !important;
+}
+
+/* Focus Records empty state ("No Focus Records") sits on the page */
+[data-ui-theme='checkerboard'] .container.py-12.text-color-gray-25 {
+	color: #ffffff;
+}
+
+/* Focus Time Goal rings (page and Stats card): the ring-colored times, streak counts and fire icons get a
+   dark outline so any ring color (yellow, purple, orange...) reads on both the olive page and cream cards */
+[data-ui-theme='checkerboard'] button[aria-label^='View details for'] p,
+[data-ui-theme='checkerboard'] :is(button[aria-label^='View details for'], button[aria-label^='View streak details for']) .text-orange-500:not(.material-symbols-rounded),
+[data-ui-theme='checkerboard'] button[aria-label='View combined streak details'] span:not(.material-symbols-rounded) {
+	-webkit-text-stroke: 4px var(--checkerboard-ink);
+	paint-order: stroke fill;
+}
+
+[data-ui-theme='checkerboard'] button[aria-label^='View details for'] p .opacity-60 {
+	opacity: 0.85;
+}
+
+[data-ui-theme='checkerboard'] :is(button[aria-label^='View details for'], button[aria-label^='View streak details for']) .material-symbols-rounded.text-orange-500,
+[data-ui-theme='checkerboard'] button[aria-label='View combined streak details'] .material-symbols-rounded {
+	filter: drop-shadow(1px 0 0 var(--checkerboard-ink)) drop-shadow(-1px 0 0 var(--checkerboard-ink)) drop-shadow(0 1px 0 var(--checkerboard-ink)) drop-shadow(0 -1px 0 var(--checkerboard-ink));
+}
+
+/* Green "from yesterday" arrows and "all good" checkmarks (sync status, cookie) are too light on cream:
+   use a deeper green */
+[data-ui-theme='checkerboard'] :is(.text-emerald-500, .text-green-400) {
+	color: #047857 !important;
+}
+
+/* Focus Time Goal page: the ring names sit right on the olive page (no card), where dark ink fades, so
+   use white with a dark outline like the page titles. (The Stats card's smaller version is on cream and stays dark.) */
+[data-ui-theme='checkerboard'] button[aria-label^='View details for'] h2.text-\[22px\] > .truncate {
+	color: #ffffff;
+	-webkit-text-stroke: 4px var(--checkerboard-ink);
+	paint-order: stroke fill;
+}
+
+[data-ui-theme='checkerboard'] .sticky.bg-color-gray-700 .text-\[var\(--theme-color\)\],
+[data-ui-theme='checkerboard'] .sticky.bg-color-gray-700 [style*='rgb(250, 208, 44)'] {
+	color: var(--checkerboard-yellow) !important;
+}
+
+/* Gray icon buttons (e.g. the filter button) would fade into the page background: use the ink color */
+[data-ui-theme='checkerboard'] button.bg-transparent > .material-symbols-rounded.text-color-gray-100 {
+	color: var(--checkerboard-ink);
+}
+
+/* Chart "empty" areas: warm cream-gray (colored in JS; CSS fill overrides it) */
+[data-ui-theme='checkerboard'] .apexcharts-heatmap-rect[fill='#E9E9E9' i] {
+	fill: #ece4c8;
+}
+
+[data-ui-theme='checkerboard'] .recharts-bar-background-rectangle {
+	fill: #efe7cc;
+}
+
+/* Accessibility: Fredoka's x-height (~0.49) is a bit below the default system font's (0.51 regular,
+   ~0.525 bold); 0.53 keeps every weight, titles included, at least as large as the default. */
+html[data-ui-theme='checkerboard'] {
+	font-size-adjust: 0.53;
+}

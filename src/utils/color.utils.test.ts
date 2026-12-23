@@ -24,13 +24,13 @@ describe('getAccentOnLightBackground', () => {
 });
 
 describe('getHeatmapMaxDarken', () => {
-	it('caps darkening for the near-white Battlefield 1 accent', () => {
-		expect(getHeatmapMaxDarken('bf1')).toBe(0.6);
+	it('caps darkening for the near-white Smoke accent', () => {
+		expect(getHeatmapMaxDarken('smoke')).toBe(0.6);
 	});
 
-	it('does not cap the Blue/Red Team variants, whose accents are saturated', () => {
-		expect(getHeatmapMaxDarken('bf1-blue')).toBeUndefined();
-		expect(getHeatmapMaxDarken('bf1-red')).toBeUndefined();
+	it('does not cap the Blue/Red variants, whose accents are saturated', () => {
+		expect(getHeatmapMaxDarken('smoke-blue')).toBeUndefined();
+		expect(getHeatmapMaxDarken('smoke-red')).toBeUndefined();
 	});
 
 	it('does not cap other themes', () => {

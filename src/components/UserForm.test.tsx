@@ -43,6 +43,19 @@ const SIGNUP = {
 	'Confirm Password': 'Password1!',
 };
 
+describe('logo', () => {
+	it.each([
+		['a dark theme', 'steel-amber', 'dark', '/logo-dark.svg'],
+		['a light theme, even in dark mode', 'sunshine', 'dark', '/logo-light.svg'],
+		['Minimal in light mode', 'default', 'light', '/logo-light.svg'],
+	])('fits %s', (_name, uiTheme, colorMode, logo) => {
+		localStorage.setItem('ui-theme', uiTheme);
+		localStorage.setItem('color-mode', colorMode);
+		open('login');
+		expect(screen.getByAltText('Statly logo').getAttribute('src')).toBe(logo);
+	});
+});
+
 describe('login', () => {
 	it.each([
 		['no email', { Email: '' }, 'Email is required'],

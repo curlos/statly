@@ -11,7 +11,7 @@ test('a changed page setting is saved to the account', async ({ page, otherVisit
 	await expect(page.getByRole('article')).toHaveCount(10);
 
 	// The same account in another browser
-	await otherVisitor.goto('/checklist-icon.svg');
+	await otherVisitor.goto('/favicon.svg');
 	await otherVisitor.evaluate((token) => localStorage.setItem('token', token), filledAccount.token);
 	await otherVisitor.goto('/focus-records');
 	await expect(otherVisitor.getByRole('article')).toHaveCount(10);

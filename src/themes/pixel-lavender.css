@@ -1,0 +1,515 @@
+/* =========================================================================
+   PIXEL LAVENDER UI THEME
+   Everything here only applies when <html data-ui-theme="pixel-lavender"> (a light theme; see LIGHT_THEMES in
+   uiThemes.ts).
+   A flat periwinkle screen, white rounded boxes with a slate double frame, dark-gray pixel text with a
+   soft shadow, orange option labels and red chosen values, and the selection: the chosen row turns
+   white (the rest are gray) with a black ▶ arrow. Tooltips use a mint-framed box.
+   Font: "Pixel Operator" by Jayvee Enaguas (CC0).
+   ========================================================================= */
+
+html[data-ui-theme='pixel-lavender'] {
+	--pixel-lavender-periwinkle: #8f90f0;
+	--pixel-lavender-ink: #383848;
+	--pixel-lavender-frame: #2c2c48;
+	--pixel-lavender-band: #8888a8;
+	--pixel-lavender-gray-row: #c4c4d0;
+	--pixel-lavender-orange: #a85200;
+	--pixel-lavender-red: #d02828;
+	--pixel-lavender-mint: #58c8a0;
+
+	/* Re-skin the whole site (beats the .light-mode values) */
+	--color-primary-text: var(--pixel-lavender-ink);
+	--color-gray: var(--pixel-lavender-periwinkle);
+	--color-gray-25: #303040;
+	--color-gray-50: #4a4a5a;
+	--color-gray-100: #666676;
+	--color-gray-150: #b8b8c8;
+	--color-gray-200: #e6e6ee;
+	--color-gray-300: var(--pixel-lavender-gray-row);
+	--color-gray-600: #ffffff;
+	--color-gray-650: #f4f4f8;
+	--color-gray-700: var(--pixel-lavender-periwinkle);
+
+	color-scheme: light;
+	accent-color: var(--pixel-lavender-red);
+	font-family: 'Pixel Operator', monospace;
+	scrollbar-color: var(--pixel-lavender-frame) transparent;
+}
+
+/* ---------- Page: flat periwinkle, like the main menu ---------- */
+[data-ui-theme='pixel-lavender'] body {
+	background: var(--pixel-lavender-periwinkle);
+	overflow-x: clip;
+	/* The text has a soft light shadow */
+	text-shadow: 1px 1px 0 rgba(168, 168, 184, 0.55);
+}
+
+[data-ui-theme='pixel-lavender'] .min-h-screen.bg-color-gray-700,
+[data-ui-theme='pixel-lavender'] .flex-1.bg-color-gray-700,
+[data-ui-theme='pixel-lavender'] .flex.justify-center.bg-color-gray-700 {
+	background-color: transparent;
+}
+
+[data-ui-theme='pixel-lavender'] .sticky.bg-color-gray-700 {
+	background-color: rgba(143, 144, 240, 0.95);
+}
+
+/* ---------- Typography ---------- */
+/* Page titles: dark caps on the periwinkle screen, like "OPTION" */
+[data-ui-theme='pixel-lavender'] h1,
+[data-ui-theme='pixel-lavender'] h1.font-bold {
+	font-family: 'Pixel Operator', monospace;
+	font-weight: 400 !important;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #262636 !important;
+	text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Panel headings: orange with a darker shadow, like "TEXT SPEED" */
+[data-ui-theme='pixel-lavender'] h2,
+[data-ui-theme='pixel-lavender'] h3 {
+	font-weight: 400 !important;
+	text-transform: uppercase;
+	color: var(--pixel-lavender-orange);
+	text-shadow: 1px 1px 0 #f0c890;
+}
+
+/* ---------- Shape: rounded boxes ---------- */
+[data-ui-theme='pixel-lavender'] .rounded,
+[data-ui-theme='pixel-lavender'] .rounded-md {
+	border-radius: 5px;
+}
+
+[data-ui-theme='pixel-lavender'] .rounded-lg,
+[data-ui-theme='pixel-lavender'] .rounded-xl,
+[data-ui-theme='pixel-lavender'] .rounded-2xl,
+[data-ui-theme='pixel-lavender'] .rounded-3xl {
+	border-radius: 8px;
+}
+
+/* ---------- White boxes with the slate double frame ---------- */
+[data-ui-theme='pixel-lavender'] .ui-theme-card,
+[data-ui-theme='pixel-lavender'] .bg-color-gray-600.rounded-lg.p-3,
+[data-ui-theme='pixel-lavender'] .ui-theme-plate,
+[data-ui-theme='pixel-lavender'] .ui-theme-tile,
+[data-ui-theme='pixel-lavender'] dialog:not(.ui-theme-sidebar) > div:first-child:not(.ui-theme-bare) {
+	position: relative;
+	background: #ffffff !important;
+	color: var(--pixel-lavender-ink);
+	border: 2px solid var(--pixel-lavender-frame) !important;
+	border-radius: 8px;
+	box-shadow: inset 0 0 0 3px var(--pixel-lavender-band), inset 0 0 0 4px #dcdce8;
+}
+
+/* Hover / selected: the frame's inner band lights up red, like the battle box edge */
+[data-ui-theme='pixel-lavender'] .ui-theme-card:hover {
+	box-shadow: inset 0 0 0 3px #e87070, inset 0 0 0 4px #f8d8d8;
+}
+
+/* Medal / Challenge tiles: the frame is drawn on top of the contents (not as a border) and the tile is
+   clipped to its rounded corners, so the square name bar can't cover the frame at the corners */
+[data-ui-theme='pixel-lavender'] .ui-theme-tile {
+	overflow: hidden;
+	border-width: 0 !important;
+	box-shadow: none;
+	/* the frame + inner band are 5px wide: keep the name bar and contents inside them */
+	padding: 5px;
+}
+
+[data-ui-theme='pixel-lavender'] .ui-theme-tile::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: inherit;
+	box-shadow: inset 0 0 0 2px var(--pixel-lavender-frame), inset 0 0 0 5px var(--pixel-lavender-band), inset 0 0 0 6px #dcdce8;
+	pointer-events: none;
+}
+
+[data-ui-theme='pixel-lavender'] .ui-theme-tile:hover::after {
+	box-shadow: inset 0 0 0 2px var(--pixel-lavender-frame), inset 0 0 0 5px #e87070, inset 0 0 0 6px #f8d8d8;
+}
+
+[data-ui-theme='pixel-lavender'] .ui-theme-tile[aria-checked='true']::after {
+	box-shadow: inset 0 0 0 2px var(--pixel-lavender-frame), inset 0 0 0 5px var(--pixel-lavender-red), inset 0 0 0 6px #f8d8d8;
+}
+
+/* Loading skeleton bars */
+[data-ui-theme='pixel-lavender'] .ui-theme-card .animate-pulse {
+	background: rgba(136, 136, 168, 0.25) !important;
+}
+
+/* Stats panels: compact padding */
+[data-ui-theme='pixel-lavender'] .bg-color-gray-600.rounded-lg.p-3 {
+	padding: 10px 12px;
+}
+
+/* Stats date pickers & summary strip: slim, one line */
+[data-ui-theme='pixel-lavender'] .ui-theme-plate.py-2 {
+	padding: 3px 8px;
+	gap: 6px;
+	white-space: nowrap;
+}
+
+[data-ui-theme='pixel-lavender'] .ui-theme-plate.p-4 {
+	padding: 10px 12px;
+}
+
+/* The chosen Medal / Challenge panel scrolls: no sideways scrolling */
+[data-ui-theme='pixel-lavender'] .ui-theme-plate.overflow-auto {
+	overflow-x: hidden;
+	/* keep the contents (and the sticky title bar) inside the frame's inner band, which is drawn beneath them */
+	padding: 4px;
+}
+
+/* Chosen medal / challenge title bar: like the gray HP-box name strip */
+[data-ui-theme='pixel-lavender'] .ui-theme-plate .sticky.bg-color-gray-200 {
+	background: #ececf4;
+	border-bottom: 2px solid var(--pixel-lavender-band);
+	color: var(--pixel-lavender-ink);
+}
+
+/* ---------- Medal & Challenge tiles ---------- */
+[data-ui-theme='pixel-lavender'] .ui-theme-tile .bg-color-gray-150,
+[data-ui-theme='pixel-lavender'] .ui-theme-tile > .bg-color-gray-200 {
+	background: var(--pixel-lavender-gray-row);
+	border-left-color: var(--pixel-lavender-frame) !important;
+	color: var(--pixel-lavender-ink);
+}
+
+[data-ui-theme='pixel-lavender'] .ui-theme-tile[aria-checked='true'] .bg-color-gray-150,
+[data-ui-theme='pixel-lavender'] .ui-theme-tile > .bg-\[var\(--theme-color\)\] {
+	background: #ffffff;
+	color: var(--pixel-lavender-red) !important;
+}
+
+/* ---------- Modals ---------- */
+[data-ui-theme='pixel-lavender'] dialog > .ui-theme-bare,
+[data-ui-theme='pixel-lavender'] dialog > .ui-theme-bare.bg-color-gray-600.rounded-xl.shadow-lg {
+	background: transparent !important;
+	padding: 0 !important;
+	box-shadow: none !important;
+	border: 0 !important;
+}
+
+/* ---------- Sidebars: a tall white menu box (like the START menu) ---------- */
+[data-ui-theme='pixel-lavender'] .ui-theme-sidebar {
+	background: #ffffff !important;
+	color: var(--pixel-lavender-ink);
+	border-left: 3px solid var(--pixel-lavender-frame) !important;
+	box-shadow: inset 4px 0 0 var(--pixel-lavender-band), inset 5px 0 0 #dcdce8, -6px 0 20px rgba(44, 44, 72, 0.35);
+}
+
+[data-ui-theme='pixel-lavender'] .ui-theme-sidebar nav a {
+	text-transform: uppercase;
+	padding-left: 18px;
+}
+
+[data-ui-theme='pixel-lavender'] .ui-theme-sidebar nav a:hover {
+	background: #ececf4;
+}
+
+/* Current page: the ▶ arrow */
+[data-ui-theme='pixel-lavender'] .ui-theme-sidebar nav a[aria-current='page'] {
+	position: relative;
+	color: var(--pixel-lavender-ink) !important;
+}
+
+[data-ui-theme='pixel-lavender'] .ui-theme-sidebar nav a[aria-current='page']::before {
+	content: '';
+	position: absolute;
+	left: 4px;
+	top: 50%;
+	transform: translateY(-50%);
+	border-left: 8px solid var(--pixel-lavender-ink);
+	border-top: 6px solid transparent;
+	border-bottom: 6px solid transparent;
+}
+
+/* ---------- Popups: tooltips are the mint-framed dialogue box; menus are white boxes ---------- */
+[data-ui-theme='pixel-lavender'] .ui-theme-tooltip,
+[data-ui-theme='pixel-lavender'] .react-tooltip {
+	background: #ffffff !important;
+	border: 3px solid var(--pixel-lavender-mint) !important;
+	box-shadow: inset 0 0 0 2px #b8ecd8, 0 0 0 2px #307860 !important;
+	color: var(--pixel-lavender-ink) !important;
+	border-radius: 6px !important;
+}
+
+[data-ui-theme='pixel-lavender'] .bg-color-gray-600.border-color-gray-150.shadow-xl,
+[data-ui-theme='pixel-lavender'] .bg-color-gray-600.rounded-xl.shadow-lg,
+[data-ui-theme='pixel-lavender'] .absolute.top-full.z-50.bg-color-gray-600 {
+	background: #ffffff !important;
+	border: 2px solid var(--pixel-lavender-frame) !important;
+	box-shadow: inset 0 0 0 3px var(--pixel-lavender-band), inset 0 0 0 4px #dcdce8, 0 6px 16px rgba(44, 44, 72, 0.3) !important;
+	color: var(--pixel-lavender-ink) !important;
+	border-radius: 8px !important;
+}
+
+/* Hovered menu row: light gray-blue, like a highlighted menu row */
+[data-ui-theme='pixel-lavender'] .absolute.top-full.z-50 .hover\:bg-color-gray-200:hover,
+[data-ui-theme='pixel-lavender'] .bg-color-gray-600.border-color-gray-150.shadow-xl .hover\:bg-color-gray-200:hover {
+	background-color: #e2e2f0;
+	color: var(--pixel-lavender-ink) !important;
+}
+
+/* ---------- Buttons ---------- */
+/* Selected / theme-colored: the white row with a ▶ arrow */
+[data-ui-theme='pixel-lavender'] :is(button, a).bg-\[var\(--theme-color\)\]:not(.ui-theme-card) {
+	background: #ffffff !important;
+	border: 2px solid var(--pixel-lavender-frame) !important;
+	color: var(--pixel-lavender-ink) !important;
+}
+
+[data-ui-theme='pixel-lavender'] :is(button, a).bg-\[var\(--theme-color\)\]:not(.ui-theme-card) * {
+	color: var(--pixel-lavender-ink) !important;
+}
+
+[data-ui-theme='pixel-lavender'] :is(button, a).bg-\[var\(--theme-color\)\]:not(.ui-theme-card)::before,
+[data-ui-theme='pixel-lavender'] [role='tablist'] [role='tab'][aria-selected='true']::before {
+	content: '';
+	display: inline-block;
+	vertical-align: middle;
+	margin-right: 5px;
+	border-left: 7px solid var(--pixel-lavender-ink);
+	border-top: 5px solid transparent;
+	border-bottom: 5px solid transparent;
+}
+
+/* Unselected: the gray row (like "OPTION" on the main menu) */
+[data-ui-theme='pixel-lavender'] :is(button, a).bg-color-gray-300 {
+	background: var(--pixel-lavender-gray-row) !important;
+	border: 2px solid var(--pixel-lavender-frame);
+	color: var(--pixel-lavender-ink) !important;
+}
+
+/* Tabs: gray rows; the active one is white with the arrow */
+[data-ui-theme='pixel-lavender'] nav[aria-label='Stats sections'] > *,
+[data-ui-theme='pixel-lavender'] [role='tablist'] [role='tab'] {
+	background: var(--pixel-lavender-gray-row) !important;
+	border: 2px solid var(--pixel-lavender-frame) !important;
+	color: var(--pixel-lavender-ink) !important;
+	text-transform: uppercase;
+}
+
+[data-ui-theme='pixel-lavender'] nav[aria-label='Stats sections'] > .bg-\[var\(--theme-color\)\],
+[data-ui-theme='pixel-lavender'] [role='tablist'] [role='tab'][aria-selected='true'] {
+	background: #ffffff !important;
+}
+
+/* ---------- Hover feedback on anything selectable: the row turns white ---------- */
+[data-ui-theme='pixel-lavender'] :is(a, button, [role='button'], [role='tab'], [role='radio'], [role='menuitem'], .cursor-pointer):is(.bg-color-gray-150, .bg-color-gray-200, .bg-color-gray-300, .bg-color-gray-600, .bg-color-gray-650, .bg-color-gray-700):not(.ui-theme-tile, [aria-selected='true']):hover {
+	background-color: #ffffff !important;
+	color: var(--pixel-lavender-ink) !important;
+}
+
+[data-ui-theme='pixel-lavender'] [role='tablist'] [role='tab']:not([aria-selected='true']):hover,
+[data-ui-theme='pixel-lavender'] nav[aria-label='Stats sections'] > *:not(.bg-\[var\(--theme-color\)\]):hover {
+	background: #ffffff !important;
+}
+
+[data-ui-theme='pixel-lavender'] :is(a, button).bg-\[var\(--theme-color\)\]:not(.ui-theme-card):hover {
+	background: #f4f4fa !important;
+}
+
+[data-ui-theme='pixel-lavender'] :is(a:not([class*='bg-']), button.bg-transparent):hover {
+	color: var(--pixel-lavender-red) !important;
+}
+
+/* ---------- Inputs ---------- */
+[data-ui-theme='pixel-lavender'] input:not([type='checkbox']):not([type='radio']):not([type='range']):not(.bg-transparent),
+[data-ui-theme='pixel-lavender'] textarea:not(.bg-transparent),
+[data-ui-theme='pixel-lavender'] select {
+	background-color: #ffffff;
+	border: 2px solid var(--pixel-lavender-frame);
+	border-radius: 5px;
+	color: var(--pixel-lavender-ink);
+}
+
+[data-ui-theme='pixel-lavender'] input:not(.bg-transparent):focus,
+[data-ui-theme='pixel-lavender'] textarea:not(.bg-transparent):focus,
+[data-ui-theme='pixel-lavender'] select:focus {
+	outline: none;
+	box-shadow: inset 0 0 0 2px var(--pixel-lavender-band);
+}
+
+/* ---------- Dividers ---------- */
+[data-ui-theme='pixel-lavender'] hr {
+	border: 0;
+	border-top: 2px solid var(--pixel-lavender-band);
+}
+
+/* ---------- Scrollbar ---------- */
+[data-ui-theme='pixel-lavender'] ::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+[data-ui-theme='pixel-lavender'] ::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+[data-ui-theme='pixel-lavender'] ::-webkit-scrollbar-thumb {
+	background: var(--pixel-lavender-frame);
+	border-radius: 4px;
+}
+
+[data-ui-theme='pixel-lavender'] ::selection {
+	background: #58c8a0;
+	color: #ffffff;
+}
+
+/* ---------- Mouse cursor: white arrow; the white pointing glove on hover ---------- */
+[data-ui-theme='pixel-lavender'],
+[data-ui-theme='pixel-lavender'] body {
+	cursor: url('../assets/themes/cursors/pixel-lavender.svg') 3 2, auto;
+}
+
+[data-ui-theme='pixel-lavender'] a,
+[data-ui-theme='pixel-lavender'] button,
+[data-ui-theme='pixel-lavender'] [role='button'],
+[data-ui-theme='pixel-lavender'] [role='tab'],
+[data-ui-theme='pixel-lavender'] [role='menuitem'],
+[data-ui-theme='pixel-lavender'] [role='radio'],
+[data-ui-theme='pixel-lavender'] label,
+[data-ui-theme='pixel-lavender'] select,
+[data-ui-theme='pixel-lavender'] .cursor-pointer {
+	cursor: url('../assets/themes/cursors/pixel-lavender-pointer.svg') 12 2, pointer;
+}
+
+/* Accent text: red for chosen values, darkened a little to read on white */
+[data-ui-theme='pixel-lavender'] .text-\[var\(--theme-color\)\] {
+	color: var(--pixel-lavender-red) !important;
+}
+
+/* Gray icon buttons (e.g. the filter button) would fade into the page background: use the ink color */
+[data-ui-theme='pixel-lavender'] button.bg-transparent > .material-symbols-rounded.text-color-gray-100 {
+	color: var(--pixel-lavender-ink);
+}
+
+/* ---------- Value fields: white text boxes (grey is the "unselected row", not a field) ---------- */
+/* Dropdown buttons (e.g. "All", "Days", "Month") */
+[data-ui-theme='pixel-lavender'] button.bg-color-gray-300[aria-label^='Select option'] {
+	background: #ffffff !important;
+	border: 2px solid var(--pixel-lavender-frame) !important;
+	color: var(--pixel-lavender-ink) !important;
+}
+
+/* Action buttons in sidebars (e.g. "Analyze Note Emotions", "Revalidate Midnight Crossing"): white like
+   "Sync Now", not the grey unselected-row look (which stays for unselected options on the pages) */
+[data-ui-theme='pixel-lavender'] .ui-theme-sidebar button.bg-color-gray-300.rounded-full {
+	background: #ffffff !important;
+	border: 2px solid var(--pixel-lavender-frame) !important;
+	color: var(--pixel-lavender-ink) !important;
+}
+
+/* Boxes inside sidebars/modals (streak boxes, "Days goal met", streak list rows, cookie status...) are white
+   on the white panel, so give them the frame (inset, so scrolling lists don't clip it) */
+[data-ui-theme='pixel-lavender'] dialog .bg-color-gray-600 {
+	box-shadow: inset 0 0 0 2px var(--pixel-lavender-frame);
+}
+
+/* Icon buttons drawn as small boxes (Details card's group/sort/copy, Export & Backup, Import icons): white
+   with the frame, not the grey "unselected row" look */
+[data-ui-theme='pixel-lavender'] .material-symbols-rounded:is(.bg-color-gray-300, .bg-color-gray-600) {
+	background-color: #ffffff !important;
+	border-color: var(--pixel-lavender-frame) !important;
+}
+
+/* ...the ones without their own border (in sidebars/modals) get the frame drawn inside, so they keep their size */
+[data-ui-theme='pixel-lavender'] dialog .material-symbols-rounded:is(.bg-color-gray-300, .bg-color-gray-600):not(.border) {
+	box-shadow: inset 0 0 0 2px var(--pixel-lavender-frame);
+}
+
+/* Input wrappers in sidebars/modals (Search field, Profile form fields): white with the frame */
+[data-ui-theme='pixel-lavender'] dialog div:is(.bg-color-gray-300, .bg-color-gray-700):has(> input) {
+	background-color: #ffffff !important;
+	border: 2px solid var(--pixel-lavender-frame);
+}
+
+[data-ui-theme='pixel-lavender'] dialog div:is(.bg-color-gray-300, .bg-color-gray-700):has(> input):focus-within {
+	box-shadow: inset 0 0 0 2px var(--pixel-lavender-band);
+}
+
+/* Page-colored boxes inside modals (e.g. the "Records 1 to 50" rows) would show the periwinkle page:
+   white with the frame (inset, so scrolling lists don't clip it) */
+[data-ui-theme='pixel-lavender'] dialog:not(.ui-theme-sidebar) .bg-color-gray-700:not(:has(> input)) {
+	background-color: #ffffff;
+	box-shadow: inset 0 0 0 2px var(--pixel-lavender-frame);
+}
+
+/* "Filter" / "Filter & Sort" buttons and pagination sit on the periwinkle page: white with the full frame
+   (their thin grey line barely showed) */
+[data-ui-theme='pixel-lavender'] button.rounded-3xl.border.bg-transparent,
+[data-ui-theme='pixel-lavender'] nav[aria-label='Pagination'] button:not(.bg-\[var\(--theme-color\)\]) {
+	background: #ffffff !important;
+	border: 2px solid var(--pixel-lavender-frame) !important;
+	color: var(--pixel-lavender-ink) !important;
+}
+
+/* Applied-filter chips (e.g. "Projects (TickTick): ...") are filled with the red accent: white text reads
+   better on it than the dark ink */
+[data-ui-theme='pixel-lavender'] div.bg-\[var\(--theme-color\)\].rounded-xl.text-\[14px\] {
+	color: #ffffff;
+	text-shadow: 1px 1px 0 #801818;
+}
+
+/* ---------- Readability on the periwinkle page (outside the white boxes) ---------- */
+/* Site logo and the top-bar icons (filter, page settings, main menu): white with a dark outline */
+[data-ui-theme='pixel-lavender'] svg[aria-label='Statly'],
+[data-ui-theme='pixel-lavender'] :is(button[aria-label='Open filter sidebar'], button[aria-label='Open page settings'], button[aria-label='Open main menu']) .material-symbols-rounded {
+	color: #ffffff !important;
+	filter: drop-shadow(1px 0 0 var(--pixel-lavender-frame)) drop-shadow(-1px 0 0 var(--pixel-lavender-frame)) drop-shadow(0 1px 0 var(--pixel-lavender-frame)) drop-shadow(0 -1px 0 var(--pixel-lavender-frame));
+}
+
+/* The logo is white here, so its eye is dark */
+[data-ui-theme='pixel-lavender'] svg[aria-label='Statly'] circle {
+	fill: var(--pixel-lavender-ink);
+}
+
+/* Focus Time Goal page: ring names are white with a dark outline (the Stats card's smaller version sits on
+   a white box and keeps the orange heading style) */
+[data-ui-theme='pixel-lavender'] button[aria-label^='View details for'] h2.text-\[22px\] > .truncate {
+	color: #ffffff;
+	text-shadow: 1px 0 0 var(--pixel-lavender-frame), -1px 0 0 var(--pixel-lavender-frame), 0 1px 0 var(--pixel-lavender-frame), 0 -1px 0 var(--pixel-lavender-frame), 1px 1px 0 var(--pixel-lavender-frame);
+}
+
+/* Ring-colored times, streak counts and fire icons: a thin dark outline so any ring color (yellow, purple,
+   orange...) reads on the periwinkle page and on white (a text stroke would clog the thin pixel font) */
+[data-ui-theme='pixel-lavender'] button[aria-label^='View details for'] p,
+[data-ui-theme='pixel-lavender'] :is(button[aria-label^='View details for'], button[aria-label^='View streak details for']) .text-orange-500:not(.material-symbols-rounded),
+[data-ui-theme='pixel-lavender'] button[aria-label='View combined streak details'] span:not(.material-symbols-rounded) {
+	text-shadow: 1px 0 0 var(--pixel-lavender-frame), -1px 0 0 var(--pixel-lavender-frame), 0 1px 0 var(--pixel-lavender-frame), 0 -1px 0 var(--pixel-lavender-frame), 1px 1px 0 var(--pixel-lavender-frame);
+}
+
+[data-ui-theme='pixel-lavender'] button[aria-label^='View details for'] p .opacity-60 {
+	opacity: 0.85;
+}
+
+[data-ui-theme='pixel-lavender'] :is(button[aria-label^='View details for'], button[aria-label^='View streak details for']) .material-symbols-rounded.text-orange-500,
+[data-ui-theme='pixel-lavender'] button[aria-label='View combined streak details'] .material-symbols-rounded {
+	filter: drop-shadow(1px 0 0 var(--pixel-lavender-frame)) drop-shadow(-1px 0 0 var(--pixel-lavender-frame)) drop-shadow(0 1px 0 var(--pixel-lavender-frame)) drop-shadow(0 -1px 0 var(--pixel-lavender-frame));
+}
+
+/* Chart "empty" areas: pale gray-blue (colored in JS; CSS fill overrides it) */
+[data-ui-theme='pixel-lavender'] .apexcharts-heatmap-rect[fill='#E9E9E9' i] {
+	fill: #e4e4f0;
+}
+
+[data-ui-theme='pixel-lavender'] .recharts-bar-background-rectangle {
+	fill: #e8e8f2;
+}
+
+/* Accessibility: Pixel Operator's x-height (0.44) is below the default system font's (0.51 regular,
+   ~0.525 bold); 0.53 scales it up (~19px for 16px text) so every weight reads at least as large as the default. */
+html[data-ui-theme='pixel-lavender'] {
+	font-size-adjust: 0.53;
+}
+
+/* Green "from yesterday" arrows and "all good" checkmarks (sync status, cookie) are too light on the
+   light panels and sidebar: a deeper green */
+[data-ui-theme='pixel-lavender'] :is(.text-emerald-500, .text-green-400) {
+	color: #047857 !important;
+}

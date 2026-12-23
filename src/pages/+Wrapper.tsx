@@ -1,23 +1,21 @@
 import '../index.css';
 import '../App.css';
 import '../fonts';
-import '../themes/hades.css';
-import '../themes/p3r.css';
-import '../themes/p4.css';
-import '../themes/p5.css';
-import '../themes/cyberpunk.css';
-import '../themes/ff7r.css';
-import '../themes/mgs.css';
-import '../themes/rdr2.css';
-import '../themes/bf1.css';
-import '../themes/warzone.css';
-import '../themes/hades2.css';
-import '../themes/sotn.css';
-import '../themes/mario-wonder.css';
-import '../themes/pokemon-rse.css';
-import '../themes/pokemon-plat.css';
-import '../themes/dk-bananza.css';
-import '../themes/ink-marker.css';
+import '../themes/steel-amber.css';
+import '../themes/smoke.css';
+import '../themes/mint-night.css';
+import '../themes/charcoal-red.css';
+import '../themes/red-halftone.css';
+import '../themes/red-neon.css';
+import '../themes/neon-cave.css';
+import '../themes/green-terminal.css';
+import '../themes/royal-blue.css';
+import '../themes/blue-glass.css';
+import '../themes/gothic-blue.css';
+import '../themes/pixel-blue.css';
+import '../themes/pixel-lavender.css';
+import '../themes/sunshine.css';
+import '../themes/checkerboard.css';
 import 'material-symbols';
 
 import { Provider, useSelector, useDispatch } from 'react-redux';
@@ -36,8 +34,7 @@ import { FontLoadingProvider } from '../contexts/useFontLoadingContext';
 import { useGetLoggedInUserQuery } from '../services/resources/usersApi';
 import Toast from '../components/Toast';
 import GuestTooltip from '../components/GuestTooltip';
-import CopicFilterDefs from '../components/CopicFilterDefs';
-import DkFilterDefs from '../components/DkFilterDefs';
+import NeonCaveFilterDefs from '../components/NeonCaveFilterDefs';
 import { useEffect } from 'react';
 import { ErrorBoundary } from '@sentry/react';
 import ErrorPage from '../components/ErrorPage';
@@ -133,11 +130,8 @@ const LoggedInBase: React.FC<LoggedInBaseProps> = ({ children }) => {
 	useAutoSync();
 
 	const globalStyle = {
-		// Game UI themes (e.g. Hades) set their own fonts.
-		fontFamily:
-			selectedFontFamilyKey !== 'Default' && (uiTheme === 'default' || uiTheme === 'ink-marker')
-				? `'${selectedFontFamilyKey}'`
-				: '',
+		// The other UI themes set their own fonts.
+		fontFamily: selectedFontFamilyKey !== 'Default' && uiTheme === 'default' ? `'${selectedFontFamilyKey}'` : '',
 	};
 
 	return (
@@ -166,11 +160,8 @@ const LoggedInBase: React.FC<LoggedInBaseProps> = ({ children }) => {
 			{/* Says why something is turned off, when the mouse is over it in demo mode */}
 			{isGuest && <GuestTooltip />}
 
-			{/* Copic marker texture filter for charts in the Ink & Marker UI theme */}
-			{uiTheme === 'ink-marker' && <CopicFilterDefs />}
-
-			{/* Hand-drawn border filter for the Donkey Kong Bananza UI theme */}
-			{uiTheme === 'dk-bananza' && <DkFilterDefs />}
+			{/* Hand-drawn border filter for the Neon Cave UI theme */}
+			{uiTheme === 'neon-cave' && <NeonCaveFilterDefs />}
 		</div>
 	);
 };

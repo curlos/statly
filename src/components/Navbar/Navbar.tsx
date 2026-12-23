@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '../../store/store';
 import Icon from '../Icon';
 import ModalSettingsSidebar from '../SettingsSidebar/ModalSettingsSidebar';
-import ChecklistTimerIcon from '../ChecklistTimerIcon';
+import StatlyLogo from '../StatlyLogo';
 import { setModalState } from '../../slices/modalSlice';
 import ModalFilterSidebar from '../FilterSidebar/ModalFilterSidebar';
 
@@ -15,7 +15,7 @@ const Navbar = ({ page = '', showFilterSidebarIcon = false }) => {
 
 	return (
 		<header className="container pt-8 pb-3 flex items-center justify-between">
-			<ChecklistTimerIcon customClassName="!w-[35px] !h-[35px]" />
+			<StatlyLogo customClassName="!w-[35px] !h-[35px]" />
 
 			<div className="flex items-center gap-3 mr-[15px]">
 				{showFilterSidebarIcon && (

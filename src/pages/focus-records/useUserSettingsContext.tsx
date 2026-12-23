@@ -198,8 +198,8 @@ const useUserSettings = () => {
 			showFocusNotes,
 			limitTextWidth,
 			lowerCardOpacity,
-			// Game UI themes draw their own card panels, so lower opacity only applies to Default and Ink & Marker
-			applyLowerCardOpacity: lowerCardOpacity && (uiTheme === 'default' || uiTheme === 'ink-marker'),
+			// The other UI themes draw their own card panels, so lower opacity only applies to Minimal
+			applyLowerCardOpacity: lowerCardOpacity && uiTheme === 'default',
 			showTotalFocusDuration,
 			showCompletedTasks,
 			showTaskAncestors,

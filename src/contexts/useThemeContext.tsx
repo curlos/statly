@@ -2,7 +2,8 @@ import { createContext, useContext, useEffect, useLayoutEffect, useState } from 
 import { useGetUserSettingsQuery, useEditUserSettingsMutation } from '../services/resources/userSettingsApi';
 import { TAILWIND_COLORS_OBJ } from '../utils/TAILWIND_COLORS/TAILWIND_COLORS_OBJ';
 import { lightenHex, darkenHex, hexToRgba, getReadableTextColor } from '../utils/color.utils';
-import { GAME_THEME_COLORS, LIGHT_GAME_THEMES } from '../components/SidebarModal/uiThemes';
+import { LIGHT_THEMES, resolveUiTheme, THEME_ACCENT_COLORS } from '../components/SidebarModal/uiThemes';
+import { resolveFontFamily } from '../components/SidebarModal/fontFamilies';
 
 const buildCustomColorObj = (hex: string) => ({
 	textColor: 'text-[var(--theme-color)]',
@@ -38,17 +39,16 @@ const useTheme = () => {
 
 	const [colorMode, setColorMode] = useState<'dark' | 'light'>(getInitialColorMode);
 
-	const uiTheme = userSettings?.theme?.uiTheme || localStorage.getItem('ui-theme') || 'warzone';
-	const gameThemeColor = GAME_THEME_COLORS[uiTheme];
-	const isGameTheme = !!gameThemeColor;
-	// Ink & Marker keeps the user's own theme color and color mode, but uses its own fonts.
-	const isInkMarker = uiTheme === 'ink-marker';
+	const uiTheme = resolveUiTheme(userSettings?.theme?.uiTheme || localStorage.getItem('ui-theme'));
+	// Every theme except Minimal has its own accent color, color mode and fonts
+	const accentColor = THEME_ACCENT_COLORS[uiTheme];
+	const hasOwnLook = !!accentColor;
 
-	// The mode actually showing: game UI themes pick their own (light for LIGHT_GAME_THEMES,
+	// The mode actually showing: UI themes pick their own (light for LIGHT_THEMES,
 	// dark for the rest); otherwise the user's saved Color Mode. Use this for any color decisions.
-	const effectiveColorMode: 'dark' | 'light' = LIGHT_GAME_THEMES.includes(uiTheme)
+	const effectiveColorMode: 'dark' | 'light' = LIGHT_THEMES.includes(uiTheme)
 		? 'light'
-		: isGameTheme
+		: hasOwnLook
 			? 'dark'
 			: colorMode;
 
@@ -79,15 +79,12 @@ const useTheme = () => {
 	const customColorHex = userSettings?.theme?.customColor || localStorage.getItem('theme-custom-color') || '#3b82f6';
 	const useCustomColor =
 		userSettings?.theme?.useCustomColor ?? localStorage.getItem('theme-use-custom-color') === 'true';
-	const themeColorKey = isGameTheme ? gameThemeColor : useCustomColor ? customColorHex : tailwindColorKey;
-	const isCustomHex = isGameTheme || useCustomColor;
+	const themeColorKey = hasOwnLook ? accentColor : useCustomColor ? customColorHex : tailwindColorKey;
+	const isCustomHex = hasOwnLook || useCustomColor;
 	const [chosenColorName, chosenColorNum] = themeColorKey.split('-');
-	const baseColorObj = isCustomHex
+	const chosenColorObj = isCustomHex
 		? buildCustomColorObj(themeColorKey)
 		: TAILWIND_COLORS_OBJ[chosenColorName][themeColorKey];
-	// Ink & Marker routes the user's color (Tailwind or custom) through the var(--theme-color) classes,
-	// so its CSS can put the Copic marker texture on every themed element.
-	const chosenColorObj = isInkMarker ? buildCustomColorObj(baseColorObj.hexColor) : baseColorObj;
 	const chosenColorVariantsObj = isCustomHex ? {} : TAILWIND_COLORS_OBJ[chosenColorName];
 	const themeHexColor = chosenColorObj?.hexColor;
 
@@ -98,11 +95,11 @@ const useTheme = () => {
 	}, [themeHexColor]);
 
 	useLayoutEffect(() => {
-		if (isCustomHex || isInkMarker) {
+		if (isCustomHex) {
 			document.documentElement.style.setProperty('--theme-color', themeHexColor);
 			document.documentElement.style.setProperty('--theme-color-half', hexToRgba(themeHexColor, 0.5));
 		}
-	}, [isCustomHex, isInkMarker, themeHexColor]);
+	}, [isCustomHex, themeHexColor]);
 
 	if (userSettings?.theme?.color && localStorage.getItem('theme-color') !== userSettings?.theme?.color) {
 		localStorage.setItem('theme-color', userSettings?.theme?.color);
@@ -122,26 +119,21 @@ const useTheme = () => {
 		localStorage.setItem('theme-use-custom-color', String(userSettings.theme.useCustomColor));
 	}
 
-	const selectedFontFamilyKey = userSettings?.theme?.fontFamily || localStorage.getItem('font-family') || 'Default';
+	const selectedFontFamilyKey = resolveFontFamily(
+		userSettings?.theme?.fontFamily || localStorage.getItem('font-family')
+	);
 
-	if (userSettings?.theme?.fontFamily && localStorage.getItem('font-family') !== userSettings?.theme?.fontFamily) {
-		localStorage.setItem('font-family', userSettings?.theme?.fontFamily);
+	if (userSettings?.theme?.fontFamily && localStorage.getItem('font-family') !== selectedFontFamilyKey) {
+		localStorage.setItem('font-family', selectedFontFamilyKey);
 	}
 
 	useEffect(() => {
 		const root = document.documentElement;
 		const hasChosenFont = selectedFontFamilyKey !== 'Default';
-		// Game UI themes set their own fonts in src/themes/*.css.
+		// UI themes set their own fonts in src/themes/*.css.
 		// Quoted: unquoted names with a word starting with a digit (e.g. "M PLUS 1p") are invalid CSS.
-		root.style.fontFamily = hasChosenFont && !isGameTheme ? `'${selectedFontFamilyKey}'` : '';
-		// Ink & Marker uses the chosen font everywhere (titles, labels, buttons too) via this variable,
-		// and falls back to its own typefaces when the font is "Default".
-		if (hasChosenFont) {
-			root.style.setProperty('--user-font', `'${selectedFontFamilyKey}'`);
-		} else {
-			root.style.removeProperty('--user-font');
-		}
-	}, [selectedFontFamilyKey, isGameTheme]);
+		root.style.fontFamily = hasChosenFont && !hasOwnLook ? `'${selectedFontFamilyKey}'` : '';
+	}, [selectedFontFamilyKey, hasOwnLook]);
 
 	const getNextLightestAndDarkestColor = () => {
 		if (isCustomHex) {
@@ -215,7 +207,7 @@ const useTheme = () => {
 
 	return {
 		themeColorKey,
-		// The user's saved Tailwind color (themeColorKey is the game's own accent while a game UI theme is on)
+		// The user's saved Tailwind color (themeColorKey is the UI theme's own accent while one is on)
 		savedTailwindColorKey: tailwindColorKey,
 		cssStyles: TAILWIND_COLORS_OBJ,
 		chosenColorObj,

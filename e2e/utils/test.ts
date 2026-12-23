@@ -42,7 +42,7 @@ export const test = base.extend<Fixtures>({
 	openAs: async ({ page }, use) => {
 		await use(async ({ token }, path) => {
 			// A plain file on the same site, to save the login before the app loads
-			await page.goto('/checklist-icon.svg');
+			await page.goto('/favicon.svg');
 			await page.evaluate((value) => localStorage.setItem('token', value), token);
 			await page.goto(path);
 		});

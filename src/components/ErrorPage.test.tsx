@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { Wrapper } from '../pages/+Wrapper';
@@ -18,6 +19,11 @@ describe('ErrorPage', () => {
 			</Wrapper>
 		);
 		expect(screen.getByRole('alert').textContent).toContain('Something went wrong');
+	});
+
+	it('shows a logo file that exists', () => {
+		render(<ErrorPage />);
+		expect(existsSync(`public${screen.getByAltText('Statly logo').getAttribute('src')}`)).toBe(true);
 	});
 
 	it('reloads the page with the button', () => {

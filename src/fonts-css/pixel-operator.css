@@ -1,0 +1,16 @@
+/* === Pixel Operator Font Styles (Pixel Blue and Pixel Lavender themes) ===
+   By Jayvee Enaguas (https://notabug.org/HarvettFox96/ttf-pixeloperator), public domain (CC0 1.0). */
+@font-face {
+	font-family: 'Pixel Operator';
+	src: url('../assets/fonts/PixelOperator/PixelOperator.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Pixel Operator';
+	src: url('../assets/fonts/PixelOperator/PixelOperator-Bold.ttf') format('truetype');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}

@@ -1,0 +1,593 @@
+/* =========================================================================
+   NEON CAVE UI THEME
+   Everything here only applies when <html data-ui-theme="neon-cave">.
+   Black screens over dark cracked rock, a teal glow along the top edge and a magenta glow along the
+   bottom (both with a torn rock edge), and black rows/panels with a thin teal-to-magenta edge that is
+   strongest at the bottom-right. Selection: a solid electric-yellow row with black text and icons
+   (buttons, tabs, sidebar current page, hovered menu rows). Titles are yellow; modals get a rough
+   teal-magenta frame.
+   Font: Nunito at its heaviest, mixed case.
+   ========================================================================= */
+
+[data-ui-theme='neon-cave'] {
+	--neon-cave-yellow: #fff200;
+	--neon-cave-yellow-faint: rgba(255, 242, 0, 0.12);
+	--neon-cave-teal: #1fc2b0;
+	--neon-cave-magenta: #c02cc8;
+	--neon-cave-black: #0b0b0d;
+	--neon-cave-bg: #050506;
+	--neon-cave-text: #ffffff;
+	/* Thin rim: faint teal at the top-left, full magenta at the bottom-right */
+	--neon-cave-edge: linear-gradient(
+		135deg,
+		rgba(31, 194, 176, 0.35),
+		rgba(31, 194, 176, 0.85) 40%,
+		rgba(120, 90, 200, 0.9) 70%,
+		var(--neon-cave-magenta)
+	);
+	--neon-cave-edge-glow: 3px 3px 10px -4px rgba(192, 44, 200, 0.55);
+
+	/* Re-skin the whole site by overriding the shared gray palette. */
+	--color-primary-text: var(--neon-cave-text);
+	--color-gray: var(--neon-cave-bg);
+	--color-gray-25: #ececf0;
+	--color-gray-50: #c8c8d0;
+	--color-gray-100: #8e8e9a;
+	--color-gray-150: #2a2a32;
+	--color-gray-200: #1a1a1f;
+	--color-gray-300: #121215;
+	--color-gray-600: var(--neon-cave-black);
+	--color-gray-650: #0e0e11;
+	--color-gray-700: var(--neon-cave-bg);
+
+	color-scheme: dark;
+	accent-color: var(--neon-cave-yellow);
+	font-family: 'Nunito Heavy', sans-serif;
+	/* One weight for everything: don't fake bold or italic */
+	font-synthesis: none;
+	scrollbar-color: var(--neon-cave-teal) transparent;
+}
+
+/* ---------- Background: black with a dark cracked-rock texture ---------- */
+[data-ui-theme='neon-cave'] body {
+	background:
+		url('../assets/themes/neon-cave/rock.svg') 0 0 / 360px 360px,
+		var(--neon-cave-bg);
+	background-attachment: fixed;
+	overflow-x: clip;
+}
+
+[data-ui-theme='neon-cave'] .min-h-screen.bg-color-gray-700,
+[data-ui-theme='neon-cave'] .flex-1.bg-color-gray-700,
+[data-ui-theme='neon-cave'] .flex.justify-center.bg-color-gray-700 {
+	background-color: transparent;
+}
+
+/* Slightly see-through so the top teal glow still shows behind the header */
+[data-ui-theme='neon-cave'] .sticky.bg-color-gray-700 {
+	background-color: rgba(5, 5, 6, 0.84);
+}
+
+/* Teal glow with a torn rock edge along the top of the screen (behind content) */
+[data-ui-theme='neon-cave']::before {
+	content: '';
+	position: fixed;
+	inset: 0 0 auto;
+	height: 130px;
+	z-index: -1;
+	pointer-events: none;
+	background:
+		url('../assets/themes/neon-cave/edge-top.svg') 0 0 / 480px 56px repeat-x,
+		linear-gradient(rgba(31, 194, 176, 0.32), rgba(31, 194, 176, 0.1) 45%, transparent);
+}
+
+/* Magenta glow with a torn rock edge along the bottom (the same art, flipped) */
+[data-ui-theme='neon-cave']::after {
+	content: '';
+	position: fixed;
+	inset: auto 0 0;
+	height: 130px;
+	z-index: -1;
+	pointer-events: none;
+	transform: scaleY(-1);
+	background:
+		url('../assets/themes/neon-cave/edge-bottom.svg') 120px 0 / 480px 56px repeat-x,
+		linear-gradient(rgba(192, 44, 200, 0.32), rgba(192, 44, 200, 0.1) 45%, transparent);
+}
+
+/* ---------- Typography: yellow bold titles, white body ---------- */
+[data-ui-theme='neon-cave'] .text-white {
+	color: var(--neon-cave-text);
+}
+
+[data-ui-theme='neon-cave'] h1,
+[data-ui-theme='neon-cave'] h1.font-bold {
+	font-family: 'Nunito Heavy', sans-serif;
+	font-weight: 800 !important;
+	color: var(--neon-cave-yellow) !important;
+}
+
+[data-ui-theme='neon-cave'] h2,
+[data-ui-theme='neon-cave'] h3 {
+	font-family: 'Nunito Heavy', sans-serif;
+	font-weight: 800;
+	color: var(--neon-cave-yellow);
+}
+
+/* ---------- Shape: square boxes ---------- */
+[data-ui-theme='neon-cave'] .rounded,
+[data-ui-theme='neon-cave'] .rounded-md,
+[data-ui-theme='neon-cave'] .rounded-lg,
+[data-ui-theme='neon-cave'] .rounded-xl,
+[data-ui-theme='neon-cave'] .rounded-2xl {
+	border-radius: 0;
+}
+
+/* ---------- Boxes: black with a thin teal-to-magenta rim ----------
+   Cards, Stats panels, plates, tiles and popups. The rim is a gradient border-image (nothing is
+   clipped, so dropdowns inside cards open fully). */
+[data-ui-theme='neon-cave'] .ui-theme-card,
+[data-ui-theme='neon-cave'] .bg-color-gray-600.rounded-lg.p-3,
+[data-ui-theme='neon-cave'] .ui-theme-plate,
+[data-ui-theme='neon-cave'] .ui-theme-tile {
+	background: var(--neon-cave-black);
+	border-style: solid !important;
+	border-width: 1px !important;
+	border-color: transparent !important;
+	border-radius: 0;
+	border-image: var(--neon-cave-edge) 1;
+	box-shadow: var(--neon-cave-edge-glow);
+	transition:
+		box-shadow 0.12s ease,
+		filter 0.12s ease;
+}
+
+/* Hover: a brighter magenta glow off the bottom-right */
+[data-ui-theme='neon-cave'] .ui-theme-card:hover,
+[data-ui-theme='neon-cave'] .ui-theme-tile:hover {
+	box-shadow:
+		4px 4px 14px -4px rgba(192, 44, 200, 0.8),
+		-2px -2px 10px -6px rgba(31, 194, 176, 0.7);
+}
+
+/* Loading skeleton bars */
+[data-ui-theme='neon-cave'] .ui-theme-card .animate-pulse {
+	background: rgba(31, 194, 176, 0.14) !important;
+}
+
+/* Icon boxes (export / backup rows and similar): same rim so the square doesn't vanish into the black */
+[data-ui-theme='neon-cave'] .material-symbols-rounded:is(.bg-color-gray-200, .bg-color-gray-300, .bg-color-gray-600) {
+	border: 1px solid transparent;
+	border-image: var(--neon-cave-edge) 1;
+	border-radius: 0;
+}
+
+/* Toggle switch tracks (off state): teal outline so the track doesn't vanish into the black */
+[data-ui-theme='neon-cave'] span.bg-color-gray-300.rounded-full {
+	border: 1px solid rgba(31, 194, 176, 0.7);
+}
+
+/* Cards inside modals (streaks, goal stats, lists): same rim so they don't blend into the black panel */
+[data-ui-theme='neon-cave'] dialog .bg-color-gray-600.rounded-lg:is(.p-4, .p-6) {
+	border-style: solid !important;
+	border-width: 1px !important;
+	border-color: transparent !important;
+	border-image: var(--neon-cave-edge) 1;
+	box-shadow: var(--neon-cave-edge-glow);
+}
+
+/* Stats panels: compact padding */
+[data-ui-theme='neon-cave'] .bg-color-gray-600.rounded-lg.p-3 {
+	padding: 10px;
+}
+
+/* Stats date pickers & summary strip: slim, one line */
+[data-ui-theme='neon-cave'] .ui-theme-plate.py-2 {
+	padding: 2px 6px;
+	gap: 6px;
+	white-space: nowrap;
+}
+
+[data-ui-theme='neon-cave'] .ui-theme-plate.p-4 {
+	padding: 10px 12px;
+}
+
+/* The chosen Medal / Challenge panel scrolls: no sideways scrolling, inner padding */
+[data-ui-theme='neon-cave'] .ui-theme-plate.overflow-auto {
+	overflow-x: hidden;
+}
+
+/* Tile grids that scroll (Medals, Challenges): room for the hand-drawn rim so it doesn't add scrollbars */
+[data-ui-theme='neon-cave'] .grid.overflow-auto {
+	padding: 4px;
+}
+
+[data-ui-theme='neon-cave'] .ui-theme-plate.mt-5 {
+	padding: 10px 14px 12px;
+}
+
+/* Chosen medal / challenge title bar */
+[data-ui-theme='neon-cave'] .ui-theme-plate .sticky.bg-color-gray-200 {
+	background: rgba(11, 11, 13, 0.95);
+	border-bottom: 1px solid rgba(31, 194, 176, 0.5);
+	color: var(--neon-cave-yellow);
+}
+
+/* ---------- Medal & Challenge tiles: selected gets a yellow rim and a yellow label row ---------- */
+[data-ui-theme='neon-cave'] .ui-theme-tile[aria-checked='true'] {
+	--neon-cave-rim: linear-gradient(var(--neon-cave-yellow), var(--neon-cave-yellow));
+	border-image: linear-gradient(var(--neon-cave-yellow), var(--neon-cave-yellow)) 1;
+	box-shadow: 0 0 14px rgba(255, 242, 0, 0.35);
+}
+
+[data-ui-theme='neon-cave'] .ui-theme-tile .bg-color-gray-150,
+[data-ui-theme='neon-cave'] .ui-theme-tile > .bg-color-gray-200 {
+	background: #121215;
+	border-left-color: var(--neon-cave-teal) !important;
+	color: var(--neon-cave-text);
+}
+
+[data-ui-theme='neon-cave'] .ui-theme-tile[aria-checked='true'] .bg-color-gray-150,
+[data-ui-theme='neon-cave'] .ui-theme-tile > .bg-\[var\(--theme-color\)\] {
+	background: var(--neon-cave-yellow);
+	color: var(--neon-cave-black) !important;
+}
+
+/* ---------- Modals: black panel in a rough teal-to-magenta rock frame ---------- */
+[data-ui-theme='neon-cave'] dialog > .ui-theme-bare,
+[data-ui-theme='neon-cave'] dialog > .ui-theme-bare.bg-color-gray-600.rounded-xl.shadow-lg {
+	background: transparent !important;
+	padding: 0 !important;
+	box-shadow: none !important;
+	border: 0 !important;
+	border-image: none !important;
+}
+
+[data-ui-theme='neon-cave'] dialog:not(.ui-theme-sidebar) > div:first-child:not(.ui-theme-bare) {
+	position: relative;
+	background: transparent;
+	border-style: solid !important;
+	border-width: 9px !important;
+	border-color: transparent !important;
+	border-radius: 0;
+	border-image: url('../assets/themes/neon-cave/frame.svg') 14 fill / 9px round;
+	box-shadow: none;
+}
+
+/* ---------- Sidebars: black with a teal-to-magenta left edge; current page is a yellow row ---------- */
+[data-ui-theme='neon-cave'] .ui-theme-sidebar {
+	background: var(--neon-cave-black) !important;
+	border-style: solid !important;
+	border-width: 0 0 0 2px !important;
+	border-color: transparent !important;
+	border-image: linear-gradient(180deg, var(--neon-cave-teal), var(--neon-cave-magenta)) 1 !important;
+	box-shadow: -8px 0 24px rgba(0, 0, 0, 0.7);
+}
+
+[data-ui-theme='neon-cave'] .ui-theme-sidebar nav a {
+	color: var(--neon-cave-text);
+	padding: 0 12px;
+}
+
+[data-ui-theme='neon-cave'] .ui-theme-sidebar nav a[aria-current='page'] {
+	background: var(--neon-cave-yellow);
+	color: var(--neon-cave-black) !important;
+}
+
+[data-ui-theme='neon-cave'] .ui-theme-sidebar nav a[aria-current='page'] * {
+	color: var(--neon-cave-black) !important;
+}
+
+[data-ui-theme='neon-cave'] .ui-theme-sidebar nav a:not([aria-current='page']):hover {
+	background: var(--neon-cave-yellow-faint);
+	color: var(--neon-cave-yellow) !important;
+}
+
+/* ---------- Popups (tooltips, menus, dropdowns, toasts): black box with the teal-magenta rim ---------- */
+[data-ui-theme='neon-cave'] .ui-theme-tooltip,
+[data-ui-theme='neon-cave'] .ui-theme-floating-tooltip,
+[data-ui-theme='neon-cave'] .recharts-tooltip-wrapper .bg-black,
+[data-ui-theme='neon-cave'] .recharts-tooltip-wrapper .bg-color-gray-600,
+[data-ui-theme='neon-cave'] .bg-color-gray-600.border-color-gray-150.shadow-xl,
+[data-ui-theme='neon-cave'] .bg-color-gray-600.rounded-xl.shadow-lg,
+[data-ui-theme='neon-cave'] .absolute.top-full.z-50.bg-color-gray-600,
+[data-ui-theme='neon-cave'] .react-tooltip {
+	background: var(--neon-cave-black) !important;
+	border-style: solid !important;
+	border-width: 1px !important;
+	border-color: transparent !important;
+	border-image: var(--neon-cave-edge) 1;
+	box-shadow:
+		var(--neon-cave-edge-glow),
+		0 6px 18px rgba(0, 0, 0, 0.6) !important;
+	color: var(--neon-cave-text) !important;
+	border-radius: 0 !important;
+}
+
+/* Chart tooltips keep the accent text color, like the Year Grids tooltip */
+[data-ui-theme='neon-cave'] .ui-theme-floating-tooltip,
+[data-ui-theme='neon-cave'] .recharts-tooltip-wrapper .bg-black {
+	color: var(--neon-cave-yellow) !important;
+}
+
+/* Hovered menu row: solid yellow with black text and icons */
+[data-ui-theme='neon-cave'] .absolute.top-full.z-50 .hover\:bg-color-gray-200:hover,
+[data-ui-theme='neon-cave'] .bg-color-gray-600.border-color-gray-150.shadow-xl .hover\:bg-color-gray-200:hover {
+	background-color: var(--neon-cave-yellow);
+}
+
+[data-ui-theme='neon-cave'] .absolute.top-full.z-50 .hover\:bg-color-gray-200:hover,
+[data-ui-theme='neon-cave'] .absolute.top-full.z-50 .hover\:bg-color-gray-200:hover *,
+[data-ui-theme='neon-cave'] .bg-color-gray-600.border-color-gray-150.shadow-xl .hover\:bg-color-gray-200:hover,
+[data-ui-theme='neon-cave'] .bg-color-gray-600.border-color-gray-150.shadow-xl .hover\:bg-color-gray-200:hover * {
+	color: var(--neon-cave-black) !important;
+}
+
+/* ---------- Buttons & tabs: black rows with the rim; selected is a solid yellow row ---------- */
+[data-ui-theme='neon-cave'] :is(button, a).bg-\[var\(--theme-color\)\],
+[data-ui-theme='neon-cave'] :is(button, a).bg-color-gray-300,
+[data-ui-theme='neon-cave'] :is(button, a).bg-color-gray-600,
+[data-ui-theme='neon-cave'] nav[aria-label='Stats sections'] > *,
+[data-ui-theme='neon-cave'] [role='tablist'] [role='tab'] {
+	background: var(--neon-cave-black) !important;
+	border-style: solid !important;
+	border-color: transparent !important;
+	border-width: 1px !important;
+	border-radius: 0 !important;
+	border-image: var(--neon-cave-edge) 1;
+	color: var(--neon-cave-text) !important;
+}
+
+/* Selected: solid electric yellow with black text */
+[data-ui-theme='neon-cave'] :is(button, a).bg-\[var\(--theme-color\)\],
+[data-ui-theme='neon-cave'] nav[aria-label='Stats sections'] > .bg-\[var\(--theme-color\)\],
+[data-ui-theme='neon-cave'] [role='tablist'] [role='tab'][aria-selected='true'] {
+	background: var(--neon-cave-yellow) !important;
+	--neon-cave-rim: linear-gradient(var(--neon-cave-yellow), var(--neon-cave-yellow));
+	border-image: linear-gradient(var(--neon-cave-yellow), var(--neon-cave-yellow)) 1;
+	color: var(--neon-cave-black) !important;
+}
+
+[data-ui-theme='neon-cave'] :is(button, a).bg-\[var\(--theme-color\)\] *,
+[data-ui-theme='neon-cave'] nav[aria-label='Stats sections'] > .bg-\[var\(--theme-color\)\] *,
+[data-ui-theme='neon-cave'] [role='tablist'] [role='tab'][aria-selected='true'] * {
+	color: var(--neon-cave-black) !important;
+}
+
+/* ---------- Hover feedback on anything selectable ---------- */
+[data-ui-theme='neon-cave']
+	:is(a, button, [role='button'], [role='tab'], [role='radio'], [role='menuitem'], .cursor-pointer):is(
+		.bg-color-gray-150,
+		.bg-color-gray-200,
+		.bg-color-gray-300,
+		.bg-color-gray-600,
+		.bg-color-gray-650,
+		.bg-color-gray-700
+	):not(.ui-theme-tile, [aria-selected='true']):hover,
+[data-ui-theme='neon-cave'] [role='tablist'] [role='tab']:not([aria-selected='true']):hover,
+[data-ui-theme='neon-cave'] nav[aria-label='Stats sections'] > *:not(.bg-\[var\(--theme-color\)\]):hover {
+	background-color: #1a1a10 !important;
+	color: var(--neon-cave-yellow) !important;
+}
+
+[data-ui-theme='neon-cave'] :is(a, button).bg-\[var\(--theme-color\)\]:not(.ui-theme-card):hover {
+	filter: brightness(1.08);
+}
+
+[data-ui-theme='neon-cave'] :is(a:not([class*='bg-']), button.bg-transparent):hover {
+	color: var(--neon-cave-yellow) !important;
+}
+
+/* ---------- Inputs ---------- */
+[data-ui-theme='neon-cave'] input:not([type='checkbox']):not([type='radio']):not([type='range']):not(.bg-transparent),
+[data-ui-theme='neon-cave'] textarea:not(.bg-transparent),
+[data-ui-theme='neon-cave'] select {
+	background-color: var(--neon-cave-black);
+	border: 1px solid rgba(31, 194, 176, 0.5);
+	border-radius: 0;
+	color: var(--neon-cave-text);
+}
+
+[data-ui-theme='neon-cave'] input:not(.bg-transparent):focus,
+[data-ui-theme='neon-cave'] textarea:not(.bg-transparent):focus,
+[data-ui-theme='neon-cave'] select:focus {
+	outline: none;
+	border-color: var(--neon-cave-yellow);
+	box-shadow: 0 0 8px rgba(255, 242, 0, 0.35);
+}
+
+/* ---------- Dividers: 1px teal-to-magenta line ---------- */
+[data-ui-theme='neon-cave'] hr {
+	height: 0;
+	border: 0;
+	border-top: 1px solid var(--neon-cave-teal);
+	border-image: linear-gradient(90deg, var(--neon-cave-teal), var(--neon-cave-magenta)) 1;
+}
+
+/* ---------- Scrollbar ---------- */
+[data-ui-theme='neon-cave'] ::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+
+[data-ui-theme='neon-cave'] ::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+[data-ui-theme='neon-cave'] ::-webkit-scrollbar-thumb {
+	background: linear-gradient(180deg, var(--neon-cave-teal), var(--neon-cave-magenta));
+}
+
+[data-ui-theme='neon-cave'] ::selection {
+	background: var(--neon-cave-yellow);
+	color: var(--neon-cave-black);
+}
+
+/* ---------- Mouse cursor: yellow arrow; yellow pointing hand on hover ---------- */
+[data-ui-theme='neon-cave'],
+[data-ui-theme='neon-cave'] body {
+	cursor:
+		url('../assets/themes/cursors/neon-cave.svg') 3 2,
+		auto;
+}
+
+[data-ui-theme='neon-cave'] a,
+[data-ui-theme='neon-cave'] button,
+[data-ui-theme='neon-cave'] [role='button'],
+[data-ui-theme='neon-cave'] [role='tab'],
+[data-ui-theme='neon-cave'] [role='menuitem'],
+[data-ui-theme='neon-cave'] [role='radio'],
+[data-ui-theme='neon-cave'] label,
+[data-ui-theme='neon-cave'] select,
+[data-ui-theme='neon-cave'] .cursor-pointer {
+	cursor:
+		url('../assets/themes/cursors/neon-cave-pointer.svg') 12 2,
+		pointer;
+}
+
+/* Chart "empty" areas: dark rock gray (colored in JS; CSS fill overrides it) */
+[data-ui-theme='neon-cave'] .apexcharts-heatmap-rect[fill='#2f2f2f' i] {
+	fill: #18181d;
+}
+
+[data-ui-theme='neon-cave'] .recharts-bar-background-rectangle {
+	fill: #16161b;
+}
+
+/* Anything on a yellow (theme-colored) fill, e.g. the Applied Filter pills: black text */
+/* (Focus Record / Completed Tasks cards also carry the theme-color class but are black panels here) */
+[data-ui-theme='neon-cave'] :is(.bg-\[var\(--theme-color\)\], .bg-\[var\(--theme-color-half\)\]):not(.ui-theme-card),
+[data-ui-theme='neon-cave']
+	:is(.bg-\[var\(--theme-color\)\], .bg-\[var\(--theme-color-half\)\]):not(.ui-theme-card)
+	* {
+	color: var(--neon-cave-black) !important;
+}
+
+/* ---------- Hand-drawn rims ----------
+   Every box that has the teal-to-magenta rim (cards, panels, tiles, popups, buttons, tabs, icon boxes)
+   gets it drawn as a thin layer (::after) bent by the #neon-cave-hand filter (src/components/NeonCaveFilterDefs.tsx),
+   so the line is smooth but uneven, like drawn by hand. Selected states set --neon-cave-rim to yellow.
+   Scrolling or clipping boxes (overflow) keep the straight border-image rim from the rules above. */
+[data-ui-theme='neon-cave']
+	:is(
+		.ui-theme-card,
+		.bg-color-gray-600.rounded-lg.p-3,
+		.ui-theme-plate,
+		.ui-theme-tile,
+		dialog .bg-color-gray-600.rounded-lg:is(.p-4, .p-6),
+		.material-symbols-rounded:is(.bg-color-gray-200, .bg-color-gray-300, .bg-color-gray-600),
+		.ui-theme-tooltip,
+		.ui-theme-floating-tooltip,
+		.recharts-tooltip-wrapper .bg-black,
+		.recharts-tooltip-wrapper .bg-color-gray-600,
+		.bg-color-gray-600.border-color-gray-150.shadow-xl,
+		.bg-color-gray-600.rounded-xl.shadow-lg,
+		.absolute.top-full.z-50.bg-color-gray-600,
+		.react-tooltip,
+		:is(button, a).bg-\[var\(--theme-color\)\],
+		:is(button, a).bg-color-gray-300,
+		:is(button, a).bg-color-gray-600,
+		nav[aria-label='Stats sections'] > *,
+		[role='tablist'] [role='tab']
+	):not(
+		.overflow-hidden,
+		.overflow-x-hidden,
+		.overflow-y-hidden,
+		.overflow-auto,
+		.overflow-x-auto,
+		.overflow-y-auto,
+		.overflow-scroll,
+		.overflow-y-scroll
+	) {
+	border-image: none !important;
+}
+
+/* The layer needs a positioned parent; boxes that are already positioned keep their own position */
+[data-ui-theme='neon-cave']
+	:is(
+		.ui-theme-card,
+		.bg-color-gray-600.rounded-lg.p-3,
+		.ui-theme-plate,
+		.ui-theme-tile,
+		dialog .bg-color-gray-600.rounded-lg:is(.p-4, .p-6),
+		.material-symbols-rounded:is(.bg-color-gray-200, .bg-color-gray-300, .bg-color-gray-600),
+		.ui-theme-tooltip,
+		.ui-theme-floating-tooltip,
+		.recharts-tooltip-wrapper .bg-black,
+		.recharts-tooltip-wrapper .bg-color-gray-600,
+		.bg-color-gray-600.border-color-gray-150.shadow-xl,
+		.bg-color-gray-600.rounded-xl.shadow-lg,
+		.absolute.top-full.z-50.bg-color-gray-600,
+		.react-tooltip,
+		:is(button, a).bg-\[var\(--theme-color\)\],
+		:is(button, a).bg-color-gray-300,
+		:is(button, a).bg-color-gray-600,
+		nav[aria-label='Stats sections'] > *,
+		[role='tablist'] [role='tab']
+	):not(
+		.overflow-hidden,
+		.overflow-x-hidden,
+		.overflow-y-hidden,
+		.overflow-auto,
+		.overflow-x-auto,
+		.overflow-y-auto,
+		.overflow-scroll,
+		.overflow-y-scroll,
+		.absolute,
+		.fixed,
+		.sticky,
+		.relative
+	) {
+	position: relative;
+}
+
+[data-ui-theme='neon-cave']
+	:is(
+		.ui-theme-card,
+		.bg-color-gray-600.rounded-lg.p-3,
+		.ui-theme-plate,
+		.ui-theme-tile,
+		dialog .bg-color-gray-600.rounded-lg:is(.p-4, .p-6),
+		.material-symbols-rounded:is(.bg-color-gray-200, .bg-color-gray-300, .bg-color-gray-600),
+		.ui-theme-tooltip,
+		.ui-theme-floating-tooltip,
+		.recharts-tooltip-wrapper .bg-black,
+		.recharts-tooltip-wrapper .bg-color-gray-600,
+		.bg-color-gray-600.border-color-gray-150.shadow-xl,
+		.bg-color-gray-600.rounded-xl.shadow-lg,
+		.absolute.top-full.z-50.bg-color-gray-600,
+		.react-tooltip,
+		:is(button, a).bg-\[var\(--theme-color\)\],
+		:is(button, a).bg-color-gray-300,
+		:is(button, a).bg-color-gray-600,
+		nav[aria-label='Stats sections'] > *,
+		[role='tablist'] [role='tab']
+	):not(
+		.overflow-hidden,
+		.overflow-x-hidden,
+		.overflow-y-hidden,
+		.overflow-auto,
+		.overflow-x-auto,
+		.overflow-y-auto,
+		.overflow-scroll,
+		.overflow-y-scroll
+	)::after {
+	content: '';
+	position: absolute;
+	inset: -2px;
+	padding: 2.3px;
+	pointer-events: none;
+	border-radius: 0;
+	background: var(--neon-cave-rim, var(--neon-cave-edge));
+	-webkit-mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	filter: url(#neon-cave-hand);
+}
+
+/* Accessibility: 0.53 keeps the text, titles included, at least as large as the site's default font. */
+html[data-ui-theme='neon-cave'] {
+	font-size-adjust: 0.53;
+}
