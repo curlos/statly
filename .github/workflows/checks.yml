@@ -79,6 +79,11 @@ jobs:
         working-directory: statly-backend
       - run: npm ci
         working-directory: statly
+      # The tests can't reach the internet, so the temporary MongoDB is downloaded before them
+      - run: node -r ts-node/register -e "require('./src/test-utils/mongoServer').startMongoServer().then((server) => server.stop())"
+        working-directory: statly-backend
+        env:
+          TS_NODE_TRANSPILE_ONLY: 'true'
       - run: npx playwright install --with-deps chromium
         working-directory: statly
       - run: npm run e2e
