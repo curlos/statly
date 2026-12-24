@@ -34,7 +34,7 @@
 
 ## Demo
 
-https://github.com/user-attachments/assets/9c4ab12a-a1d0-4d59-9250-0621b4e99982
+https://github.com/user-attachments/assets/5855020a-854c-402c-ad29-0d2935621e37
 
 ## What it does
 
