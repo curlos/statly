@@ -9,6 +9,9 @@ updates:
     ignore:
       - dependency-name: '*'
         update-types: ['version-update:semver-major']
+      # Newer ones need a newer Vite, so these are updated together by hand
+      - dependency-name: vike
+      - dependency-name: rollup
     groups:
       all:
         patterns: ['*']

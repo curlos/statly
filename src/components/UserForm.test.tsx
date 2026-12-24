@@ -94,6 +94,16 @@ describe('login', () => {
 		expect(screen.queryByText('Invalid email or password')).toBeNull();
 	});
 
+	it('says to wait after too many tries', async () => {
+		const message = 'Too many tries. Please wait 15 minutes and try again.';
+		answer = () => HttpResponse.json({ message }, { status: 429 });
+		open('login');
+		fill(LOGIN);
+		submit();
+		expect(await screen.findByText(message)).toBeTruthy();
+		expect(getTestUrl()).toBe('/login');
+	});
+
 	it('shows an error when the server cannot be reached', async () => {
 		answer = () => HttpResponse.error();
 		open('login');

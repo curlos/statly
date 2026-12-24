@@ -2,6 +2,7 @@ import { AuthPage } from './pages/AuthPage';
 import { MainMenu } from './pages/MainMenu';
 import { makeLogin } from './utils/account';
 import { expect, test } from './utils/test';
+import { BACKEND_URL } from './utils/urls';
 
 test('someone new can sign up and lands on an empty account', async ({ page }) => {
 	const login = makeLogin();
@@ -45,18 +46,50 @@ test('a visitor who is not logged in is sent to the login page', async ({ page }
 	await expect(page.getByRole('heading', { name: 'Log In' })).toBeVisible();
 });
 
-test('after changing the password only the new one logs in', async ({ page, account, openAs }) => {
+test('after 10 wrong passwords the right one has to wait too', async ({ page, account, request }) => {
+	const auth = new AuthPage(page);
+	const data = { email: account.email, password: 'Wrong1234!' };
+	for (let i = 0; i < 10; i++) await request.post(`${BACKEND_URL}/users/login`, { data });
+
+	await auth.logIn(account);
+
+	await expect(auth.error).toHaveText('Too many tries. Please wait 15 minutes and try again.');
+	await expect(page).toHaveURL('/login');
+});
+
+test('after changing the password only the new one logs in, and other browsers are logged out', async ({
+	page,
+	otherVisitor,
+	account,
+	openAs,
+}) => {
 	const auth = new AuthPage(page);
 	const menu = new MainMenu(page);
 	const newPassword = 'Changed1234!';
 
+	await new AuthPage(otherVisitor).logIn(account);
+	await expect(otherVisitor).toHaveURL('/stats/overview');
 	await openAs(account, '/stats/overview');
+	const secondTab = await page.context().newPage();
+	await secondTab.goto('/stats/overview');
+	await expect(secondTab.getByRole('heading', { name: 'Statistics' })).toBeVisible();
 	await menu.openPasswordForm();
 	await page.getByLabel('Current Password').fill(account.password);
 	await page.getByLabel('New Password', { exact: true }).fill(newPassword);
 	await page.getByLabel('Confirm New Password').fill(newPassword);
 	await page.getByRole('button', { name: 'Update Password' }).click();
 	await expect(page.getByText('Password updated successfully!')).toBeVisible();
+
+	// The other browser is logged out by the next thing it loads
+	await otherVisitor.getByRole('link', { name: 'Focus', exact: true }).click();
+	await expect(otherVisitor).toHaveURL('/login');
+	// This browser goes on, in every tab
+	const loaded = secondTab.waitForResponse((response) => response.url().includes('/stats/focus') && response.ok());
+	await secondTab.getByRole('link', { name: 'Focus', exact: true }).click();
+	await loaded;
+	await expect(secondTab).toHaveURL('/stats/focus');
+	await page.reload();
+	await expect(page.getByRole('heading', { name: 'Statistics' })).toBeVisible();
 
 	await page.evaluate(() => localStorage.clear());
 	await auth.logIn(account);

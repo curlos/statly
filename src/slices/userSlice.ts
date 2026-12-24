@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { isFromServer } from '../utils/helpers.utils';
 import { isGuestToken } from '../utils/guest.utils';
 import type { RootState } from '../types/redux';
@@ -26,6 +26,11 @@ const userSlice = createSlice({
 			state.isLoggedIn = true;
 			localStorage.setItem('token', action.payload.token);
 		},
+		// Replaces the login token of the same user
+		updateToken(state, action: PayloadAction<string>) {
+			state.token = action.payload;
+			localStorage.setItem('token', action.payload);
+		},
 		logoutUser(state) {
 			state.user = null;
 			state.token = null;
@@ -39,5 +44,5 @@ export const selectUserToken = (state: RootState) => state.user.token;
 export const selectUser = (state: RootState) => state.user.user;
 export const selectIsGuest = (state: RootState) => isGuestToken(state.user.token);
 
-export const { loginUserSuccess, logoutUser } = userSlice.actions;
+export const { loginUserSuccess, updateToken, logoutUser } = userSlice.actions;
 export default userSlice.reducer;

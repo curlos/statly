@@ -111,7 +111,7 @@ describe('getGuestRequestAction', () => {
 		);
 		expect(getGuestRequestAction('PUT', '/users/update-password', { newPassword: 'x' })).toBe('block');
 		expect(getGuestRequestAction('PUT', '/users/update-profile', {})).toBe('block');
-		expect(getGuestRequestAction('POST', '/custom-images/upload', {})).toBe('block');
+		expect(getGuestRequestAction('POST', '/import/backup', {})).toBe('block');
 	});
 
 	it("can't save a TickTick cookie, even as a settings change", () => {

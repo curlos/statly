@@ -21,8 +21,6 @@ const RESULT = {
 		projects: none,
 		projectGroups: none,
 		userSettings: none,
-		customImages: none,
-		customImageFolders: none,
 	},
 };
 

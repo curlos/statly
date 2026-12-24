@@ -4,7 +4,7 @@ import { API_URL } from '../../mocks/handlers';
 import { server } from '../../mocks/server';
 import store from '../../store/store';
 import { makeRing, makeUser, makeUserSettings } from '../../test-utils/fixtures';
-import { GUEST_TOKEN, logIn, USER_TOKEN } from '../../test-utils/render';
+import { GUEST_TOKEN, logIn, makeToken, USER_TOKEN } from '../../test-utils/render';
 import { GUEST_DISABLED_MESSAGE, GUEST_RINGS_HEADER } from '../../utils/guest.utils';
 import { baseAPI } from '../api';
 import { deleteApi } from '../resources/deleteApi';
@@ -142,6 +142,58 @@ describe('logging out when the server no longer knows the user', () => {
 		expect(sessionStorage.length).toBe(0);
 		expect(result.error).toMatchObject({ data: { message: shown } });
 		expect(store.getState().modals.modals.ModalErrorMessenger.isOpen).toBe(false);
+	});
+
+	describe('with another token saved in the browser', () => {
+		const NEW_TOKEN = makeToken({ userId: 'user-1', tokenVersion: 1 });
+		let used: (string | null)[];
+
+		// Only knows the new token, like after a password change
+		beforeEach(() => {
+			used = [];
+			server.use(
+				http.get(`${API_URL}/users/logged-in-user`, ({ request }) => {
+					used.push(request.headers.get('authorization'));
+					return used.at(-1) === `Bearer ${NEW_TOKEN}`
+						? HttpResponse.json(makeUser())
+						: HttpResponse.json({ message: 'Invalid token' }, { status: 401 });
+				})
+			);
+		});
+
+		it('goes on with the token from a tab where the password was changed', async () => {
+			localStorage.setItem('token', NEW_TOKEN);
+			const result = await getUser();
+
+			expect(result.data).toEqual(makeUser());
+			expect(used).toEqual([`Bearer ${USER_TOKEN}`, `Bearer ${NEW_TOKEN}`]);
+			expect(store.getState().user.token).toBe(NEW_TOKEN);
+			expect(localStorage.getItem('other')).toBe('1');
+		});
+
+		it.each([
+			['is of another user', makeToken({ userId: 'user-2' })],
+			['is of a guest', GUEST_TOKEN],
+			["can't be read", 'broken'],
+		])('logs out without trying one that %s', async (_name, saved) => {
+			vi.spyOn(console, 'error').mockImplementation(() => undefined);
+			localStorage.setItem('token', saved);
+			await getUser();
+
+			expect(used).toHaveLength(1);
+			expect(store.getState().user.token).toBeNull();
+			expect(localStorage.getItem('token')).toBe(saved);
+		});
+
+		it('logs out when the saved one is refused too', async () => {
+			vi.spyOn(console, 'error').mockImplementation(() => undefined);
+			localStorage.setItem('token', makeToken({ userId: 'user-1', tokenVersion: 9 }));
+			await getUser();
+
+			expect(used).toHaveLength(2);
+			expect(store.getState().user.token).toBeNull();
+			expect(localStorage.length).toBe(0);
+		});
 	});
 
 	it.each([

@@ -88,8 +88,6 @@ const ImportData = () => {
 				'FocusChallenge',
 				'FocusStats',
 				'UserSettings',
-				'CustomImage',
-				'CustomImageFolder',
 			])
 		);
 	};

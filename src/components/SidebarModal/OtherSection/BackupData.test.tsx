@@ -55,32 +55,19 @@ beforeEach(() => {
 	saveAs.mockClear();
 	servePages('/tasks/all', { 1: [makeTask()] });
 	servePages('/focus-records/all', { 1: [makeFocusRecord()] });
-	server.use(
-		http.get(`${API_URL}/custom-images`, () => HttpResponse.json([{ id: 'image-1' }])),
-		http.get(`${API_URL}/custom-image-folders`, () => HttpResponse.json([]))
-	);
 });
 
 describe('backing up', () => {
 	it('saves a zip with a folder for each kind of data', async () => {
 		const { name, files, folders } = await backUp();
 		expect(name).toMatch(/^Backup_All_Data_.+\.zip$/);
-		expect(folders.sort()).toEqual([
-			'custom-image-folders/',
-			'custom-images/',
-			'focus-records/',
-			'project-groups/',
-			'projects/',
-			'tasks/',
-			'user-settings/',
-		]);
+		expect(folders.sort()).toEqual(['focus-records/', 'project-groups/', 'projects/', 'tasks/', 'user-settings/']);
 		const contents = Object.fromEntries(Object.entries(files).map(([path, { response }]) => [path, response]));
 		expect(contents).toEqual({
 			'tasks/tasks_1.json': [makeTask()],
 			'focus-records/focus-records_1.json': [makeFocusRecord()],
 			'projects/projects_1.json': [makeProject()],
 			'user-settings/user-settings_1.json': [makeUserSettings()],
-			'custom-images/custom-images_1.json': [{ id: 'image-1' }],
 		});
 	});
 

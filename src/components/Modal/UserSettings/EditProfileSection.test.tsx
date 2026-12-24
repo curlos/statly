@@ -3,7 +3,8 @@ import { http, HttpResponse } from 'msw';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { API_URL } from '../../../mocks/handlers';
 import { server } from '../../../mocks/server';
-import { renderWithApp } from '../../../test-utils/render';
+import { renderWithApp, USER_TOKEN } from '../../../test-utils/render';
+import store from '../../../store/store';
 import EditProfileSection from './EditProfileSection';
 
 const fill = (values: Record<string, string>) =>
@@ -58,12 +59,23 @@ describe('changing the password', () => {
 		expect(sent).toEqual([]);
 	});
 
-	it('sends the old and new password, then empties the form', async () => {
+	it('sends the old and new password, keeps the new token, then empties the form', async () => {
+		answer = () => HttpResponse.json({ token: 'new-token' });
 		fill(PASSWORDS);
 		click('Update Password');
 		expect(await screen.findByText('Password updated successfully!')).toBeTruthy();
 		expect(sent).toEqual([{ currentPassword: 'OldPass1!', newPassword: 'NewPass1!' }]);
 		await waitFor(() => expect(Object.keys(PASSWORDS).map(valueOf)).toEqual(['', '', '']));
+		expect(store.getState().user).toMatchObject({ token: 'new-token', isLoggedIn: true });
+		expect(localStorage.getItem('token')).toBe('new-token');
+	});
+
+	it('keeps the old token when the answer has no new one', async () => {
+		answer = () => HttpResponse.json({});
+		fill(PASSWORDS);
+		click('Update Password');
+		expect(await screen.findByText('Password updated successfully!')).toBeTruthy();
+		expect(localStorage.getItem('token')).toBe(USER_TOKEN);
 	});
 
 	it('shows the error from the server until you switch tabs', async () => {
@@ -72,6 +84,7 @@ describe('changing the password', () => {
 		click('Update Password');
 		expect(await screen.findByText('Invalid current password')).toBeTruthy();
 		expect(screen.queryByText('Password updated successfully!')).toBeNull();
+		expect(localStorage.getItem('token')).toBe(USER_TOKEN);
 
 		fireEvent.click(screen.getByRole('tab', { name: 'Profile' }));
 		expect(screen.queryByText('Invalid current password')).toBeNull();
@@ -137,9 +150,36 @@ describe('changing the profile', () => {
 		expect(valueOf('Email')).toBe('new@test.com');
 	});
 
+	const WRONG_TYPE = 'Please choose a JPG, PNG or WebP picture';
+	const pickPicture = (content: BlobPart, type: string) =>
+		fireEvent.change(document.querySelector('input[type=file]') as Element, {
+			target: { files: [new File([content], 'me', { type })] },
+		});
+
+	it.each(['text/plain', 'image/gif', 'image/svg+xml', ''])('refuses a file of type "%s"', async (type) => {
+		pickPicture('x', type);
+		expect(await screen.findByText(WRONG_TYPE)).toBeTruthy();
+		expect(screen.queryByText('Crop Image')).toBeNull();
+	});
+
+	it('refuses a file that only claims to be a picture', async () => {
+		pickPicture('not a picture', 'image/png');
+		// jsdom doesn't load images, so this says what a browser would
+		fireEvent.error(await screen.findByAltText('Crop preview'));
+		expect(await screen.findByText(WRONG_TYPE)).toBeTruthy();
+		await waitFor(() => expect(screen.queryByText('Crop Image')).toBeNull());
+	});
+
+	it('clears an earlier error once a good picture is picked', async () => {
+		pickPicture('x', 'text/plain');
+		expect(await screen.findByText(WRONG_TYPE)).toBeTruthy();
+		pickPicture('x', 'image/webp');
+		expect(await screen.findByText('Crop Image')).toBeTruthy();
+		expect(screen.queryByText(WRONG_TYPE)).toBeNull();
+	});
+
 	it('refuses a picture over 5 MB', async () => {
-		const picture = new File([new Uint8Array(5 * 1024 * 1024 + 1)], 'me.png', { type: 'image/png' });
-		fireEvent.change(document.querySelector('input[type=file]') as Element, { target: { files: [picture] } });
+		pickPicture(new Uint8Array(5 * 1024 * 1024 + 1), 'image/png');
 		expect(await screen.findByText('Image size must be less than 5MB')).toBeTruthy();
 	});
 });

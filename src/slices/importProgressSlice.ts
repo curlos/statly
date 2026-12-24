@@ -19,8 +19,6 @@ export interface BatchStatus {
 			projects: { created: number; modified: number; matched: number; failed: number };
 			projectGroups: { created: number; modified: number; matched: number; failed: number };
 			userSettings: { created: number; modified: number; matched: number; failed: number };
-			customImages: { created: number; modified: number; matched: number; failed: number };
-			customImageFolders: { created: number; modified: number; matched: number; failed: number };
 		};
 	};
 }

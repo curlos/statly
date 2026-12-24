@@ -11,7 +11,7 @@ import store from '../store/store';
 import { makeUser } from './fixtures';
 import { setTestUrl } from './testUrl';
 
-const makeToken = (payload: object) => `header.${btoa(JSON.stringify(payload))}.signature`;
+export const makeToken = (payload: object) => `header.${btoa(JSON.stringify(payload))}.signature`;
 export const USER_TOKEN = makeToken({ userId: 'user-1' });
 export const GUEST_TOKEN = makeToken({ userId: 'user-1', isGuest: true });
 

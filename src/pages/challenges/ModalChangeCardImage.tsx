@@ -1,12 +1,10 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { useSelector } from 'react-redux';
 import Icon from '../../components/Icon';
 import Modal from '../../components/Modal/Modal';
 import LazyImage from '../../components/LazyImage';
 import { useUserSettingsContext } from '../focus-records/useUserSettingsContext';
 import { useEditUserSettingsMutation, useGetUserSettingsQuery } from '../../services/resources/userSettingsApi';
-import { useGetCustomImagesQuery } from '../../services/resources/customImagesApi';
 import classNames from 'classnames';
 import GeneralSelectButtonAndDropdown from '../stats/StatsPage/GeneralSelectButtonAndDropdown';
 import { MEDALS_GAMES, URL_TO_GAME_MEDAL_MAP } from '../medals/medalsLinks';
@@ -14,9 +12,6 @@ import { useThemeContext } from '../../contexts/useThemeContext';
 import Fuse from 'fuse.js';
 import { debounce } from '../../utils/helpers.utils';
 import Pagination from '../../components/Pagination';
-import CustomImagesSection from '../../components/CustomImagesSection/CustomImagesSection';
-import { useCustomFolderNames } from '../../hooks/useCustomFolderNames';
-import { selectIsGuest } from '../../slices/userSlice';
 
 type PageType = 'challenges' | 'medals' | 'focus-records' | 'completed-tasks';
 type CardType = 'focus' | 'tasks' | 'background';
@@ -43,15 +38,6 @@ const ModalChangeCardImage: React.FC<ModalChangeCardImageProps> = ({
 	const { userSettings } = fetchedUserSettings || {};
 
 	const [editUserSettings] = useEditUserSettingsMutation();
-
-	// Guests can't use custom images, so none of that is fetched or shown for them
-	const isGuest = useSelector(selectIsGuest);
-
-	// RTK Query - Custom Images
-	const { data: customImages } = useGetCustomImagesQuery(undefined, { skip: isGuest });
-
-	// Custom folder names hook
-	const customFolderNames = useCustomFolderNames(isGuest);
 
 	const {
 		challengesPageSettings: { selectedChallengeCardImage },
@@ -169,41 +155,12 @@ const ModalChangeCardImage: React.FC<ModalChangeCardImageProps> = ({
 	);
 	const [selectedMedalType, setSelectedMedalType] = useState<string>(page === 'challenges' ? 'GENERAL' : 'COMBAT');
 
-	const getGameAndMedalTypeFromImageSrc = useCallback(
-		(imageSrc: string) => {
-			if (!imageSrc) {
-				return {
-					game: page === 'challenges' ? 'BO2 (CALLING CARDS)' : 'BF1 (MEDALS)',
-					medalType: page === 'challenges' ? 'GENERAL' : 'COMBAT',
-				};
-			}
-
-			// O(1) lookup using the module-level map
-			const result = URL_TO_GAME_MEDAL_MAP.get(imageSrc);
-			if (result) {
-				return result;
-			}
-
-			// Check if image is from CUSTOM folder
-			if (customImages) {
-				const customImage = customImages.find((img) => img.imageUrl === imageSrc);
-				if (customImage) {
-					return {
-						game: 'CUSTOM',
-						medalType: customImage.folder,
-					};
-				}
-			}
-
-			// Fallback if not found
-			return {
-				game: page === 'challenges' ? 'BO2 (CALLING CARDS)' : 'BF1 (MEDALS)',
-				medalType: page === 'challenges' ? 'GENERAL' : 'COMBAT',
-			};
-		},
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-		[customImages]
-	);
+	// Finds the set an image is in. Images people uploaded themselves aren't in any, so those start on the first one.
+	const getGameAndMedalTypeFromImageSrc = (imageSrc: string) =>
+		URL_TO_GAME_MEDAL_MAP.get(imageSrc) ?? {
+			game: page === 'challenges' ? 'BO2 (CALLING CARDS)' : 'BF1 (MEDALS)',
+			medalType: page === 'challenges' ? 'GENERAL' : 'COMBAT',
+		};
 
 	// Update selectedGame and selectedMedalType when imageSrc changes
 	useEffect(() => {
@@ -213,19 +170,6 @@ const ModalChangeCardImage: React.FC<ModalChangeCardImageProps> = ({
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [imageSrc]);
 
-	// Initial setup when customImages first loads (only runs once when customImages becomes available)
-	useEffect(() => {
-		if (customImages && customImages.length > 0) {
-			const { game, medalType } = getGameAndMedalTypeFromImageSrc(imageSrc);
-			// Only update if it's a custom image
-			if (game === 'CUSTOM') {
-				setSelectedGame(game);
-				setSelectedMedalType(medalType);
-			}
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [customImages?.length ? 'loaded' : 'loading']);
-
 	const [searchText, setSearchText] = useState('');
 	const [filteredCardImageSrcs, setFilteredCardImageSrcs] = useState<unknown[]>([]);
 	const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -234,13 +178,9 @@ const ModalChangeCardImage: React.FC<ModalChangeCardImageProps> = ({
 	const [currentPage, setCurrentPage] = useState(1);
 	const itemsPerPage = 24;
 
-	// Get medal card image sources - use empty array for CUSTOM game (images handled by CustomImagesSection)
-	const medalCardImageSrcs =
-		selectedGame === 'CUSTOM'
-			? []
-			: (MEDALS_GAMES as unknown as Record<string, Record<string, Record<string, unknown[]>>>)[selectedGame][
-					'MEDALS_OBJ'
-				][selectedMedalType];
+	const medalCardImageSrcs = (MEDALS_GAMES as unknown as Record<string, Record<string, Record<string, unknown[]>>>)[
+		selectedGame
+	]['MEDALS_OBJ'][selectedMedalType];
 
 	// Initialize Fuse.js for Pokemon card search
 	const fuse =
@@ -255,18 +195,11 @@ const ModalChangeCardImage: React.FC<ModalChangeCardImageProps> = ({
 	const allItems =
 		selectedGame === 'POKEMON TCG CARDS' && searchText.trim() !== '' ? filteredCardImageSrcs : medalCardImageSrcs;
 
-	// Calculate pagination for CUSTOM sections
-	const customImagesByFolder = customImages?.filter((img) => img.folder === selectedMedalType) || [];
-	const totalPagesCustom = Math.ceil(customImagesByFolder.length / itemsPerPage);
-
 	// Calculate pagination for game medals
 	const totalPages = Math.ceil(allItems.length / itemsPerPage);
 	const startIndex = (currentPage - 1) * itemsPerPage;
 	const endIndex = startIndex + itemsPerPage;
 	const currentItems = allItems.slice(startIndex, endIndex);
-
-	// Determine which totalPages to use
-	const displayTotalPages = selectedGame === 'CUSTOM' ? totalPagesCustom : totalPages;
 
 	// Debounced search function
 	const handleDebouncedSearch = debounce(() => {
@@ -423,7 +356,6 @@ const ModalChangeCardImage: React.FC<ModalChangeCardImageProps> = ({
 								'MW2019 (WEAPON CAMOS)',
 								'POKEMON TCG CARDS',
 								'TICKTICK (BADGES)',
-								...(isGuest ? [] : ['CUSTOM']),
 							]}
 							onClick={(selectedOption: string) => {
 								setSelectedGame(selectedOption);
@@ -436,11 +368,9 @@ const ModalChangeCardImage: React.FC<ModalChangeCardImageProps> = ({
 							selected={selectedMedalType}
 							setSelected={setSelectedMedalType}
 							selectedOptions={
-								selectedGame === 'CUSTOM'
-									? customFolderNames
-									: (MEDALS_GAMES as Record<string, { MEDALS_ORDER: string[] }>)[selectedGame][
-											'MEDALS_ORDER'
-										]
+								(MEDALS_GAMES as Record<string, { MEDALS_ORDER: string[] }>)[selectedGame][
+									'MEDALS_ORDER'
+								]
 							}
 						/>
 					</div>
@@ -461,105 +391,93 @@ const ModalChangeCardImage: React.FC<ModalChangeCardImageProps> = ({
 						</div>
 					)}
 
-					{selectedGame === 'CUSTOM' ? (
-						<CustomImagesSection
-							selectedMedalType={selectedMedalType}
-							setSelectedMedalType={setSelectedMedalType}
-							selectedImageSrc={selectedImageSrc}
-							setSelectedImageSrc={setSelectedImageSrc}
-							currentPage={currentPage}
-							setCurrentPage={setCurrentPage}
-							itemsPerPage={itemsPerPage}
-						/>
-					) : (
-						<div ref={scrollContainerRef} className="overflow-auto h-[250px] md:h-[420px] gray-scrollbar">
-							<div
-								ref={gridRef}
-								role="radiogroup"
-								aria-label="Select card image"
-								className={classNames('grid gap-2', getGridClasses(selectedGame))}
-								onKeyDown={handleGridKeyDown}
-							>
-								{(() => {
-									const hasSelectionInCurrentPage = currentItems.some((obj: unknown) => {
-										const objRecord = obj as Record<string, unknown>;
-										const src =
-											selectedGame !== 'POKEMON TCG CARDS'
-												? (obj as unknown as string)
-												: (objRecord.imgurImageUrl as string);
-										return src === selectedImageSrc;
-									});
+					<div ref={scrollContainerRef} className="overflow-auto h-[250px] md:h-[420px] gray-scrollbar">
+						<div
+							ref={gridRef}
+							role="radiogroup"
+							aria-label="Select card image"
+							className={classNames('grid gap-2', getGridClasses(selectedGame))}
+							onKeyDown={handleGridKeyDown}
+						>
+							{(() => {
+								const hasSelectionInCurrentPage = currentItems.some((obj: unknown) => {
+									const objRecord = obj as Record<string, unknown>;
+									const src =
+										selectedGame !== 'POKEMON TCG CARDS'
+											? (obj as unknown as string)
+											: (objRecord.imgurImageUrl as string);
+									return src === selectedImageSrc;
+								});
 
-									return currentItems.map((obj: unknown, index: number) => {
-										const objRecord = obj as Record<string, unknown>;
-										const imageSrc =
-											selectedGame !== 'POKEMON TCG CARDS'
-												? (obj as unknown as string)
-												: (objRecord.imgurImageUrl as string);
-										const isSelected = imageSrc === selectedImageSrc;
-										const uniqueKey =
-											selectedGame === 'POKEMON TCG CARDS'
-												? `${objRecord.name}-${imageSrc}`
-												: imageSrc;
-										const pageSuffix = currentPage > 1 ? `, Page ${currentPage}` : '';
-										const itemLabel =
-											selectedGame === 'POKEMON TCG CARDS'
-												? `${objRecord.name as string}${pageSuffix}`
-												: `Image ${index + 1}${pageSuffix}, ${selectedGame} ${selectedMedalType}`;
-										const tabIndex = isSelected
+								return currentItems.map((obj: unknown, index: number) => {
+									const objRecord = obj as Record<string, unknown>;
+									const imageSrc =
+										selectedGame !== 'POKEMON TCG CARDS'
+											? (obj as unknown as string)
+											: (objRecord.imgurImageUrl as string);
+									const isSelected = imageSrc === selectedImageSrc;
+									const uniqueKey =
+										selectedGame === 'POKEMON TCG CARDS'
+											? `${objRecord.name}-${imageSrc}`
+											: imageSrc;
+									const pageSuffix = currentPage > 1 ? `, Page ${currentPage}` : '';
+									const itemLabel =
+										selectedGame === 'POKEMON TCG CARDS'
+											? `${objRecord.name as string}${pageSuffix}`
+											: `Image ${index + 1}${pageSuffix}, ${selectedGame} ${selectedMedalType}`;
+									const tabIndex = isSelected
+										? 0
+										: index === 0 && !hasSelectionInCurrentPage
 											? 0
-											: index === 0 && !hasSelectionInCurrentPage
-												? 0
-												: -1;
+											: -1;
 
-										return (
-											<div
-												key={uniqueKey}
-												role="radio"
-												aria-checked={isSelected}
-												aria-label={itemLabel}
-												tabIndex={tabIndex}
-												className={classNames(
-													"cursor-pointer relative rounded focus-visible:outline-none focus-visible:after:content-[''] focus-visible:after:absolute focus-visible:after:inset-0 focus-visible:after:border-2 focus-visible:after:border-white focus-visible:after:pointer-events-none",
-													isSelected &&
-														"after:content-[''] after:absolute after:inset-0 after:border-2 after:border-white after:pointer-events-none"
-												)}
-												onClick={() => setSelectedImageSrc(imageSrc)}
-											>
-												<LazyImage src={imageSrc} alt={itemLabel} />
+									return (
+										<div
+											key={uniqueKey}
+											role="radio"
+											aria-checked={isSelected}
+											aria-label={itemLabel}
+											tabIndex={tabIndex}
+											className={classNames(
+												"cursor-pointer relative rounded focus-visible:outline-none focus-visible:after:content-[''] focus-visible:after:absolute focus-visible:after:inset-0 focus-visible:after:border-2 focus-visible:after:border-white focus-visible:after:pointer-events-none",
+												isSelected &&
+													"after:content-[''] after:absolute after:inset-0 after:border-2 after:border-white after:pointer-events-none"
+											)}
+											onClick={() => setSelectedImageSrc(imageSrc)}
+										>
+											<LazyImage src={imageSrc} alt={itemLabel} />
 
-												{isSelected && (
-													<div className="absolute bottom-[10px] right-[10px] z-10">
-														<div
-															className={classNames(
-																chosenColorObj.bgColor,
-																'rounded-full h-[20px] w-[20px] flex items-center justify-center'
-															)}
-														>
-															<Icon
-																name="check"
-																customClass={
-																	'!text-[20px] text-white group-hover:text-white cursor-pointer'
-																}
-															/>
-														</div>
+											{isSelected && (
+												<div className="absolute bottom-[10px] right-[10px] z-10">
+													<div
+														className={classNames(
+															chosenColorObj.bgColor,
+															'rounded-full h-[20px] w-[20px] flex items-center justify-center'
+														)}
+													>
+														<Icon
+															name="check"
+															customClass={
+																'!text-[20px] text-white group-hover:text-white cursor-pointer'
+															}
+														/>
 													</div>
-												)}
-											</div>
-										);
-									});
-								})()}
-							</div>
+												</div>
+											)}
+										</div>
+									);
+								});
+							})()}
 						</div>
-					)}
+					</div>
 
-					{displayTotalPages > 1 && (
+					{totalPages > 1 && (
 						<div className="flex justify-center mt-4">
 							<Pagination
-								total={displayTotalPages}
+								total={totalPages}
 								currentPage={currentPage}
 								setCurrentPage={handlePageChange}
-								totalPages={displayTotalPages}
+								totalPages={totalPages}
 							/>
 						</div>
 					)}

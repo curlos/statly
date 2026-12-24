@@ -10,10 +10,18 @@ interface ImageCropModalProps {
 	onClose: () => void;
 	imageSrc: string;
 	onCropComplete: (croppedImageUrl: string) => void;
+	onImageError: () => void; // Called when the file can't be shown as a picture
 	aspect?: number; // Optional aspect ratio (e.g., 1 for square). Undefined = no restriction
 }
 
-const ImageCropModal: React.FC<ImageCropModalProps> = ({ isOpen, onClose, imageSrc, onCropComplete, aspect }) => {
+const ImageCropModal: React.FC<ImageCropModalProps> = ({
+	isOpen,
+	onClose,
+	imageSrc,
+	onCropComplete,
+	onImageError,
+	aspect,
+}) => {
 	const [crop, setCrop] = useState<Crop>();
 	const [completedCrop, setCompletedCrop] = useState<PixelCrop | null>(null);
 	const [isApplying, setIsApplying] = useState(false);
@@ -168,6 +176,7 @@ const ImageCropModal: React.FC<ImageCropModalProps> = ({ isOpen, onClose, imageS
 								src={imageSrc}
 								alt="Crop preview"
 								onLoad={onImageLoad}
+								onError={onImageError}
 								crossOrigin="anonymous"
 								style={{ maxHeight: '55vh', maxWidth: '100%' }}
 							/>
