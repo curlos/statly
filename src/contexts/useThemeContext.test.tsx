@@ -12,6 +12,28 @@ const openWithTheme = (theme: Record<string, unknown>) => {
 	return renderHookWithApp(() => useThemeContext());
 };
 
+describe('theme color', () => {
+	beforeEach(() => {
+		localStorage.clear();
+		document.documentElement.removeAttribute('style');
+	});
+	const cssColor = () => document.documentElement.style.getPropertyValue('--theme-color');
+
+	it("is yellow in Minimal when there's no saved color", () => {
+		localStorage.setItem('ui-theme', 'default');
+		renderHookWithApp(() => useThemeContext(), { token: null });
+		expect(cssColor()).toBe('#eab308');
+	});
+
+	it.each([
+		['the saved color in Minimal', { uiTheme: 'default', color: 'green-500' }, '#22c55e'],
+		["the theme's own color in other themes", { uiTheme: 'royal-blue', color: 'green-500' }, '#3FE3F5'],
+	])('gives the page %s', async (_name, theme, color) => {
+		openWithTheme(theme);
+		await waitFor(() => expect(cssColor()).toBe(color));
+	});
+});
+
 describe('saved themes', () => {
 	beforeEach(() => localStorage.clear());
 

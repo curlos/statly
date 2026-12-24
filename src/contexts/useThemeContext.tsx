@@ -75,7 +75,7 @@ const useTheme = () => {
 		await editUserSettings({ theme: { ...userSettings?.theme, colorMode: next } });
 	};
 
-	const tailwindColorKey = userSettings?.theme?.color || localStorage.getItem('theme-color') || 'red-500';
+	const tailwindColorKey = userSettings?.theme?.color || localStorage.getItem('theme-color') || 'yellow-500';
 	const customColorHex = userSettings?.theme?.customColor || localStorage.getItem('theme-custom-color') || '#3b82f6';
 	const useCustomColor =
 		userSettings?.theme?.useCustomColor ?? localStorage.getItem('theme-use-custom-color') === 'true';
@@ -95,11 +95,11 @@ const useTheme = () => {
 	}, [themeHexColor]);
 
 	useLayoutEffect(() => {
-		if (isCustomHex) {
+		if (themeHexColor) {
 			document.documentElement.style.setProperty('--theme-color', themeHexColor);
 			document.documentElement.style.setProperty('--theme-color-half', hexToRgba(themeHexColor, 0.5));
 		}
-	}, [isCustomHex, themeHexColor]);
+	}, [themeHexColor]);
 
 	if (userSettings?.theme?.color && localStorage.getItem('theme-color') !== userSettings?.theme?.color) {
 		localStorage.setItem('theme-color', userSettings?.theme?.color);

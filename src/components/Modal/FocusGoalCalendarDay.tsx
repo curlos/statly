@@ -355,7 +355,7 @@ const FocusGoalCalendarDay: React.FC<FocusGoalCalendarDayProps> = ({
 					<Icon
 						name="beach_access"
 						fill={1}
-						customClass="!text-[16px] absolute bottom-0 right-0 p-[2px] rounded-full bg-blue-600"
+						customClass={`!text-[16px] absolute bottom-0 right-0 p-[2px] rounded-full ${chosenColorObj.bgColor}`}
 					/>
 				)}
 				{/* Inactive period icon */}

@@ -1,4 +1,4 @@
-// Shown instead of a blank screen when the app breaks. It doesn't use the app's settings or data, since those could be what broke.
+// Shown instead of a blank screen when the app breaks. It doesn't use the app's settings or data, since those could be what broke, only the color the theme left on the page.
 const ErrorPage: React.FC = () => (
 	<div
 		role="alert"
@@ -9,7 +9,7 @@ const ErrorPage: React.FC = () => (
 		<p className="max-w-[400px]">Reloading the page usually fixes this.</p>
 		<button
 			type="button"
-			className="bg-blue-600 text-[#ffffff] rounded-xl px-6 py-2"
+			className="bg-[var(--theme-color,#ffba20)] text-[var(--theme-on-color,#000000)] rounded-xl px-6 py-2"
 			onClick={() => window.location.reload()}
 		>
 			Reload

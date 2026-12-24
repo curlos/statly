@@ -29,6 +29,46 @@ test('someone can log in, stay logged in after a reload, and log out', async ({ 
 	await expect(page).toHaveURL('/login');
 });
 
+// On phones the demo button sits below the form, so the keyboard can't push it under the notch
+for (const { path, submit } of [
+	{ path: '/login', submit: 'Log In' },
+	{ path: '/signup', submit: 'Sign Up' },
+]) {
+	test(`on a phone, ${path} shows both buttons without scrolling, the demo one below the form`, async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 664 });
+		await page.goto(path);
+
+		const demo = page.getByRole('link', { name: 'Try the Live Demo' });
+		await expect(page.getByRole('button', { name: submit })).toBeInViewport({ ratio: 1 });
+		await expect(demo).toBeInViewport({ ratio: 1 });
+		const form = (await page.locator('form').boundingBox())!;
+		expect((await demo.boundingBox())!.y).toBeGreaterThanOrEqual(form.y + form.height);
+	});
+}
+
+test('on a phone, the login form and the demo button are centered together', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/login');
+
+	const note = page.getByText('No signup needed');
+	await expect(note).toBeVisible();
+	const above = (await page.locator('form').boundingBox())!.y;
+	const noteBox = (await note.boundingBox())!;
+	const below = 844 - noteBox.y - noteBox.height;
+	expect(Math.abs(above - below)).toBeLessThan(10);
+});
+
+test('on a computer the demo button is in the top right corner', async ({ page }) => {
+	await page.goto('/login');
+
+	const demo = page.getByRole('link', { name: 'Try the Live Demo' });
+	await expect(demo).toBeVisible();
+	const box = (await demo.boundingBox())!;
+	const form = (await page.locator('form').boundingBox())!;
+	expect(box.y).toBeLessThan(form.y);
+	expect(box.x).toBeGreaterThan(form.x + form.width);
+});
+
 test('the wrong password shows an error and does not log in', async ({ page, account }) => {
 	const auth = new AuthPage(page);
 

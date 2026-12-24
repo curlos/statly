@@ -56,6 +56,15 @@ describe('logo', () => {
 	});
 });
 
+describe('button color', () => {
+	it.each(['login', 'register'] as const)("uses the theme's color in the %s form", (mode) => {
+		localStorage.setItem('ui-theme', 'steel-amber');
+		open(mode);
+		expect(screen.getByRole('button').className).toContain('bg-[var(--theme-color)]');
+		expect(document.documentElement.style.getPropertyValue('--theme-color')).toBe('#F2A93B');
+	});
+});
+
 describe('login', () => {
 	it.each([
 		['no email', { Email: '' }, 'Email is required'],
