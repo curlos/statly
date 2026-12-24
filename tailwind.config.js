@@ -21,6 +21,8 @@ export default {
   ],
   theme: {
     extend: {
+      // Full-height pages leave room for the demo banner (DemoBanner.tsx), if it's showing
+      minHeight: { screen: 'calc(100vh - var(--demo-banner-height, 0px))' },
       colors: {
         'color-primary': 'rgb(49, 54, 67)',
         'color-gray': 'var(--color-gray)',

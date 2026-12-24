@@ -10,6 +10,9 @@ import Spinner from '../../Loaders/Spinner';
 import { useThemeContext } from '../../../contexts/useThemeContext';
 import ImageCropModal from '../ImageCropModal';
 
+const PICTURE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const WRONG_TYPE_MESSAGE = 'Please choose a JPG, PNG or WebP picture';
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 interface ProfileTabSectionProps {
@@ -64,8 +67,15 @@ const ProfileTabSection: React.FC<ProfileTabSectionProps> = ({ onSuccess, onErro
 	const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const file = e.target.files?.[0];
 		if (file) {
+			onError('');
+			if (!PICTURE_TYPES.includes(file.type)) {
+				onError(WRONG_TYPE_MESSAGE);
+				e.target.value = '';
+				return;
+			}
 			if (file.size > 5 * 1024 * 1024) {
 				onError('Image size must be less than 5MB');
+				e.target.value = '';
 				return;
 			}
 			const reader = new FileReader();
@@ -181,7 +191,13 @@ const ProfileTabSection: React.FC<ProfileTabSectionProps> = ({ onSuccess, onErro
 						<Icon name="camera_alt" fill={0} customClass="!text-[24px] text-[#ffffff]" />
 					</div>
 				</button>
-				<input ref={fileInputRef} type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
+				<input
+					ref={fileInputRef}
+					type="file"
+					accept={PICTURE_TYPES.join(',')}
+					onChange={handleFileChange}
+					className="hidden"
+				/>
 			</div>
 
 			<div className="flex flex-col gap-4">
@@ -279,6 +295,10 @@ const ProfileTabSection: React.FC<ProfileTabSectionProps> = ({ onSuccess, onErro
 				onClose={handleCropModalClose}
 				imageSrc={imageToCrop || ''}
 				onCropComplete={handleCropComplete}
+				onImageError={() => {
+					handleCropModalClose();
+					onError(WRONG_TYPE_MESSAGE);
+				}}
 				aspect={1}
 			/>
 		</form>

@@ -1,0 +1,465 @@
+/* =========================================================================
+   RED NEON UI THEME
+   Everything here only applies when <html data-ui-theme="red-neon">.
+   Near-black screens with a deep red glow, salmon-red labels, cyan for anything active, thin 1px red
+   outlines on dark panels with a cut bottom-right corner, solid red chamfered slabs for selected
+   toggles, uppercase type, faint scanlines and a tiny readout in the corner.
+   Font: Rajdhani.
+   ========================================================================= */
+
+[data-ui-theme='red-neon'] {
+	--red-neon-red: #ff5c57;
+	--red-neon-red-dim: rgba(255, 92, 87, 0.55);
+	--red-neon-red-slab: #c8403d;
+	--red-neon-cyan: #5ef6ff;
+	--red-neon-bg: #0d0709;
+	--red-neon-panel: rgba(22, 10, 14, 0.9);
+
+	/* Re-skin the whole site by overriding the shared gray palette. */
+	--color-primary-text: #ffd9d6;
+	--color-gray: #0d0709;
+	--color-gray-25: #ffaaa5;
+	--color-gray-50: #e0847f;
+	--color-gray-100: #a8605c;
+	--color-gray-150: #4d2226;
+	--color-gray-200: #33171b;
+	--color-gray-300: #241013;
+	--color-gray-600: #140a0d;
+	--color-gray-650: #180c10;
+	--color-gray-700: var(--red-neon-bg);
+
+	color-scheme: dark;
+	accent-color: var(--red-neon-red);
+	font-family: 'Rajdhani', sans-serif;
+	font-weight: 500;
+	scrollbar-color: var(--red-neon-red) transparent;
+}
+
+/* ---------- Background: near-black with a deep red glow ---------- */
+[data-ui-theme='red-neon'] body {
+	background:
+		radial-gradient(ellipse at 50% -10%, rgba(140, 24, 36, 0.45), transparent 60%),
+		radial-gradient(ellipse at 100% 100%, rgba(20, 70, 80, 0.18), transparent 55%),
+		var(--red-neon-bg) fixed;
+	overflow-x: clip;
+}
+
+[data-ui-theme='red-neon'] .min-h-screen.bg-color-gray-700,
+[data-ui-theme='red-neon'] .flex-1.bg-color-gray-700,
+[data-ui-theme='red-neon'] .flex.justify-center.bg-color-gray-700 {
+	background-color: transparent;
+}
+
+[data-ui-theme='red-neon'] .sticky.bg-color-gray-700 {
+	background-color: rgba(13, 7, 9, 0.92);
+}
+
+/* Faint scanlines + dot grid over the screen (behind content) */
+[data-ui-theme='red-neon']::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background:
+		repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px),
+		radial-gradient(rgba(255, 92, 87, 0.08) 1px, transparent 1.5px) 0 0 / 22px 22px;
+}
+
+/* Tiny readout in the top-left corner */
+[data-ui-theme='red-neon']::before {
+	content: 'STATLY // FOCUS LOG // ALL SYSTEMS ON';
+	position: fixed;
+	top: 6px;
+	left: 10px;
+	z-index: -1;
+	pointer-events: none;
+	font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+	font-size: 9px;
+	letter-spacing: 0.12em;
+	color: rgba(255, 92, 87, 0.45);
+}
+
+/* Page name as vertical code text along the left edge (set from the URL in +Layout.tsx) */
+[data-ui-theme='red-neon'] body::before {
+	content: 'STATLY // ' attr(data-watermark) ' // STATLY';
+	position: fixed;
+	left: 6px;
+	top: 30%;
+	z-index: -1;
+	pointer-events: none;
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+	font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+	font-size: 10px;
+	letter-spacing: 0.15em;
+	color: rgba(255, 92, 87, 0.35);
+	text-transform: uppercase;
+}
+
+/* Thin red rule across the top of the screen that fades out at the ends */
+[data-ui-theme='red-neon'] body::after {
+	content: '';
+	position: fixed;
+	top: 20px;
+	left: 3%;
+	right: 3%;
+	height: 1px;
+	z-index: -1;
+	pointer-events: none;
+	background: linear-gradient(90deg, transparent, var(--red-neon-red-dim) 12%, var(--red-neon-red-dim) 88%, transparent);
+}
+
+/* ---------- Typography ---------- */
+[data-ui-theme='red-neon'] .text-white {
+	color: #ffd9d6;
+}
+
+/* Page titles: uppercase red with a soft glow */
+[data-ui-theme='red-neon'] h1,
+[data-ui-theme='red-neon'] h1.font-bold {
+	font-family: 'Rajdhani', sans-serif;
+	font-weight: 600 !important;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--red-neon-red) !important;
+	text-shadow: 0 0 10px rgba(255, 92, 87, 0.45);
+}
+
+[data-ui-theme='red-neon'] h2,
+[data-ui-theme='red-neon'] h3 {
+	font-family: 'Rajdhani', sans-serif;
+	font-weight: 600 !important;
+	letter-spacing: 0.06em;
+	color: var(--red-neon-cyan);
+}
+
+/* ---------- Shape: square everything (circles stay circles) ---------- */
+[data-ui-theme='red-neon'] .rounded,
+[data-ui-theme='red-neon'] .rounded-md,
+[data-ui-theme='red-neon'] .rounded-lg,
+[data-ui-theme='red-neon'] .rounded-xl,
+[data-ui-theme='red-neon'] .rounded-2xl,
+[data-ui-theme='red-neon'] .rounded-3xl {
+	border-radius: 0;
+}
+
+/* ---------- Panels: thin red outline on dark, with a cut bottom-right corner ----------
+   Cards, Stats panels, plates, tiles and modal panels. The cut corner is drawn with ::after
+   (not clip-path) so dropdowns inside cards never get clipped. */
+[data-ui-theme='red-neon'] .ui-theme-card,
+[data-ui-theme='red-neon'] .bg-color-gray-600.rounded-lg.p-3,
+[data-ui-theme='red-neon'] .ui-theme-plate,
+[data-ui-theme='red-neon'] .ui-theme-tile,
+[data-ui-theme='red-neon'] dialog:not(.ui-theme-sidebar) > div:first-child:not(.ui-theme-bare) {
+	position: relative;
+	background: var(--red-neon-panel);
+	border: 1px solid var(--red-neon-red-dim) !important;
+	border-radius: 0;
+	box-shadow: none;
+	transition: border-color 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+[data-ui-theme='red-neon'] .ui-theme-card::after,
+[data-ui-theme='red-neon'] .bg-color-gray-600.rounded-lg.p-3::after,
+[data-ui-theme='red-neon'] .ui-theme-plate::after,
+[data-ui-theme='red-neon'] .ui-theme-tile::after,
+[data-ui-theme='red-neon'] dialog:not(.ui-theme-sidebar) > div:first-child:not(.ui-theme-bare)::after {
+	content: '';
+	position: absolute;
+	right: -1px;
+	bottom: -1px;
+	width: 14px;
+	height: 14px;
+	pointer-events: none;
+	z-index: 1;
+	background: linear-gradient(135deg, transparent 0 calc(50% - 0.8px), var(--red-neon-red) calc(50% - 0.8px) calc(50% + 0.6px), var(--red-neon-bg) calc(50% + 0.6px));
+}
+
+/* Loading skeleton bars: dim red instead of solid slabs */
+[data-ui-theme='red-neon'] .ui-theme-card .animate-pulse {
+	background: rgba(255, 92, 87, 0.18) !important;
+}
+
+/* Hovered / "selected" row: brighter red outline with a faint red wash */
+[data-ui-theme='red-neon'] .ui-theme-card:hover,
+[data-ui-theme='red-neon'] .ui-theme-tile:hover {
+	border-color: var(--red-neon-red) !important;
+	background-color: rgba(60, 14, 20, 0.92);
+	box-shadow: 0 0 14px rgba(255, 92, 87, 0.2);
+}
+
+/* Stats panels: compact padding, headings get a thin cyan rule */
+[data-ui-theme='red-neon'] .bg-color-gray-600.rounded-lg.p-3 {
+	padding: 10px;
+}
+
+[data-ui-theme='red-neon'] .bg-color-gray-600.rounded-lg.p-3 h2 {
+	padding-bottom: 3px;
+	background: linear-gradient(90deg, var(--red-neon-cyan), rgba(94, 246, 255, 0)) left bottom / 70% 1px no-repeat;
+}
+
+/* Stats date pickers & summary strip: slim, one line */
+[data-ui-theme='red-neon'] .ui-theme-plate.py-2 {
+	padding: 2px 6px;
+	gap: 6px;
+	white-space: nowrap;
+}
+
+[data-ui-theme='red-neon'] .ui-theme-plate.p-4 {
+	padding: 10px 12px;
+}
+
+/* Chosen medal / challenge title bar */
+[data-ui-theme='red-neon'] .ui-theme-plate .sticky.bg-color-gray-200 {
+	background: #1f0d11;
+	border-bottom: 1px solid var(--red-neon-red-dim);
+	color: var(--red-neon-cyan);
+	letter-spacing: 0.05em;
+}
+
+/* ---------- Medal & Challenge tiles ---------- */
+[data-ui-theme='red-neon'] .ui-theme-tile[aria-checked='true'] {
+	border-color: var(--red-neon-cyan) !important;
+	box-shadow: 0 0 14px rgba(94, 246, 255, 0.3);
+}
+
+[data-ui-theme='red-neon'] .ui-theme-tile .bg-color-gray-150,
+[data-ui-theme='red-neon'] .ui-theme-tile > .bg-color-gray-200 {
+	background: #2a1115;
+	border-left-color: var(--red-neon-red) !important;
+	color: var(--red-neon-red);
+	letter-spacing: 0.04em;
+}
+
+/* ---------- Modals ---------- */
+[data-ui-theme='red-neon'] dialog > .ui-theme-bare,
+[data-ui-theme='red-neon'] dialog > .ui-theme-bare.bg-color-gray-600.rounded-xl.shadow-lg {
+	background: transparent !important;
+	padding: 0 !important;
+	box-shadow: none !important;
+	border: 0 !important;
+}
+
+[data-ui-theme='red-neon'] dialog:not(.ui-theme-sidebar) > div:first-child:not(.ui-theme-bare) {
+	background: rgba(16, 8, 11, 0.97);
+	box-shadow: 0 0 30px rgba(255, 92, 87, 0.15);
+}
+
+/* ---------- Sidebars: dark with a thin red edge; menu items like the settings list ---------- */
+[data-ui-theme='red-neon'] .ui-theme-sidebar {
+	background: linear-gradient(180deg, #170a0e, #0d0709) !important;
+	border-left: 1px solid var(--red-neon-red-dim) !important;
+	box-shadow: -8px 0 24px rgba(0, 0, 0, 0.6);
+}
+
+[data-ui-theme='red-neon'] .ui-theme-sidebar nav a {
+	font-family: 'Rajdhani', sans-serif;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	color: var(--red-neon-red);
+	border-left: 2px solid transparent;
+	padding-left: 8px;
+}
+
+[data-ui-theme='red-neon'] .ui-theme-sidebar nav a[aria-current='page'] {
+	color: var(--red-neon-cyan);
+	border-left-color: var(--red-neon-cyan);
+	text-shadow: 0 0 8px rgba(94, 246, 255, 0.5);
+}
+
+/* ---------- Popups (tooltips, menus, dropdowns, toasts): dark with a red outline ---------- */
+[data-ui-theme='red-neon'] .ui-theme-tooltip,
+[data-ui-theme='red-neon'] .bg-color-gray-600.border-color-gray-150.shadow-xl,
+[data-ui-theme='red-neon'] .bg-color-gray-600.rounded-xl.shadow-lg,
+[data-ui-theme='red-neon'] .absolute.top-full.z-50.bg-color-gray-600,
+[data-ui-theme='red-neon'] .react-tooltip {
+	background: #120709 !important;
+	border: 1px solid var(--red-neon-red) !important;
+	box-shadow: 0 0 16px rgba(255, 92, 87, 0.22) !important;
+	color: #ffd9d6 !important;
+	border-radius: 0 !important;
+}
+
+[data-ui-theme='red-neon'] .absolute.top-full.z-50 .hover\:bg-color-gray-200:hover,
+[data-ui-theme='red-neon'] .bg-color-gray-600.border-color-gray-150.shadow-xl .hover\:bg-color-gray-200:hover {
+	background-color: rgba(255, 92, 87, 0.18);
+	color: var(--red-neon-cyan);
+}
+
+/* ---------- Buttons ---------- */
+/* Selected / theme-colored: solid red chamfered slab (like the "OFF" toggle and slider knobs) */
+[data-ui-theme='red-neon'] button.bg-\[var\(--theme-color\)\],
+[data-ui-theme='red-neon'] a.bg-\[var\(--theme-color\)\] {
+	background: var(--red-neon-red-slab) !important;
+	color: #ffe3e1 !important;
+	border: 0 !important;
+	clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+/* Unselected: dark with a thin cyan outline (like "DEFAULTS" / "GAMMA CORRECTION") */
+[data-ui-theme='red-neon'] button.bg-color-gray-300 {
+	background: #140a0d !important;
+	color: var(--red-neon-cyan) !important;
+	border: 1px solid rgba(94, 246, 255, 0.5);
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+[data-ui-theme='red-neon'] button.bg-color-gray-300:hover {
+	background: rgba(94, 246, 255, 0.12) !important;
+	border-color: var(--red-neon-cyan);
+}
+
+/* Tabs: plain uppercase text, red when inactive, cyan when active */
+[data-ui-theme='red-neon'] nav[aria-label='Stats sections'] > *,
+[data-ui-theme='red-neon'] [role='tablist'] [role='tab'] {
+	background: transparent !important;
+	border: 0 !important;
+	clip-path: none !important;
+	color: var(--red-neon-red) !important;
+	font-size: 17px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+[data-ui-theme='red-neon'] nav[aria-label='Stats sections'] > .bg-\[var\(--theme-color\)\],
+[data-ui-theme='red-neon'] [role='tablist'] [role='tab'][aria-selected='true'] {
+	color: var(--red-neon-cyan) !important;
+	text-shadow: 0 0 8px rgba(94, 246, 255, 0.55);
+}
+
+/* Hovered / selected tab (e.g. the Settings modal's Profile · Appearance · Manage Data list):
+   a dark slate highlight behind the text */
+[data-ui-theme='red-neon'] [role='tablist'] [role='tab']:hover,
+[data-ui-theme='red-neon'] [role='tablist'] [role='tab'][aria-selected='true'],
+[data-ui-theme='red-neon'] nav[aria-label='Stats sections'] > *:hover {
+	background: #1e2a30 !important;
+}
+
+/* ---------- Inputs ---------- */
+[data-ui-theme='red-neon'] input:not([type='checkbox']):not([type='radio']):not([type='range']):not(.bg-transparent),
+[data-ui-theme='red-neon'] textarea:not(.bg-transparent),
+[data-ui-theme='red-neon'] select {
+	background-color: #0a0507;
+	border: 1px solid var(--red-neon-red-dim);
+	border-radius: 0;
+	color: #ffd9d6;
+}
+
+[data-ui-theme='red-neon'] input:not(.bg-transparent):focus,
+[data-ui-theme='red-neon'] textarea:not(.bg-transparent):focus,
+[data-ui-theme='red-neon'] select:focus {
+	outline: none;
+	border-color: var(--red-neon-cyan);
+	box-shadow: 0 0 10px rgba(94, 246, 255, 0.3);
+}
+
+/* ---------- Dividers: thin glowing cyan line ---------- */
+[data-ui-theme='red-neon'] hr {
+	border: 0;
+	height: 1px;
+	background: linear-gradient(90deg, transparent, var(--red-neon-cyan) 8%, var(--red-neon-cyan) 92%, transparent);
+	box-shadow: 0 0 6px rgba(94, 246, 255, 0.5);
+}
+
+/* ---------- Scrollbar: thin red bar ---------- */
+[data-ui-theme='red-neon'] ::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+
+[data-ui-theme='red-neon'] ::-webkit-scrollbar-track {
+	background: linear-gradient(90deg, transparent 2px, rgba(255, 92, 87, 0.25) 2px, rgba(255, 92, 87, 0.25) 3px, transparent 3px);
+}
+
+[data-ui-theme='red-neon'] ::-webkit-scrollbar-thumb {
+	background: var(--red-neon-red);
+}
+
+[data-ui-theme='red-neon'] ::selection {
+	background: rgba(94, 246, 255, 0.35);
+	color: #ffffff;
+}
+
+/* ---------- Mouse cursor: a cyan square (src/assets/themes/cursors/) ---------- */
+[data-ui-theme='red-neon'],
+[data-ui-theme='red-neon'] body {
+	cursor: url('../assets/themes/cursors/red-neon.svg') 16 16, auto;
+}
+
+[data-ui-theme='red-neon'] a,
+[data-ui-theme='red-neon'] button,
+[data-ui-theme='red-neon'] [role='button'],
+[data-ui-theme='red-neon'] [role='tab'],
+[data-ui-theme='red-neon'] [role='menuitem'],
+[data-ui-theme='red-neon'] [role='radio'],
+[data-ui-theme='red-neon'] label,
+[data-ui-theme='red-neon'] select,
+[data-ui-theme='red-neon'] .cursor-pointer {
+	cursor: url('../assets/themes/cursors/red-neon-pointer.svg') 16 16, pointer;
+}
+
+/* The chosen Medal / Challenge panel is itself a scroll container: keep its cut corner inside
+   the panel and never scroll sideways (the corner poking out 1px made a horizontal scrollbar). */
+[data-ui-theme='red-neon'] .ui-theme-plate.overflow-auto {
+	overflow-x: hidden;
+}
+
+/* ...and it scrolls, so a cut corner would float mid-content instead of marking the end: hide it */
+[data-ui-theme='red-neon'] .ui-theme-plate.overflow-auto::after {
+	display: none;
+}
+
+/* ---------- Hover feedback on anything selectable ----------
+   Unselected controls (buttons, link-tabs like Focus/Tasks · Daily/Weekly, list rows) get the
+   dark slate highlight; selected red slabs brighten; plain text links/icon buttons turn cyan. */
+[data-ui-theme='red-neon'] :is(a, button, [role='button'], [role='tab'], [role='radio'], [role='menuitem'], .cursor-pointer):is(.bg-color-gray-150, .bg-color-gray-200, .bg-color-gray-300, .bg-color-gray-600, .bg-color-gray-650, .bg-color-gray-700):hover {
+	background-color: #1e2a30 !important;
+	background-image: none !important;
+}
+
+/* Link-style unselected tabs (e.g. Medals/Challenges' Focus · Tasks · Daily · Weekly) match the button tabs */
+[data-ui-theme='red-neon'] a.bg-color-gray-300 {
+	background-color: #140a0d;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	font-weight: 600;
+}
+
+[data-ui-theme='red-neon'] a.bg-\[var\(--theme-color\)\] {
+	background: var(--red-neon-red-slab) !important;
+	color: #ffe3e1 !important;
+	clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+[data-ui-theme='red-neon'] :is(a, button).bg-\[var\(--theme-color\)\]:hover {
+	filter: brightness(1.18);
+}
+
+[data-ui-theme='red-neon'] :is(a:not([class*='bg-']), button.bg-transparent):hover,
+[data-ui-theme='red-neon'] .ui-theme-sidebar nav a:hover {
+	color: var(--red-neon-cyan) !important;
+}
+
+/* Chart "empty" areas: dark maroon, like the red-glow screens instead of neutral dark gray (colored in JS; CSS fill overrides it) */
+[data-ui-theme='red-neon'] .apexcharts-heatmap-rect[fill='#2f2f2f' i] {
+	fill: #2a1015;
+}
+
+[data-ui-theme='red-neon'] .recharts-bar-background-rectangle {
+	fill: #37151b;
+}
+
+/* Accessibility: Rajdhani is narrow with short capitals, so at the same font size it reads ~12%
+   smaller than the site's default font. Scale it up so a line of text takes the same space. */
+[data-ui-theme='red-neon'] {
+	font-size-adjust: 0.62;
+}

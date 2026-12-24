@@ -40,13 +40,6 @@ input[type="search"]::-webkit-search-cancel-button {
   color: var(--theme-on-color, #ffffff);
 }
 
-/* Sharp 1px outline in the theme's contrast color, so an icon never blends into the theme color behind it */
-.icon-outline-on-theme {
-  --outline: var(--theme-on-color, #ffffff);
-  filter: drop-shadow(1px 0 0 var(--outline)) drop-shadow(-1px 0 0 var(--outline))
-    drop-shadow(0 1px 0 var(--outline)) drop-shadow(0 -1px 0 var(--outline));
-}
-
 .text-muted-inherit {
   color: color-mix(in srgb, currentColor var(--muted-text-percent, 75%), transparent);
 }
@@ -76,6 +69,10 @@ input[type="search"]::-webkit-search-cancel-button {
   --tw-ring-color: #000000 !important;
 }
 
+.light-mode .focus-visible\:outline-white:focus-visible {
+  outline-color: #000000 !important;
+}
+
 p {
     margin-top: 1em;
 }
@@ -98,46 +95,39 @@ textarea {
 }
 
 /* Medal counts ("x25"): in the UI themes, some fonts draw the "x" nearly as tall as the digits,
-   so keep it smaller than the number (the Default theme's font already does). */
+   so keep it smaller than the number (the Minimal theme's font already does). */
 html[data-ui-theme]:not([data-ui-theme='default']) .medal-count-x {
   font-size: 0.85em;
   margin-right: 1px;
 }
 
 /* While any modal or sidebar is open (they're all <dialog open>), lock the page's own scrolling; the modal
-   can still scroll inside itself. Most pages scroll the document; the Stats page scrolls its own full-height
-   container. scrollbar-gutter keeps the scrollbar's space so the page doesn't shift sideways. */
+   can still scroll inside itself. scrollbar-gutter keeps the scrollbar's space so the page doesn't shift sideways. */
 html:has(dialog[open]) {
   overflow: hidden;
   scrollbar-gutter: stable;
 }
 
-html:has(dialog[open]) body,
-html:has(dialog[open]) .h-\[100dvh\].overflow-scroll {
+html:has(dialog[open]) body {
   overflow: hidden;
-}
-
-html:has(dialog[open]) .h-\[100dvh\].overflow-scroll {
-  scrollbar-gutter: stable;
 }
 
 /* The reserved (now empty) scrollbar strip would otherwise be painted as a light track that stands out
    (white in light themes): keep it transparent so the page background shows through */
-html:has(dialog[open]),
-html:has(dialog[open]) .h-\[100dvh\].overflow-scroll {
+html:has(dialog[open]) {
   scrollbar-color: transparent transparent;
 }
 
 /* Stats date pickers (arrows + date): most UI themes give them a border or frame, but on phones the
    card header stacks them right under the title/dropdowns and above the chart with no gap, so the
-   frame touches them. Add a little space. Default, P3R and P5 draw no border, so they're left alone. */
+   frame touches them. Add a little space. Minimal, Royal Blue and Red Halftone draw no border, so they're left alone. */
 @media (max-width: 639px) {
-  html[data-ui-theme]:not([data-ui-theme='default']):not([data-ui-theme='p3r']):not([data-ui-theme='p5']) .ui-theme-plate.py-2 {
+  html[data-ui-theme]:not([data-ui-theme='default']):not([data-ui-theme='royal-blue']):not([data-ui-theme='red-halftone']) .ui-theme-plate.py-2 {
     margin-block: 6px;
   }
 }
 
-/* Some UI themes give panels a backdrop-filter (e.g. BF1's frosted glass), which makes each panel its
+/* Some UI themes give panels a backdrop-filter (e.g. Smoke's frosted glass), which makes each panel its
    own stacking layer, so a tooltip or dropdown inside one would slide under the next panel. While a
    panel is showing a tooltip or an open dropdown, lift it above its neighbors. */
 html[data-ui-theme]:not([data-ui-theme='default']) :is(.ui-theme-plate, .ui-theme-card, .ui-theme-tile, .bg-color-gray-600.rounded-lg.p-3):has(.ui-theme-tooltip, .ui-theme-floating-tooltip, .absolute.top-full.z-50) {
@@ -153,12 +143,12 @@ html[data-ui-theme]:not([data-ui-theme='default']) .gray-scrollbar {
 
 /* UI themes give sidebars their own backgrounds (parchment, gradients, red panels...), so blocks
    inside them painted with the page-background gray (e.g. the Ring Settings list) would show up
-   as stray boxes. In the Default theme they just blend in, so match that. */
+   as stray boxes. In the Minimal theme they just blend in, so match that. */
 html[data-ui-theme]:not([data-ui-theme='default']) .ui-theme-sidebar .bg-color-gray-700 {
   background-color: transparent;
 }
 
-/* Default theme: highlight the current page in the main menu sidebar with a subtle gray pill
+/* Minimal theme: highlight the current page in the main menu sidebar with a subtle gray pill
    (the negative margin keeps the text lined up with the other links) */
 html[data-ui-theme='default'] .ui-theme-sidebar nav a[aria-current='page'] {
   background-color: var(--color-gray-300);
@@ -168,6 +158,6 @@ html[data-ui-theme='default'] .ui-theme-sidebar nav a[aria-current='page'] {
 }
 
 /* Edit Profile / Log Out: in these themes the button fill matches the modal, so keep a visible outline. */
-html:is([data-ui-theme='p4'], [data-ui-theme='cyberpunk'], [data-ui-theme^='bf1'], [data-ui-theme='hades2'], [data-ui-theme='warzone'], [data-ui-theme='p3r']) dialog button.bg-color-gray-600.rounded-full {
+html:is([data-ui-theme='sunshine'], [data-ui-theme='red-neon'], [data-ui-theme^='smoke'], [data-ui-theme='mint-night'], [data-ui-theme='steel-amber'], [data-ui-theme='royal-blue']) dialog button.bg-color-gray-600.rounded-full {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
 }

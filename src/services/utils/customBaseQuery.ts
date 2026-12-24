@@ -1,10 +1,11 @@
 import { fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type { BaseQueryFn, FetchArgs, FetchBaseQueryError } from '@reduxjs/toolkit/query/react';
-import { logoutUser } from '../../slices/userSlice';
+import { logoutUser, updateToken } from '../../slices/userSlice';
 import { showToast } from '../../slices/toastSlice';
 import {
 	GUEST_DISABLED_MESSAGE,
 	getGuestRequestAction,
+	getNewerToken,
 	isGuestToken,
 	saveGuestSettingsPatch,
 	withGuestRingsHeader,
@@ -25,6 +26,9 @@ interface ViteImportMeta {
 
 // Public endpoints that don't require authentication
 const PUBLIC_ENDPOINTS = new Set(['/users/register', '/users/login', '/users/guest']);
+
+const isInvalidToken = (error?: FetchBaseQueryError) =>
+	error?.status === 401 && (error.data as { message?: string } | undefined)?.message === 'Invalid token';
 
 const isPublicEndpoint = (url: string): boolean => {
 	// Extract pathname (remove query params if present)
@@ -90,12 +94,19 @@ export const createAuthenticatedBaseQuery = (): BaseQueryFn<string | FetchArgs, 
 
 		// Allow if: public endpoint OR has token
 		if (token) {
-			const result = await baseQuery(args, api, extraOptions);
+			let result = await baseQuery(args, api, extraOptions);
+
+			// The password was changed in another tab, so this one goes on with the new token too
+			const newerToken = isInvalidToken(result.error) && getNewerToken(token);
+			if (newerToken) {
+				api.dispatch(updateToken(newerToken));
+				result = await baseQuery(args, api, extraOptions);
+			}
 
 			// Check for auth errors that require logout
 			if (result.error) {
 				const errorData = result.error.data as { message?: string } | undefined;
-				const is401InvalidToken = result.error.status === 401 && errorData?.message === 'Invalid token';
+				const is401InvalidToken = isInvalidToken(result.error);
 				const is404UserNotFound = result.error.status === 404 && errorData?.message === 'User not found';
 
 				// Logout only for: 401 with "Invalid token" OR 404 with "User not found". The reason we need to kick them out is because the logout button doesn't show up when this happens and the user would have to either log back in or sign up with a new account anyways.
@@ -103,8 +114,9 @@ export const createAuthenticatedBaseQuery = (): BaseQueryFn<string | FetchArgs, 
 					// Dispatch logout action to clear Redux state
 					api.dispatch(logoutUser());
 
-					// Clear localStorage and sessionStorage
-					localStorage.clear();
+					// Clear localStorage and sessionStorage, unless another tab has since logged in as someone else
+					const savedToken = localStorage.getItem('token');
+					if (!savedToken || savedToken === (newerToken || token)) localStorage.clear();
 					sessionStorage.clear();
 
 					// Redirect to login page

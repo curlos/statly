@@ -1,11 +1,11 @@
-import { describe, expect, it, jest } from '@jest/globals';
+import { describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import GeneralSelectButtonAndDropdown from './GeneralSelectButtonAndDropdown';
 
 // The icon pulls in the app's font loading, and the theme comes from the app's providers; neither matters here
-jest.mock('../../../components/Icon', () => ({ __esModule: true, default: () => null }));
-jest.mock('./DropdownGeneralSelect', () => ({ __esModule: true, default: () => null }));
-jest.mock('../../../contexts/useThemeContext', () => ({
+vi.mock('../../../components/Icon', () => ({ __esModule: true, default: () => null }));
+vi.mock('./DropdownGeneralSelect', () => ({ __esModule: true, default: () => null }));
+vi.mock('../../../contexts/useThemeContext', () => ({
 	useThemeContext: () => ({
 		chosenColorObj: { hover: { textColor: 'hover:text-x', borderColor: 'hover:border-x' } },
 	}),

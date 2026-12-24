@@ -48,8 +48,6 @@ export const baseAPI = createApi({
 		'TodayFocus',
 		'StreakHistory',
 		'CombinedStreakHistory',
-		'CustomImage',
-		'CustomImageFolder',
 	],
 	endpoints: () => ({}),
 });

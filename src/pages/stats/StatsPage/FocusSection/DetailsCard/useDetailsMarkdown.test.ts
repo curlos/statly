@@ -1,4 +1,4 @@
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it } from 'vitest';
 import { buildMarkdown } from './useDetailsMarkdown';
 import type { AggregationResults } from '../../../../../types/stats';
 

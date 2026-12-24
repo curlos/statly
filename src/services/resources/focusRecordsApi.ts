@@ -6,7 +6,6 @@ import type {
 	FocusChallengesResponse,
 	AllFocusRecordsResponse,
 	FocusRecordsNeedingSentimentResponse,
-	ForestTreesResponse,
 } from '../../types/api';
 
 /**
@@ -22,10 +21,6 @@ export const focusRecordsApi = baseAPI.injectEndpoints({
 			transformResponse: (response: FocusRecordsResponse) => {
 				return response;
 			},
-			providesTags: ['FocusRecord'],
-		}),
-		getForestTrees: builder.query<ForestTreesResponse, Record<string, unknown>>({
-			query: (queryParams) => `/focus-records/forest?${buildQueryString(queryParams)}`,
 			providesTags: ['FocusRecord'],
 		}),
 		getFocusRecordsExport: builder.query<unknown, Record<string, unknown>>({
@@ -105,7 +100,6 @@ export const focusRecordsApi = baseAPI.injectEndpoints({
 
 export const {
 	useGetFocusRecordsQuery,
-	useGetForestTreesQuery,
 	useGetFocusRecordsExportQuery,
 	useGetFocusMedalsQuery,
 	useGetFocusChallengesQuery,

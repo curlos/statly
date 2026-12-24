@@ -1,58 +1,43 @@
-# Adding a new game UI theme
+# Adding a new UI theme
 
-Instructions for an LLM (or a person) adding a new **UI Theme** to Statly, usually after the user
-shares a **Game UI Database** link (`https://www.gameuidatabase.com/gameData.php?id=…`).
+Instructions for an LLM (or a person) adding a new **UI Theme** to Statly.
 
-Existing themes, for reference: `hades`, `p3r` (Persona 3 Reload), `p4` (Persona 4 Golden),
-`p5` (Persona 5), `cyberpunk` (Cyberpunk 2077), `ff7r` (Final Fantasy VII Remake),
-`mgs` (Metal Gear Solid), `rdr2` (Red Dead Redemption 2), and `ink-marker` (not a game: Copic
-marker + G-pen ink, which uses the user's own theme color, color mode and font).
+Follow the repo's `CLAUDE.md`: plan first, check in with the user, keep changes small, then summarize.
 
-Follow the repo's `CLAUDE.md`: plan first, check in with the user, keep changes small, then
-summarize.
+## Rules
+- **Name it by how it looks** ("Steel & Amber", "Neon Cave"), never after a game, film, brand or person. That goes for
+  the key, label, file names, CSS variables and comments too.
+- **Free fonts only:** OFL or another license that allows websites, with its license file next to the font.
+- **Draw all art yourself.** No icons, logos, screenshots, characters, fonts or text taken from a game or another product.
+  Being inspired by a look (colors, layout, mood) is fine; copying its art isn't.
 
 ---
 
-## 1. Research the game's UI
+## 1. Plan the look
 
-1. **Open the Game UI Database page in the browser** (Claude in Chrome), not WebFetch; the
-   site returns 403 to plain fetches. Scroll the "Title and Settings", "Modals and Text", "Game
-   States" and "Stats and Resources" sections. Click into 2–3 screens (Settings/Options, a modal,
-   a list/selection screen) to see them full-size.
-2. **Write down what you see**, concretely:
+1. **Write down what the theme looks like**, concretely:
    - background (color, gradient, texture, vignette, scanlines, grain…)
    - panel/box shape and border (thin line? thick frame? cut corners? slanted?)
-   - **how selection looks** (highlight bar? outline? filled tag? black band?). This is the
-     most recognizable part of a game's UI; reuse it for selected buttons, tabs, sidebar current
-     page and hovered menu rows.
-   - title/heading style and **casing** (only use caps if the game really does)
-   - accent colors (take hex values from the screenshots)
+   - **how selection looks** (highlight bar? outline? filled tag? black band?). This is the most recognizable part of a
+     theme; reuse it for selected buttons, tabs, sidebar current page and hovered menu rows.
+   - title/heading style and **casing**
+   - accent colors
    - decorative motifs (corner nodes, diamonds, tabs, brush strokes, sparkles…)
-3. **Find the game's font.** Search "<game> UI font" (Fonts In Use, GameFontLibrary, forums).
-   Game fonts are usually proprietary, so pick the **closest free (OFL) match**:
-   - past matches: Optima → Belleza, RDR Lino → Kirsty, Skip Std B → M PLUS Rounded 1c,
-     New Rodin → M PLUS 1p, Hapna Slab Serif → Zilla Slab, Trajan → Cinzel.
-   - it must have **upper and lower case** unless the game truly only uses caps.
-4. **Report back to the user before building**: summarize the look, how Statly would look
-   (page, titles, cards, buttons, tabs, sidebar, modals, dropdowns, cursors, icon), and the file
-   list. Wait for approval.
+2. **Pick a font** that is free (OFL) and has **upper and lower case** unless the theme only uses caps.
+3. **Report back to the user before building**: how Statly would look (page, titles, cards, buttons, tabs, sidebar,
+   modals, dropdowns, cursors) and the file list. Wait for approval.
 
 ## 2. Assets
 
-- **Fonts: bundle locally. Never call the Google Fonts API.**
-  `npm pack @fontsource/<font>` into the scratchpad, copy only the needed
-  `…-latin-<weight>-normal.woff2` files into `src/assets/fonts/<Font_Name>/` with the `LICENSE`
-  as `OFL.txt`, write `src/fonts-css/<font>.css` (`@font-face`, `font-display: swap`) and import
-  it in `src/fonts.ts`. Check first whether the font is already bundled.
-- **Picker icon: the game's real desktop icon from Steam.**
-  `curl -s https://api.steamcmd.net/v1/info/<appid>` → grab `"clienticon"`, download
-  `https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/<appid>/<hash>.ico`,
-  convert with `sips -s format png x.ico --out x.png`, resize `sips -Z 128`, and save to
-  `src/assets/themes/icons/<key>.png`. Look at it (Read the PNG) to confirm it's right.
+- **Fonts: bundle locally. Never call the Google Fonts API.** Check first whether the font is already bundled, or on
+  Fontsource (`@fontsource/<font>`, imported in `src/fonts.ts`). Otherwise copy only the needed `.woff2` files into
+  `src/assets/fonts/<Font_Name>/` with the license, write `src/fonts-css/<font>.css` (`@font-face`,
+  `font-display: swap`), import it in `src/fonts.ts`, and allow the folder in `.gitignore`.
+- **Picker picture:** a small screenshot of the Stats page. Run `npm run theme-previews` for all of them, or
+  `npm run theme-previews -- -g '<key>$'` for one. It needs `statly-backend` next to this folder.
 - **Cursors: hand-draw two 32×32 SVGs** in `src/assets/themes/cursors/`: `<key>.svg` (arrow)
   and `<key>-pointer.svg` (a **pointing hand**, since hover must look like a hovered mouse; reuse
-  the hand path from `hades-pointer.svg`). Only use a non-hand hover if the game's cursor isn't
-  mouse-shaped (Cyberpunk's square). Make cursors **opaque with a dark outline**, because
+  the hand path from `mint-night-pointer.svg`). Make cursors **opaque with a dark outline**, because
   see-through cursors disappear over same-colored UI. Hotspots: arrow tip `3 2`, hand fingertip `12 2`.
 - **Decorative art: hand-draw small SVGs** in `src/assets/themes/<key>/` if needed (frames,
   tags, textures). Use `border-image` 9-slice for frames so corners don't distort.
@@ -61,13 +46,13 @@ summarize.
 
 | File | Change |
 | --- | --- |
-| `src/components/SidebarModal/uiThemes.ts` | add `<key>: '<accent hex>'` to `GAME_THEME_COLORS` (forces the accent, dark mode, and the theme's own fonts), and to `LIGHT_GAME_THEMES` if the game's UI is light (like P4). Add `{ key, label, icon: '<key>.png' }` to its series group in `UI_THEME_GROUPS` (one accordion each; add a group for a new series). `uiThemes.test.ts` checks the CSS and icon files exist. |
-| `src/components/SidebarModal/FontFamilyList.tsx` | add the new font(s) to the list and to `FONT_USED_IN` |
+| `src/components/SidebarModal/uiThemes.ts` | add `{ key, label }` to `UI_THEMES`, `<key>: '<accent hex>'` to `THEME_ACCENT_COLORS` (forces the accent, dark mode, and the theme's own fonts), and the key to `LIGHT_THEMES` if it's a light theme. If you rename a theme, add the old key to `RENAMED_UI_THEMES`. `uiThemes.test.ts` checks the CSS and picture exist. |
+| `src/components/SidebarModal/fontFamilies.ts` | add the new font(s) to `FONT_FAMILIES` and `FONT_USED_IN` |
 | `src/themes/<key>.css` | the theme (see below). **Create this file before adding its import.** |
 | `src/pages/+Wrapper.tsx` | `import '../themes/<key>.css';` |
 
-`useFocusRecordCardColors.tsx` already gives every game theme a dark card fill with light text.
-Only touch it for a light theme (P4 returns a cream fill).
+`useFocusRecordCardColors.tsx` already gives every theme except Minimal a dark card fill with light text.
+Only touch it for a light theme (Sunshine returns a cream fill).
 
 **Order matters for the dev server:** create a new CSS/asset file *before* adding the `import`
 that points to it (and remove imports *before* deleting files). Otherwise Vite caches a
@@ -76,7 +61,7 @@ that points to it (and remove imports *before* deleting files). Otherwise Vite c
 ## 4. Writing `src/themes/<key>.css`
 
 Scope **every** rule to `[data-ui-theme='<key>']`. Copy the structure of an existing theme
-(`ff7r.css`, `rdr2.css` or `mgs.css` are good templates) and restyle it. Start with a header
+(`blue-glass.css`, `charcoal-red.css` or `green-terminal.css` are good templates) and restyle it. Start with a header
 comment describing the look and naming the fonts.
 
 ### Marker classes (already in the components; target these, don't add new markup)
@@ -117,7 +102,7 @@ comment describing the look and naming the fonts.
   Draw slants and frames with `::before`/`::after` or SVG backgrounds instead. `clip-path` is
   fine on buttons.
 - **Stacking:** giving panel children `position: relative; z-index` traps open dropdowns
-  under later content. Lift the child/panel that `:has(.absolute.top-full.z-50)` (see `p5.css`).
+  under later content. Lift the child/panel that `:has(.absolute.top-full.z-50)` (see `red-halftone.css`).
 - **`border` shorthand resets `border-image`**: use longhand `border-width/style/color` with
   `!important` when overriding Tailwind borders on elements that use `border-image`.
 - **Decorations sticking out of a scroll container** (corner nodes, cut corners) cause a
@@ -129,14 +114,14 @@ comment describing the look and naming the fonts.
   red icons on a red sidebar, green icon on a green selected tag). Also re-color inline-styled
   accent icons (`[style*='rgb(…)']`) and `hover:text-[var(--theme-color)]` /
   `hover:border-[var(--theme-color)]` states, and text inside black "selection bands".
-- **Casing:** only `text-transform: uppercase` where the game itself uses caps.
+- **Casing:** only `text-transform: uppercase` where the look calls for it.
 - **Font size / accessibility:** theme text must read at least as large as the site's default
   font at the same size. Measure in the browser (width of the same 16px line in the default vs.
   the theme font, and x-height) and set `font-size-adjust` on the theme root. Exclude display
   fonts that are already large (big caps titles). `src/index.css` makes form controls inherit
   it, keeps Material Symbols icons at `font-size-adjust: none`, and shrinks the medal "x" in
-  themes. Very thin pixel fonts may also need a minimum size for 12–14px text (see `mgs.css`).
-- **Light-mode themes:** add to `LIGHT_GAME_THEMES`; components read the *effective*
+  themes. Very thin pixel fonts may also need a minimum size for 12–14px text (see `green-terminal.css`).
+- **Light-mode themes:** add to `LIGHT_THEMES`; components read the *effective*
   `colorMode` from the theme context, so charts pick light-mode colors automatically.
 - **Mobile:** check long tab/button rows don't overflow with wide fonts; wrap them only in that
   theme, not globally. Avoid backgrounds on 1px `<hr>`; use a 1px `border-top` with

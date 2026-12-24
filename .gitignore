@@ -29,38 +29,31 @@ public/imgur
 ticktick-2.0-web.code-workspace
 statly.code-workspace
 
-# Large audio files and Hades images
+# Large audio files
 public/IOS Dark Noise Background sound 1 Hour.mp3
 public/*.mp3
-public/hades-*
 src/assets/fonts/*
-!src/assets/fonts/BF_Modernista/
 !src/assets/fonts/Mozilla_Headline/
 !src/assets/fonts/Mozilla_Headline/**
 !src/assets/fonts/Mozilla_Text/
 !src/assets/fonts/Mozilla_Text/**
 !src/assets/fonts/Mozilla_Text/
-!src/assets/fonts/Kirsty/**
-!src/assets/fonts/Kirsty/
 !src/assets/fonts/Jost/**
 !src/assets/fonts/Jost/
-!src/assets/fonts/Bio Sans/**
-!src/assets/fonts/Bio Sans/
 !src/assets/fonts/DotGothic16/**
 !src/assets/fonts/DotGothic16/
 !src/assets/fonts/UnifrakturMaguntia/**
 !src/assets/fonts/UnifrakturMaguntia/
 !src/assets/fonts/Fredoka/**
 !src/assets/fonts/Fredoka/
-!src/assets/fonts/PokemonEmerald/**
-!src/assets/fonts/PokemonEmerald/
-!src/assets/fonts/PokemonDPPT/**
-!src/assets/fonts/PokemonDPPT/
+!src/assets/fonts/PixelOperator/**
+!src/assets/fonts/PixelOperator/
 !src/assets/fonts/Nunito/**
 !src/assets/fonts/Nunito/
-!src/assets/fonts/AdLib/**
-!src/assets/fonts/AdLib/
-!src/assets/fonts/ NinDev-RaceFontMoveR/**
-!src/assets/fonts/ NinDev-RaceFontMoveR/
 
 public/cloudinary
+
+# Test output
+coverage
+test-results
+playwright-report

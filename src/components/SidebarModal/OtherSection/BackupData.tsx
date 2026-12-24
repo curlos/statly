@@ -7,12 +7,10 @@ import { tasksApi } from '../../../services/resources/tasksApi';
 import { focusRecordsApi } from '../../../services/resources/focusRecordsApi';
 import { projectsApi } from '../../../services/resources/projectsApi';
 import { userSettingsApi } from '../../../services/resources/userSettingsApi';
-import { customImagesApi } from '../../../services/resources/customImagesApi';
-import { customImageFoldersApi } from '../../../services/resources/customImageFoldersApi';
 import Icon from '../../Icon';
 import Spinner from '../../Loaders/Spinner';
 import { getFormattedDateAndTimeForFileName } from '../../../utils/date.utils';
-import type { Task, FocusRecord, Project, ProjectGroup, CustomImage, CustomImageFolder } from '../../../types/models';
+import type { Task, FocusRecord, Project, ProjectGroup } from '../../../types/models';
 import type { UserSettings } from '../../../types/api';
 
 interface PaginatedResponse<T> {
@@ -38,12 +36,6 @@ const BackupData = () => {
 
 	const [triggerGetUserSettings, { isLoading: isLoadingGetUserSettings }] =
 		userSettingsApi.useLazyGetUserSettingsQuery();
-
-	const [triggerGetCustomImages, { isLoading: isLoadingGetCustomImages }] =
-		customImagesApi.useLazyGetCustomImagesQuery();
-
-	const [triggerGetCustomImageFolders, { isLoading: isLoadingGetCustomImageFolders }] =
-		customImageFoldersApi.useLazyGetCustomImageFoldersQuery();
 
 	const { chosenColorObj } = useThemeContext();
 	const [status, setStatus] = useState('none');
@@ -104,9 +96,7 @@ const BackupData = () => {
 		allFocusRecords: FocusRecord[],
 		projects: Project[],
 		projectGroups: ProjectGroup[],
-		userSettings: UserSettings | null,
-		customImages: CustomImage[],
-		customImageFolders: CustomImageFolder[]
+		userSettings: UserSettings | null
 	) => {
 		const importantApiResponsesArr = [
 			// ALL TASKS
@@ -147,22 +137,6 @@ const BackupData = () => {
 				fileName: 'user-settings',
 				apiEndpointName: '/user-settings',
 				response: userSettings ? [userSettings] : [],
-			},
-
-			// CUSTOM IMAGES
-			{
-				folderName: 'custom-images',
-				fileName: 'custom-images',
-				apiEndpointName: '/custom-images',
-				response: customImages,
-			},
-
-			// CUSTOM IMAGE FOLDERS
-			{
-				folderName: 'custom-image-folders',
-				fileName: 'custom-image-folders',
-				apiEndpointName: '/custom-image-folders',
-				response: customImageFolders,
 			},
 		];
 
@@ -214,9 +188,7 @@ const BackupData = () => {
 		isLoadingGetAllFocusRecords ||
 		isLoadingGetDocumentsProjects ||
 		isLoadingGetDocumentsProjectGroups ||
-		isLoadingGetUserSettings ||
-		isLoadingGetCustomImages ||
-		isLoadingGetCustomImageFolders;
+		isLoadingGetUserSettings;
 
 	return (
 		<div>
@@ -232,25 +204,18 @@ const BackupData = () => {
 
 					try {
 						// Fetch all paginated data in parallel
-						const [
-							allTasks,
-							allFocusRecords,
-							projects,
-							projectGroups,
-							userSettingsData,
-							customImages,
-							customImageFolders,
-						] = await Promise.all([
-							// eslint-disable-next-line @typescript-eslint/no-explicit-any
-							fetchAllPages<Task>(triggerGetAllTasks as any),
-							// eslint-disable-next-line @typescript-eslint/no-explicit-any
-							fetchAllPages<FocusRecord>(triggerGetAllFocusRecords as any),
-							triggerGetProjects({ fullData: true }).then((res) => res.data?.projects || []),
-							triggerGetProjectGroups({ fullData: true }).then((res) => res.data?.projectGroups || []),
-							triggerGetUserSettings().then((res) => res.data?.userSettings || null),
-							triggerGetCustomImages().then((res) => res.data || []),
-							triggerGetCustomImageFolders().then((res) => res.data || []),
-						]);
+						const [allTasks, allFocusRecords, projects, projectGroups, userSettingsData] =
+							await Promise.all([
+								// eslint-disable-next-line @typescript-eslint/no-explicit-any
+								fetchAllPages<Task>(triggerGetAllTasks as any),
+								// eslint-disable-next-line @typescript-eslint/no-explicit-any
+								fetchAllPages<FocusRecord>(triggerGetAllFocusRecords as any),
+								triggerGetProjects({ fullData: true }).then((res) => res.data?.projects || []),
+								triggerGetProjectGroups({ fullData: true }).then(
+									(res) => res.data?.projectGroups || []
+								),
+								triggerGetUserSettings().then((res) => res.data?.userSettings || null),
+							]);
 
 						// Let the UI update before doing heavy work
 						setTimeout(() => {
@@ -259,9 +224,7 @@ const BackupData = () => {
 								allFocusRecords,
 								projects,
 								projectGroups,
-								userSettingsData,
-								customImages,
-								customImageFolders
+								userSettingsData
 							);
 							setStatus('done');
 

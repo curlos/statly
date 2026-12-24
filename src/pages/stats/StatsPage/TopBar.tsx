@@ -6,7 +6,7 @@ import classNames from 'classnames';
 import Icon from '../../../components/Icon';
 import { useState } from 'react';
 import ModalFilterSidebar from '../../../components/FilterSidebar/ModalFilterSidebar';
-import ChecklistTimerIcon from '../../../components/ChecklistTimerIcon';
+import StatlyLogo from '../../../components/StatlyLogo';
 import { useDispatch, useSelector } from 'react-redux';
 import { setModalState } from '../../../slices/modalSlice';
 
@@ -99,8 +99,9 @@ const TopBar = () => {
 
 	return (
 		<div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
-			<div className="flex items-center gap-3">
-				<ChecklistTimerIcon customClassName="!w-[35px] !h-[35px]" />
+			{/* The logo's bars stand on the title's baseline in every font (2.2px is the empty space below the bars) */}
+			<div className="flex items-baseline gap-3">
+				<StatlyLogo customClassName="!w-[35px] !h-[35px] -mt-3 translate-y-[2.2px]" />
 				<h1 className="text-[24px] font-bold">Statistics</h1>
 			</div>
 

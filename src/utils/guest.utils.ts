@@ -21,16 +21,27 @@ export const getGuestTooltipPosition = (mouseX: number, mouseY: number, viewport
 export const GUEST_RINGS_HEADER = 'x-guest-focus-goal-rings';
 const MAX_ENCODED_RINGS_LENGTH = 12000;
 
-// Guest tokens are marked by the server so reading the token is enough to know this is a guest, even after a page reload.
-export const isGuestToken = (token?: string | null) => {
-	if (!token) return false;
+// Reads what the server put in a token.
+const readToken = (token?: string | null): { userId?: string; isGuest?: boolean } => {
+	if (!token) return {};
 
 	try {
 		const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-		return !!JSON.parse(atob(payload)).isGuest;
+		return JSON.parse(atob(payload)) ?? {};
 	} catch {
-		return false;
+		return {};
 	}
+};
+
+// Guest tokens are marked by the server so reading the token is enough to know this is a guest, even after a page reload.
+export const isGuestToken = (token?: string | null) => !!readToken(token).isGuest;
+
+// Gives the token saved in the browser when it's a different one of the same user, like after changing the password in another tab.
+export const getNewerToken = (token: string) => {
+	const saved = localStorage.getItem('token');
+	const { userId, isGuest } = readToken(saved);
+	const current = readToken(token);
+	return saved !== token && userId && userId === current.userId && !!isGuest === !!current.isGuest ? saved : null;
 };
 
 // Whatever is in the browser's storage can't be trusted to be a list of changes (it could be damaged or edited), and one bad value there shouldn't stop settings from loading or saving. Anything that isn't a change is left out.

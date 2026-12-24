@@ -4,9 +4,9 @@ import { useLoginUserMutation, useRegisterUserMutation } from '../services/resou
 import { navigate } from 'vike/client/router';
 import Link from './Link';
 import classNames from 'classnames';
-import { TAILWIND_COLORS_OBJ } from '../utils/TAILWIND_COLORS/TAILWIND_COLORS_OBJ';
 import FormInput from './FormInput';
 import Spinner from './Loaders/Spinner';
+import { useThemeContext } from '../contexts/useThemeContext';
 
 // Email validation regex
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -94,6 +94,8 @@ interface FormError {
 
 const UserForm: React.FC<UserFormProps> = ({ mode }) => {
 	const [submitError, setSubmitError] = useState<string | null>(null);
+	// The mode this page shows, for the logo. The new account's own mode (below) follows the computer's setting.
+	const { colorMode: shownColorMode, chosenColorObj } = useThemeContext();
 	const colorMode = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 	const serverErrorRef = useRef<HTMLDivElement>(null);
 
@@ -129,15 +131,19 @@ const UserForm: React.FC<UserFormProps> = ({ mode }) => {
 		}
 	};
 
-	const linkColorObj = TAILWIND_COLORS_OBJ['blue']['blue-400'];
+	const linkClasses = classNames(chosenColorObj.borderColor, 'cursor-pointer border-b-2 pb-[1.5px]');
 
 	return (
 		<form
 			onSubmit={handleSubmit(onSubmit)}
-			className="ui-theme-auth-form flex flex-col gap-4 w-full sm:max-w-[400px] bg-color-gray-300 p-10 rounded-xl"
+			className="ui-theme-auth-form flex flex-col gap-3 sm:gap-4 w-full sm:max-w-[400px] bg-color-gray-300 px-6 py-5 sm:p-10 rounded-xl"
 		>
 			<div className="flex justify-center">
-				<img src="/checklist-icon.svg" alt="Statly logo" className="w-[80px] h-[80px]" />
+				<img
+					src={shownColorMode === 'light' ? '/logo-light.svg' : '/logo-dark.svg'}
+					alt="Statly logo"
+					className="w-[48px] h-[48px] sm:w-[80px] sm:h-[80px]"
+				/>
 			</div>
 
 			<h1 className="text-[20px] font-bold text-center">{mode === 'login' ? 'Log In' : 'Sign Up'}</h1>
@@ -196,38 +202,24 @@ const UserForm: React.FC<UserFormProps> = ({ mode }) => {
 			<button
 				type="submit"
 				disabled={isLoading}
-				className="bg-blue-600 w-full rounded-xl p-2 mt-4 flex items-center justify-center gap-2 text-[#ffffff]"
+				className={`${chosenColorObj.bgColor} w-full rounded-xl p-2 mt-1 sm:mt-4 flex items-center justify-center gap-2`}
 			>
 				<span>{mode === 'login' ? 'Log In' : 'Sign Up'}</span>
-				{isLoading && <Spinner size="sm" customClass="!text-white" />}
+				{isLoading && <Spinner size="sm" customClass="!text-inherit" />}
 			</button>
 
 			<div className="text-center">
 				{mode === 'register' ? (
 					<div>
 						Have an account already?{' '}
-						<Link
-							href="/login"
-							className={classNames(
-								linkColorObj.textColor,
-								linkColorObj.borderColor,
-								'cursor-pointer border-b pb-[1.5px]'
-							)}
-						>
+						<Link href="/login" className={linkClasses}>
 							Log In
 						</Link>
 					</div>
 				) : (
 					<div>
 						Don't have an account?{' '}
-						<Link
-							href="/signup"
-							className={classNames(
-								linkColorObj.textColor,
-								linkColorObj.borderColor,
-								'cursor-pointer border-b pb-[1.5px]'
-							)}
-						>
+						<Link href="/signup" className={linkClasses}>
 							Sign Up
 						</Link>
 					</div>

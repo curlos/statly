@@ -23,8 +23,18 @@ const LoginAndSignupPage = () => {
 	const mode = isSignupRoute ? 'register' : 'login';
 
 	return (
-		<main id="main-content" tabIndex={-1} className="flex flex-col min-h-screen bg-color-gray-700 outline-none">
-			{/* Sits above the form on phones and in the top right corner on bigger screens */}
+		<main
+			id="main-content"
+			tabIndex={-1}
+			className="flex flex-col justify-center min-h-dvh bg-color-gray-700 outline-none"
+		>
+			<div className="flex justify-center items-center pt-4 sm:flex-1 sm:pt-0">
+				<div className="container flex flex-col items-center">
+					<UserForm mode={mode} />
+				</div>
+			</div>
+
+			{/* Sits below the form on phones, so the keyboard never pushes it under the notch, and in the top right corner on bigger screens */}
 			<div className="flex flex-col items-center gap-1 p-4 sm:absolute sm:top-0 sm:right-0 sm:items-end">
 				<Link
 					href="/demo"
@@ -34,12 +44,6 @@ const LoginAndSignupPage = () => {
 					<Icon name="arrow_forward" customClass="!text-[18px]" />
 				</Link>
 				<span className="text-[14px] text-color-gray-50 sm:pr-1">No signup needed</span>
-			</div>
-
-			<div className="flex-1 flex justify-center items-center">
-				<div className="container flex flex-col items-center">
-					<UserForm mode={mode} />
-				</div>
 			</div>
 		</main>
 	);

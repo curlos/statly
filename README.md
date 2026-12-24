@@ -1,5 +1,8 @@
 <div align="center">
-  <img src="./public/checklist-icon.svg" alt="Statly logo" width="96" height="96">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./public/logo-dark.svg">
+    <img src="./public/logo-light.svg" alt="Statly logo" width="96" height="96">
+  </picture>
 
   <h1>Statly</h1>
 
@@ -63,4 +66,4 @@ The React app calls an Express API, which reads and writes MongoDB, syncs from T
 
 ## Credits
 
-Icon by [Freepik](https://www.flaticon.com/authors/freepik) from [Flaticon](https://www.flaticon.com/free-icon/timer_2921136).
+The font "[Pixel Operator](https://notabug.org/HarvettFox96/ttf-pixeloperator)" by Jayvee Enaguas is in the public domain ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)). The other fonts are under the [SIL Open Font License](https://openfontlicense.org), and the Material Symbols icons are under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).

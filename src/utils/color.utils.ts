@@ -113,9 +113,9 @@ export const getColorBrightness = (hex: string): number => {
 
 const TIER_STEP = 0.14;
 
-// BF1's near-white accent would darken almost to black on its dark cards, so its heatmap scale stops at
+// Smoke's near-white accent would darken almost to black on its dark cards, so its heatmap scale stops at
 // this much darkening (spread evenly), keeping the darkest step clearly visible. Other themes: undefined.
-export const getHeatmapMaxDarken = (uiTheme: string): number | undefined => (uiTheme === 'bf1' ? 0.6 : undefined);
+export const getHeatmapMaxDarken = (uiTheme: string): number | undefined => (uiTheme === 'smoke' ? 0.6 : undefined);
 
 export const getHeatmapColors = (hexColor: string, count = 7, maxDarken?: number): string[] => {
 	const brightness = getColorBrightness(hexColor);

@@ -1,4 +1,4 @@
-/* === Nunito Font Styles (OFL; Donkey Kong Bananza theme) === */
+/* === Nunito Font Styles (OFL) === */
 @font-face {
 	font-family: 'Nunito';
 	src: url('../assets/fonts/Nunito/nunito-latin-400-normal.woff2') format('woff2');
@@ -35,6 +35,15 @@
 	font-family: 'Nunito';
 	src: url('../assets/fonts/Nunito/nunito-latin-900-normal.woff2') format('woff2');
 	font-weight: 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Only the heaviest weight, for the Neon Cave theme: all of its text is this bold */
+@font-face {
+	font-family: 'Nunito Heavy';
+	src: url('../assets/fonts/Nunito/nunito-latin-900-normal.woff2') format('woff2');
+	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
 }

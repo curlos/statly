@@ -1,4 +1,4 @@
-import { loginUserSuccess } from '../../slices/userSlice';
+import { loginUserSuccess, updateToken } from '../../slices/userSlice';
 import { baseAPI } from '../api';
 import { invalidateOnSuccess } from '../utils/rtkHelpers';
 import type { User } from '../../types/models';
@@ -77,12 +77,21 @@ export const usersApi = baseAPI.injectEndpoints({
 			}),
 			invalidatesTags: invalidateOnSuccess(['User'] as const),
 		}),
-		updateUserPassword: builder.mutation<unknown, { currentPassword: string; newPassword: string }>({
+		updateUserPassword: builder.mutation<{ token?: string }, { currentPassword: string; newPassword: string }>({
 			query: (credentials) => ({
 				url: '/users/update-password',
 				method: 'PUT',
 				body: credentials,
 			}),
+			// The old token stops working on every device, and this one goes on with the new one
+			onQueryStarted: async (_arg, { queryFulfilled, dispatch }) => {
+				try {
+					const { data } = await queryFulfilled;
+					if (data.token) dispatch(updateToken(data.token));
+				} catch (error) {
+					console.error('Changing the password failed:', error);
+				}
+			},
 		}),
 		deleteAccount: builder.mutation<unknown, { password: string }>({
 			query: (body) => ({

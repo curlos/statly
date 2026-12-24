@@ -26,8 +26,8 @@ export default defineConfig({
 			registerType: 'autoUpdate',
 			includeAssets: ['robots.txt'],
 			manifest: {
-				name: 'Your App Name',
-				short_name: 'App',
+				name: 'Statly',
+				short_name: 'Statly',
 				theme_color: '#ffffff',
 				icons: [
 					{
@@ -59,6 +59,8 @@ export default defineConfig({
 			},
 		}),
 	],
+	// Lets Sentry show the real code around an error. The code is public on GitHub anyway, and visitors don't download these files.
+	build: { sourcemap: true },
 	server: {
 		port: 5173,
 	},

@@ -29,7 +29,6 @@ const useUserSettings = () => {
 	const focusHoursGoalPageSettings = userSettings?.pages?.focusHoursGoal;
 	const challengesPageSettings = userSettings?.pages?.challenges;
 	const medalsPageSettings = userSettings?.pages?.medals;
-	const forestPageSettings = userSettings?.pages?.forest;
 
 	// Extract rings from focusHoursGoal settings - use cached rings while loading
 	const rings =
@@ -88,7 +87,6 @@ const useUserSettings = () => {
 
 	const { selectedChallengeCardImage } = challengesPageSettings || {};
 	const { selectedMedalCardImage } = medalsPageSettings || {};
-	const { landStyle = 'auto', hemisphere = 'auto', projectTrees = {} } = forestPageSettings || {};
 
 	// Sync rings array to localStorage after API fetch completes
 	useEffect(() => {
@@ -200,8 +198,8 @@ const useUserSettings = () => {
 			showFocusNotes,
 			limitTextWidth,
 			lowerCardOpacity,
-			// Game UI themes draw their own card panels, so lower opacity only applies to Default and Ink & Marker
-			applyLowerCardOpacity: lowerCardOpacity && (uiTheme === 'default' || uiTheme === 'ink-marker'),
+			// The other UI themes draw their own card panels, so lower opacity only applies to Minimal
+			applyLowerCardOpacity: lowerCardOpacity && uiTheme === 'default',
 			showTotalFocusDuration,
 			showCompletedTasks,
 			showTaskAncestors,
@@ -239,11 +237,6 @@ const useUserSettings = () => {
 		},
 		medalsPageSettings: {
 			selectedMedalCardImage,
-		},
-		forestPageSettings: {
-			landStyle,
-			hemisphere,
-			projectTrees,
 		},
 		isLoadingGetUserSettings,
 	};

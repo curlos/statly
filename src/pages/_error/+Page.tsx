@@ -1,6 +1,7 @@
 import { usePageContext } from 'vike-react/usePageContext';
 import { navigate } from 'vike/client/router';
 import { useEffect } from 'react';
+import ErrorPage from '../../components/ErrorPage';
 
 const Page = () => {
 	const pageContext = usePageContext();
@@ -11,7 +12,7 @@ const Page = () => {
 		}
 	}, [pageContext.is404]);
 
-	return <div>Something went wrong. Try refreshing the page.</div>;
+	return <ErrorPage />;
 };
 
 export default Page;

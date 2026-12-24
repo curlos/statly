@@ -21,8 +21,6 @@ interface ImportResponse {
 		projects: ImportCategoryResult;
 		projectGroups: ImportCategoryResult;
 		userSettings: ImportCategoryResult;
-		customImages: ImportCategoryResult;
-		customImageFolders: ImportCategoryResult;
 	};
 	errors?: string[];
 }

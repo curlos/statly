@@ -215,18 +215,6 @@ const ModalImportProgress: React.FC = () => {
 														batch.result.details.userSettings
 													)}
 												</li>
-												<li>
-													{formatCategoryResult(
-														'Custom Images',
-														batch.result.details.customImages
-													)}
-												</li>
-												<li>
-													{formatCategoryResult(
-														'Custom Image Folders',
-														batch.result.details.customImageFolders
-													)}
-												</li>
 											</ul>
 										</div>
 									)}

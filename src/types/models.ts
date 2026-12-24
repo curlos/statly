@@ -19,31 +19,6 @@ export interface User {
 }
 
 // ============================================================================
-// Custom Image Types
-// ============================================================================
-
-export interface CustomImage {
-	_id: string;
-	userId: string;
-	imageUrl: string;
-	cloudinaryPublicId: string;
-	folder: string;
-	sortOrder: number;
-	createdAt: Date;
-	updatedAt: Date;
-}
-
-export interface CustomImageFolder {
-	_id: string;
-	userId: string;
-	source: string;
-	name: string;
-	sortOrder: number;
-	createdAt: Date;
-	updatedAt: Date;
-}
-
-// ============================================================================
 // Project Types
 // ============================================================================
 
