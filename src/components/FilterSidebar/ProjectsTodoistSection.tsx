@@ -51,17 +51,6 @@ const ProjectsTodoistSection = () => {
 
 	const [isOpenForParent, setIsOpenForParent] = useState(false);
 
-	const isFromQLinkAccount = (project: ProjectTodoist) => {
-		// TODO: This needs to be refactored potentially? Or maybe not since I won't allow users to see anything but TickTick data...
-		// Checks both the "sync" and "api/v1" ids for the "Inbox" and "Address" projects, the only two projects I actively used on my Q Link account.
-		return (
-			project.id === '2289588215' ||
-			project.id === '2295853642' ||
-			project.id == '6Hhh3pxXG5JF3gjc' ||
-			project.id == '6JVxw766pXHWcXgv'
-		);
-	};
-
 	if (!isLoading && (!projectsTodoist || projectsTodoist.length === 0)) {
 		return null;
 	}
@@ -94,7 +83,6 @@ const ProjectsTodoistSection = () => {
 								commaSeparatedObj={projectsTodoistFromUrlById}
 								updateQueryParams={updateQueryParams}
 								urlQueryParamName={'projects-todoist'}
-								nameParentheses={isFromQLinkAccount(project) ? ' (Q Link)' : ''}
 							/>
 						))}
 
@@ -131,7 +119,6 @@ const ProjectsTodoistSection = () => {
 											commaSeparatedObj={projectsTodoistFromUrlById}
 											updateQueryParams={updateQueryParams}
 											urlQueryParamName={'projects-todoist'}
-											nameParentheses={isFromQLinkAccount(project) ? ' (Q Link)' : ''}
 										/>
 									))}
 								</div>

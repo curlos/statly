@@ -12,7 +12,6 @@ interface CheckboxMultiSelectForUrlProps {
 	urlQueryParamName: string;
 	checkboxId?: string;
 	checkboxName?: string;
-	nameParentheses?: string;
 }
 
 /**
@@ -27,7 +26,6 @@ const CheckboxMultiSelectForUrl: React.FC<CheckboxMultiSelectForUrlProps> = ({
 	urlQueryParamName,
 	checkboxId,
 	checkboxName,
-	nameParentheses,
 }) => {
 	const isProjectOrCategory =
 		urlQueryParamName === 'projects' ||
@@ -35,7 +33,7 @@ const CheckboxMultiSelectForUrl: React.FC<CheckboxMultiSelectForUrlProps> = ({
 		urlQueryParamName === 'projects-todoist';
 
 	const id = isProjectOrCategory ? project?.id : checkboxId;
-	let name = isProjectOrCategory ? project?.name : checkboxName;
+	const name = isProjectOrCategory ? project?.name : checkboxName;
 	const color = isProjectOrCategory ? project?.color : null;
 
 	// Return early if id is undefined
@@ -45,10 +43,6 @@ const CheckboxMultiSelectForUrl: React.FC<CheckboxMultiSelectForUrlProps> = ({
 
 	// TODO: Change this to also check for DB value possibly.
 	const isChecked = commaSeparatedObj[id];
-
-	if (nameParentheses) {
-		name += nameParentheses;
-	}
 
 	return (
 		<label className="relative flex items-center gap-1 cursor-pointer rounded has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white has-[:focus-visible]:ring-inset">

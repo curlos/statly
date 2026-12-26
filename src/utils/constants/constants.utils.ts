@@ -1,5 +1,3 @@
-export const FOCUS_HOURS_HABIT_ID = '6720b857bf51ef83d4ccf86d';
-
 export const FOCUS_APPS = {
 	TickTick: {
 		id: 'TickTick',
